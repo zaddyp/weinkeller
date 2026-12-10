@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f1ed">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Weinkeller">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Zaddy's Weinkeller</title>
+<style>
+:root{
+  --wine:#1f4d4a; --wine2:#2a625e; --brass:#a9845a; --bg:#f3f1ed; --card:#fff; --ink:#1d1d1f; --muted:#86827d; --line:#e6e2dc; --fill:#ecE9e4;
+  --rosso:#7d2340; --bianco:#d9c766; --rosato:#e7a1ad; --spumante:#a9c9d8; --dolce:#d59a46; --grappa:#9a948c;
+  --ok:#2f7a55; --warn:#b26f00; --bad:#b3261e; --info:#33658f;
+  --r:16px; --shadow:0 1px 2px rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.04);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+svg.i{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+header{position:sticky;top:0;z-index:20;background:rgba(243,241,237,.82);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);padding:calc(env(safe-area-inset-top) + 10px) 18px 10px;border-bottom:.5px solid rgba(0,0,0,.08)}
+header .top{display:flex;align-items:center;gap:10px;max-width:1200px;margin:0 auto}
+header h1{font-size:28px;line-height:1.1;margin:0;flex:1;letter-spacing:-.6px;font-weight:700}
+header h1 small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--brass);font-weight:600;margin-bottom:2px}
+header .hbtn{background:var(--card);border:0;color:var(--wine);border-radius:999px;width:38px;height:38px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;box-shadow:var(--shadow);font-size:18px}
+header .sync{font-size:12px;color:var(--muted);white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+.banner{background:#fbf6ee;color:#6b5330;border:1px solid #eadcc6;border-radius:var(--r);padding:12px 14px;margin-bottom:12px;font-size:14px;line-height:1.45}
+.banner .btn{margin-top:8px}
+main{max-width:1200px;margin:0 auto;padding:14px 16px 110px}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:20;background:rgba(250,249,247,.86);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);border-top:.5px solid rgba(0,0,0,.1);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs button{flex:1;max-width:200px;border:0;background:none;padding:8px 2px 6px;cursor:pointer;color:#9a958f;font-size:10.5px;font-weight:500;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav.tabs button .ic svg{width:25px;height:25px;stroke-width:1.6}
+nav.tabs button.on{color:var(--wine)}
+nav.tabs button.on .ic svg{stroke-width:2.1}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--card);border-radius:var(--r);padding:12px 14px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:22px;letter-spacing:-.4px;font-weight:700}
+.stat span{font-size:12px;color:var(--muted)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.toolbar input[type=search]{flex:1 1 240px;padding:10px 14px;border-radius:12px;border:0;background:var(--fill);font-size:16px;outline:none}
+.toolbar select{padding:9px 10px;border-radius:12px;border:0;background:var(--card);box-shadow:var(--shadow);font-size:14px;-webkit-appearance:none;appearance:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{border:0;background:var(--card);box-shadow:var(--shadow);border-radius:999px;padding:7px 14px;white-space:nowrap;cursor:pointer;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.chip.on{background:var(--ink);color:#fff}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{font-size:13px;padding:4px 11px;border-radius:999px;background:#eef3f2;color:var(--wine);white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.tag.pair{background:#f5eee4;color:#7a5a2e}
+a.tag,button.tag{border:0;cursor:pointer;text-decoration:none;font:inherit;font-size:13px}
+.know{background:var(--card);border-radius:var(--r);margin-bottom:10px;overflow:hidden;box-shadow:var(--shadow)}
+.know summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;gap:12px;align-items:center}
+.know summary::-webkit-details-marker{display:none}
+.know summary .kn{font-weight:600;flex:1;line-height:1.25}
+.know summary .kic{width:44px;height:44px;border-radius:12px;background:var(--fill);display:flex;align-items:center;justify-content:center;flex:none;color:var(--wine);font-size:20px;overflow:hidden}
+.know summary .kic svg.g{width:40px;height:40px}
+.know .kb{padding:2px 16px 16px;font-size:15px;line-height:1.5}
+.know .kb h4{margin:14px 0 3px;font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+.know .kb p{margin:0}
+.know[open] summary{border-bottom:.5px solid var(--line)}
+.know.flash{box-shadow:0 0 0 3px rgba(31,77,74,.35)}
+.ghead{display:flex;gap:16px;align-items:center;margin:12px 0 4px}
+.ghead svg.g{width:110px;height:130px;flex:none}
+.prof{flex:1;display:grid;gap:7px}
+.prof .pr{display:grid;grid-template-columns:78px 1fr;align-items:center;font-size:12.5px;color:var(--muted)}
+.prof .pd{display:flex;gap:4px}
+.prof .pd i{width:100%;height:7px;border-radius:4px;background:var(--fill)}
+.prof .pd i.on{background:var(--wine)}
+.prof .pd.na{font-size:12px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px}
+.wine{background:var(--card);border-radius:var(--r);display:flex;gap:14px;padding:12px;cursor:pointer;position:relative;overflow:hidden;box-shadow:var(--shadow);transition:transform .12s}
+.wine:active{transform:scale(.985)}
+.wine.empty{opacity:.5}
+.thumb{width:58px;height:84px;border-radius:12px;flex:none;background:var(--fill);display:flex;align-items:center;justify-content:center;overflow:hidden;color:#b9b3ab}
+.thumb svg.i{width:28px;height:28px;stroke-width:1.4}
+.thumb img{width:100%;height:100%;object-fit:contain;background:#fff;cursor:zoom-in}
+.wine .body{flex:1;min-width:0}
+.wine .name{font-weight:600;line-height:1.25;margin-bottom:3px;font-size:16px;letter-spacing:-.2px}
+.wine .sub{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:5px}
+.wine .sub.pair{color:#7a5a2e}
+.wine .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px;align-items:center}
+.badge{font-size:11.5px;padding:3px 8px;border-radius:999px;background:var(--fill);color:#5d5953;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;font-weight:500}
+.badge.ok{background:#e4f1ea;color:var(--ok)} .badge.warn{background:#fbefd9;color:var(--warn)} .badge.bad{background:#fbe3e1;color:var(--bad)} .badge.info{background:#e5edf5;color:var(--info)}
+.qty{position:absolute;right:12px;top:12px;background:var(--fill);color:var(--ink);border-radius:999px;min-width:30px;text-align:center;padding:3px 9px;font-weight:700;font-size:13.5px}
+.wine.empty .qty{background:#eee;color:#999}
+.stripe{position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0}
+.empty-state{text-align:center;color:var(--muted);padding:44px 10px}
+.fab{position:fixed;right:18px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:21;background:var(--wine);color:#fff;border:0;border-radius:999px;width:56px;height:56px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(31,77,74,.35);cursor:pointer}
+.fab svg.i{width:26px;height:26px;stroke-width:2.2}
+dialog{border:0;border-radius:22px;padding:0;width:min(720px,100vw);max-height:94vh;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+@media (max-width:620px){ dialog:not(#lightbox):not(#dlgAsk){width:100vw;max-width:100vw;height:100%;max-height:100%;margin:0;border-radius:0;padding-top:env(safe-area-inset-top)} }
+.dlg-head{position:sticky;top:0;background:rgba(243,241,237,.9);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);padding:12px 16px;display:flex;align-items:center;gap:10px;z-index:2;border-bottom:.5px solid rgba(0,0,0,.08)}
+.dlg-head h2{font-size:17px;margin:0;flex:1;font-weight:600;letter-spacing:-.2px}
+.dlg-head button{background:var(--fill);border:0;color:#5d5953;border-radius:999px;width:32px;height:32px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.dlg-body{padding:14px 16px 24px;overflow:auto}
+.section{background:var(--card);border-radius:var(--r);padding:14px 16px;margin-bottom:12px;box-shadow:var(--shadow)}
+.section h3{margin:0 0 10px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+.hero{display:flex;justify-content:center;background:#fff;border-radius:var(--r);margin-bottom:12px;box-shadow:var(--shadow);overflow:hidden}
+.hero img{max-height:300px;max-width:100%;object-fit:contain;cursor:zoom-in;display:block}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px 16px}
+.kv div small{display:block;color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--muted)}
+label.f input,label.f select,label.f textarea{padding:10px 12px;border-radius:11px;border:0;background:var(--fill);color:var(--ink);font-size:16px;width:100%;outline:none}
+label.f input:focus,label.f select:focus,label.f textarea:focus{box-shadow:0 0 0 2px rgba(31,77,74,.35)}
+label.f textarea{min-height:84px;resize:vertical}
+label.f.wide{grid-column:1/-1}
+.btn{border:0;background:var(--fill);border-radius:12px;padding:10px 15px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:15px;color:var(--ink)}
+.btn:hover{filter:brightness(.97)}
+.btn.primary{background:var(--wine);color:#fff}
+.btn.primary:hover{background:var(--wine2)}
+.btn:disabled{opacity:.45}
+.btn.danger{color:var(--bad);background:#fbe9e7}
+.btn.small{padding:6px 10px;font-size:13px;border-radius:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.photos{display:flex;gap:10px;flex-wrap:wrap}
+.photo{position:relative;width:104px;height:140px;border-radius:12px;overflow:hidden;background:#fff;border:.5px solid var(--line)}
+.photo img{width:100%;height:100%;object-fit:contain;cursor:zoom-in}
+.photo button{position:absolute;top:5px;right:5px;border:0;background:rgba(0,0,0,.5);color:#fff;border-radius:999px;width:24px;height:24px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px}
+.stepper{display:inline-flex;align-items:center;border-radius:12px;overflow:hidden;background:var(--fill)}
+.stepper button{border:0;background:none;width:42px;height:38px;font-size:20px;cursor:pointer;color:var(--wine)}
+.stepper b{min-width:36px;text-align:center;font-size:18px}
+.tasting{border-top:.5px solid var(--line);padding:10px 0}
+.tasting:first-child{border-top:0;padding-top:0}
+.tasting .when{font-weight:600}
+.stars{color:var(--brass);letter-spacing:1px}
+.star-input{display:inline-flex;gap:2px}
+.star-input button{border:0;background:none;font-size:26px;cursor:pointer;color:#ddd8d1;padding:0 2px}
+.star-input button.on{color:var(--brass)}
+.people{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.people .chip{font-size:13px;padding:5px 11px}
+.muted{color:var(--muted)}
+.hint{font-size:13px;color:var(--muted)}
+.ico{display:inline-flex;align-items:center;gap:5px}
+.card-list .item{background:var(--card);border-radius:var(--r);padding:12px 14px;margin-bottom:8px;box-shadow:var(--shadow)}
+table.preview{width:100%;border-collapse:collapse;font-size:12.5px}
+table.preview th,table.preview td{border-bottom:.5px solid var(--line);padding:5px 6px;text-align:left;white-space:nowrap}
+.scroll-x{overflow-x:auto}
+.toast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(29,29,31,.92);color:#fff;padding:10px 16px;border-radius:14px;z-index:100;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90vw;font-size:14px}
+.toast.show{opacity:1}
+.links a{color:var(--wine);font-weight:600;margin-right:16px;text-decoration:none}
+.catres{max-height:300px;overflow:auto;margin-top:8px}
+.seg{display:flex;background:var(--fill);border-radius:11px;padding:3px;margin-bottom:14px}
+.seg button{flex:1;border:0;background:none;padding:7px;border-radius:9px;font:inherit;font-size:14px;font-weight:600;color:#5d5953;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.vlist .catitem{background:var(--card);margin-bottom:8px;padding:10px 12px;border-radius:var(--r);box-shadow:var(--shadow)}
+.vlist .catitem img,.vlist .catitem .ph{width:52px;height:72px}
+.vlist .catitem .add{margin-left:auto;flex:none;width:34px;height:34px;padding:0;justify-content:center;border-radius:999px;color:var(--wine)}
+.catitem{display:flex;gap:12px;align-items:center;padding:6px;border-radius:12px;cursor:pointer}
+.catitem:hover{background:#faf9f7}
+.catitem img,.catitem .ph{width:40px;height:54px;object-fit:contain;background:#fff;border-radius:8px;flex:none;display:flex;align-items:center;justify-content:center;color:#b9b3ab}
+.catitem .t{font-weight:600;font-size:15px;line-height:1.25}.catitem .s{font-size:12.5px;color:var(--muted)}
+.view{display:none}.view.on{display:block}
+.bar{height:8px;border-radius:6px;background:var(--fill);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--wine)}
+.statrow{display:grid;grid-template-columns:140px 1fr 50px;gap:10px;align-items:center;margin:7px 0;font-size:14px}
+#lightbox{width:100vw;height:100vh;max-width:100vw;max-height:100vh;margin:0;background:transparent;box-shadow:none;display:none;align-items:center;justify-content:center}
+#lightbox[open]{display:flex}
+#lightbox::backdrop{background:rgba(0,0,0,.88)}
+#lightbox img{width:min(92vw,560px);max-height:82vh;object-fit:contain;display:block;border-radius:16px;background:#fff}
+#lightbox .lbx{position:fixed;top:calc(env(safe-area-inset-top) + 14px);right:14px;border:0;background:rgba(255,255,255,.18);color:#fff;border-radius:999px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+#lightbox .lbn{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 18px);left:0;right:0;text-align:center;color:#fff;font-size:14px;opacity:.8}
+@media (max-width:520px){.list{grid-template-columns:1fr} .stats{display:flex;overflow-x:auto;gap:8px;margin:0 -16px 14px;padding:2px 16px 4px;scroll-snap-type:x mandatory;scrollbar-width:none} .stats::-webkit-scrollbar{display:none} .stat{flex:0 0 auto;min-width:112px;padding:10px 12px;scroll-snap-align:start} .stat b{font-size:18px;white-space:nowrap} .stat span{font-size:11.5px;white-space:nowrap} .toolbar select{flex:1 1 calc(50% - 4px);min-width:0;font-size:14px;padding:9px 10px} header .sync{font-size:0;gap:0} header .sync svg{font-size:16px} header h1{font-size:26px} .statrow{grid-template-columns:100px 1fr 40px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1><small>Zaddy's</small>Weinkeller</h1>
+    <span id="syncState" class="sync" title=""></span>
+    <button class="hbtn" id="btnExportQuick" title="Exportieren" aria-label="Exportieren"><i data-i="share"></i></button>
+  </div>
+</header>
+
+<main>
+  <!-- KELLER -->
+  <section class="view on" id="view-cellar">
+    <div id="banner"></div>
+    <div class="stats" id="stats"></div>
+    <div class="toolbar">
+      <input type="search" id="q" placeholder="Suchen: Name, Traube, Produzent, Region, Notiz …">
+      <select id="fCountry"><option value="">Alle Länder</option></select>
+      <select id="fStatus">
+        <option value="">Jede Trinkreife</option>
+        <option value="ready">Trinkreif</option>
+        <option value="last">Jetzt trinken (letztes Jahr)</option>
+        <option value="over">Über dem Zeitfenster</option>
+        <option value="young">Noch lagern</option>
+        <option value="unknown">Ohne Angabe</option>
+      </select>
+      <select id="fPair"><option value="">Passt zu …</option></select>
+      <select id="sort">
+        <option value="name">Sortieren: Name</option>
+        <option value="vintage">Jahrgang (alt → jung)</option>
+        <option value="vintageDesc">Jahrgang (jung → alt)</option>
+        <option value="drink">Dringlichkeit Trinkreife</option>
+        <option value="priceDesc">Preis (hoch → tief)</option>
+        <option value="qtyDesc">Anzahl Flaschen</option>
+        <option value="country">Land / Region</option>
+        <option value="updated">Zuletzt geändert</option>
+      </select>
+    </div>
+    <div class="chips" id="typeChips"></div>
+    <div class="row" style="margin:-2px 0 10px">
+      <label class="hint"><input type="checkbox" id="showEmpty"> Ausgetrunkene Weine anzeigen</label>
+      <span class="hint" id="resultInfo" style="margin-left:auto"></span>
+    </div>
+    <div class="list" id="list"></div>
+  </section>
+
+  <!-- VERLAUF -->
+  <section class="view" id="view-history">
+    <div class="toolbar">
+      <input type="search" id="hq" placeholder="Verlauf durchsuchen: Wein, Person, Anlass …">
+      <select id="hPerson"><option value="">Alle Personen</option></select>
+    </div>
+    <div class="card-list" id="historyList"></div>
+  </section>
+
+  <!-- STATISTIK -->
+  <section class="view" id="view-stats">
+    <div class="section"><h3>Flaschen nach Art</h3><div id="stType"></div></div>
+    <div class="section"><h3>Flaschen nach Land</h3><div id="stCountry"></div></div>
+    <div class="section"><h3>Trinkreife</h3><div id="stDrink"></div></div>
+    <div class="section"><h3>Top Traubensorten</h3><div id="stGrape"></div></div>
+    <div class="section"><h3>Händler / Bezugsquellen</h3><div id="stDealer"></div></div>
+  </section>
+
+  <!-- WISSEN -->
+  <section class="view" id="view-know">
+    <div class="seg"><button data-seg="know" class="on"><i data-i="book"></i>Wissen</button><button data-seg="dir"><i data-i="list"></i>Weinverzeichnis</button></div>
+    <div id="segKnow">
+      <div class="toolbar"><input type="search" id="kq" placeholder="Suchen: Traube, Region, Geschmack, Speise …"></div>
+      <div class="chips" id="kChips"></div>
+      <p class="hint" style="margin:0 0 10px">Traubensorten, Weinregionen und Weinstile zu deinem Keller. Unter jedem Eintrag siehst du, welche deiner Weine dazugehören.</p>
+      <div id="kList"></div>
+    </div>
+    <div id="segDir" hidden>
+      <div class="toolbar">
+        <input type="search" id="vq" placeholder="Suchen: Name, Traube, Region, Jahrgang …">
+        <select id="vType"><option value="">Alle Arten</option></select>
+        <select id="vSort"><option value="name">Sortieren: Name</option><option value="priceAsc">Preis (tief → hoch)</option><option value="priceDesc">Preis (hoch → tief)</option><option value="vintage">Jahrgang (alt → jung)</option></select>
+      </div>
+      <div class="chips" id="vChips"></div>
+      <p class="hint" id="vInfo" style="margin:0 0 10px"></p>
+      <div class="vlist" id="vList"></div>
+    </div>
+  </section>
+
+  <!-- DATEN -->
+  <section class="view" id="view-data">
+    <div class="section">
+      <h3>Export</h3>
+      <p class="hint">Exportiert die vorhandenen Weine (Anzahl &gt; 0). Wenn im Keller ein Filter aktiv ist, kannst du stattdessen nur die gefilterte Auswahl exportieren.</p>
+      <label class="hint"><input type="checkbox" id="exportFiltered"> Nur aktuelle Filterauswahl exportieren</label>
+      <div class="row" style="margin-top:10px">
+        <button class="btn primary" id="btnPdf"><i data-i="file"></i>PDF-Liste</button>
+        <button class="btn primary" id="btnXlsx"><i data-i="table"></i>Excel-Liste</button>
+        <button class="btn" id="btnCsv">CSV</button>
+      </div>
+    </div>
+    <div class="section" id="aiSection" hidden>
+      <h3>Rechnung, Webseite oder Foto einlesen (KI)</h3>
+      <p class="hint">Claude liest Rechnungen (PDF oder Foto), Etiketten-Fotos, Weinlisten oder kopierten Text aus einem Webshop und schlägt die Weine zur Übernahme vor. Für eine Shop-Seite wie riemdaepp.ch: Seite öffnen, Text markieren und kopieren, hier einfügen, oder einen Screenshot hochladen.</p>
+      <label class="f wide">Text einfügen (optional)<textarea id="aiText" placeholder="z. B. Rechnungspositionen, E-Mail-Bestätigung oder Text einer Produktseite …"></textarea></label>
+      <input type="file" id="aiFile" accept="image/*,.pdf,application/pdf" multiple hidden>
+      <div class="row" style="margin-top:10px">
+        <button class="btn" id="btnAiFile"><i data-i="clip"></i>Rechnung / Foto / PDF wählen</button>
+        <span class="hint" id="aiFiles"></span>
+      </div>
+      <div class="row" style="margin-top:10px"><button class="btn primary" id="btnAiRun"><i data-i="spark"></i>Weine erkennen</button><span class="hint" id="aiStatus"></span></div>
+      <div id="aiPreview" style="margin-top:12px"></div>
+    </div>
+    <div class="section">
+      <h3>Import (Excel / CSV)</h3>
+      <p class="hint">Liest Weinlisten als .xlsx, .xls oder .csv ein. Spalten werden anhand der Überschrift erkannt (z.&nbsp;B. Name, Sorte, Art, Jahrgang, Verkäufer, Land, Volumen, Preis, Anzahl, Lagerung, Bemerkungen), also auch deine Liste „Vino in my cellar“.</p>
+      <input type="file" id="importFile" accept=".xlsx,.xls,.csv,.ods" hidden>
+      <button class="btn primary" id="btnImport"><i data-i="upload"></i>Datei auswählen …</button>
+      <div id="importPreview" style="margin-top:12px"></div>
+    </div>
+    <div class="section">
+      <h3>Datensicherung</h3>
+      <p class="hint">Deine Daten (inkl. Fotos und Verkostungen) liegen nur in diesem Browser auf diesem Gerät. Erstelle regelmässig eine Sicherung, um sie zu behalten oder auf ein anderes Gerät zu übertragen.</p>
+      <div class="row">
+        <button class="btn" id="btnBackup"><i data-i="save"></i>Sicherung erstellen</button>
+        <input type="file" id="restoreFile" accept=".json,application/json" hidden>
+        <button class="btn" id="btnRestore"><i data-i="restore"></i>Sicherung wiederherstellen</button>
+      </div>
+      <p class="hint" id="lastBackup" style="margin-top:8px"></p>
+    </div>
+    <div class="section">
+      <h3>Zurücksetzen</h3>
+      <div class="row">
+        <button class="btn" id="btnReseed">Startliste (Vino in my cellar 2026) neu laden</button>
+        <button class="btn danger" id="btnWipe">Alle Daten löschen</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<button class="fab" id="fab" aria-label="Wein hinzufügen"><i data-i="plus"></i></button>
+
+<nav class="tabs">
+  <button data-view="cellar" class="on"><span class="ic"><i data-i="bottle"></i></span>Keller</button>
+  <button data-view="history"><span class="ic"><i data-i="glass"></i></span>Verlauf</button>
+  <button data-view="know"><span class="ic"><i data-i="book"></i></span>Wissen</button>
+  <button data-view="stats"><span class="ic"><i data-i="chart"></i></span>Statistik</button>
+  <button data-view="data"><span class="ic"><i data-i="swap"></i></span>Daten</button>
+</nav>
+
+<!-- DETAIL -->
+<dialog id="dlgDetail">
+  <div class="dlg-head"><h2 id="dTitle">Wein</h2><button data-close aria-label="Schliessen"><i data-i="x"></i></button></div>
+  <div class="dlg-body" id="dBody"></div>
+</dialog>
+
+<!-- EDIT -->
+<dialog id="dlgEdit">
+  <form method="dialog" id="editForm">
+    <div class="dlg-head"><h2 id="eTitle">Wein bearbeiten</h2><button type="button" data-close aria-label="Schliessen"><i data-i="x"></i></button></div>
+    <div class="dlg-body">
+      <div class="section" id="catSection" hidden>
+        <h3>Aus dem Verzeichnis übernehmen</h3>
+        <input type="search" id="catQ" placeholder="Wein suchen: Name, Traube, Händler, Land …" style="width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);font-size:16px">
+        <div id="catRes" class="catres"></div>
+        <p class="hint" style="margin:6px 0 0" id="catInfo"></p>
+      </div>
+      <div class="section">
+        <h3>Wein</h3>
+        <div class="grid">
+          <label class="f wide">Name *<input name="name" required list="dl-name"></label>
+          <label class="f">Produzent / Weingut<input name="producer" list="dl-producer"></label>
+          <label class="f">Traubensorte(n)<input name="grape" list="dl-grape"></label>
+          <label class="f">Art<select name="type"></select></label>
+          <label class="f">Jahrgang<input name="vintage" type="number" min="1900" max="2100" placeholder="leer = ohne Jahrgang"></label>
+          <label class="f">Label / Appellation<input name="appellation" list="dl-appellation" placeholder="z. B. Piemonte DOCG"></label>
+          <label class="f">Region / Ort<input name="region" list="dl-region"></label>
+          <label class="f">Land<input name="country" list="dl-country" placeholder="ITA, CH, ESP, FRA …"></label>
+          <label class="f">Alkohol (%)<input name="alcohol" type="number" step="0.1" min="0" max="80"></label>
+        </div>
+      </div>
+      <div class="section">
+        <h3>Bestand &amp; Kauf</h3>
+        <div class="grid">
+          <label class="f">Anzahl Flaschen<input name="quantity" type="number" min="0" step="1" value="1"></label>
+          <label class="f">Flaschengrösse<select name="volume">
+            <option value="0.187">0,187 l (Piccolo)</option><option value="0.375">0,375 l (Halbe)</option><option value="0.5">0,5 l</option>
+            <option value="0.7">0,7 l</option><option value="0.75" selected>0,75 l</option><option value="1">1,0 l</option>
+            <option value="1.5">1,5 l (Magnum)</option><option value="3">3,0 l (Doppelmagnum)</option><option value="6">6,0 l</option>
+          </select></label>
+          <label class="f">Preis pro Flasche<input name="price" type="number" step="0.01" min="0"></label>
+          <label class="f">Währung<select name="currency"><option>CHF</option><option>EUR</option><option>USD</option></select></label>
+          <label class="f">Händler / Bezugsquelle<input name="dealer" list="dl-dealer"></label>
+          <label class="f">Kaufdatum<input name="purchaseDate" type="date"></label>
+          <label class="f">Geschenk von<input name="giftFrom" list="dl-gift"></label>
+          <label class="f">Lagerort im Keller<input name="location" list="dl-location" placeholder="z. B. Regal A, Fach 3"></label>
+        </div>
+      </div>
+      <div class="section">
+        <h3>Trinkreife</h3>
+        <div class="grid">
+          <label class="f">Trinkbar ab (Jahr)<input name="drinkFrom" type="number" min="1900" max="2150"></label>
+          <label class="f">Trinkbar bis (Jahr)<input name="drinkTo" type="number" min="1900" max="2150"></label>
+          <label class="f wide">Notiz zur Trinkreife<input name="drinkWindowText" placeholder="z. B. Potenzial 2028-2030+"></label>
+        </div>
+      </div>
+      <div class="section">
+        <h3>Meine Bemerkungen</h3>
+        <div class="grid">
+          <label class="f wide">Beschrieb (Stil, Geschmack)<textarea name="description" placeholder="z. B. Saftige Barbera mit roter Frucht und frischer Säure"></textarea></label>
+          <label class="f wide">Aromen (Komma-getrennt)<input name="aromas" placeholder="z. B. Kirsche, Dunkle Schokolade, Kaffee"></label>
+          <label class="f wide">Passt zu (Komma-getrennt)<input name="pairing" placeholder="z. B. Wild, Rotes Fleisch, Käse"></label>
+          <label class="f">Körper<select name="body"><option value="">–</option><option value="leicht">leicht</option><option value="mittel">mittel</option><option value="kräftig">kräftig</option></select></label>
+          <label class="f wide">Bemerkungen<textarea name="notes" placeholder="Eigener Kommentar, Speiseempfehlung, Eindruck …"></textarea></label>
+          <label class="f">Eigene Bewertung<span class="star-input" id="editStars"></span><input type="hidden" name="rating"></label>
+        </div>
+      </div>
+      <div class="row" style="justify-content:space-between">
+        <button type="button" class="btn danger" id="btnDelete">Löschen</button>
+        <div class="row"><button type="button" class="btn" data-close>Abbrechen</button><button type="submit" class="btn primary">Speichern</button></div>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<!-- TRINKEN -->
+<dialog id="dlgDrink">
+  <form method="dialog" id="drinkForm">
+    <div class="dlg-head"><h2 id="drTitle">Flasche getrunken</h2><button type="button" data-close aria-label="Schliessen"><i data-i="x"></i></button></div>
+    <div class="dlg-body">
+      <div class="section">
+        <div class="grid">
+          <label class="f">Datum<input name="date" type="date" required></label>
+          <label class="f">Anzahl Flaschen<input name="bottles" type="number" min="1" value="1"></label>
+          <label class="f wide">Mit wem? (Komma-getrennt oder antippen)<input name="people" id="drPeople" list="dl-people" placeholder="z. B. Peter, Erika"></label>
+        </div>
+        <div class="people" id="drPeopleChips"></div>
+        <div class="grid" style="margin-top:10px">
+          <label class="f">Anlass / Ort<input name="occasion" list="dl-occasion" placeholder="z. B. Geburtstag, Raclette-Abend"></label>
+          <label class="f">Bewertung<span class="star-input" id="drinkStars"></span><input type="hidden" name="rating"></label>
+          <label class="f wide">Eindruck / Notiz<textarea name="note" placeholder="Wie war er? Speise dazu?"></textarea></label>
+        </div>
+        <label class="hint"><input type="checkbox" name="noDeduct" id="drNoDeduct"> Nur Notiz erfassen, Bestand nicht verringern</label>
+      </div>
+      <div class="row" style="justify-content:flex-end"><button type="button" class="btn" data-close>Abbrechen</button><button class="btn primary" type="submit">Speichern</button></div>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlgAsk" style="width:min(460px,94vw)">
+  <div class="dlg-body"><p id="askMsg" style="white-space:pre-wrap;margin:4px 0 16px"></p>
+  <div class="row" style="justify-content:flex-end"><button type="button" class="btn" id="askCancel">Abbrechen</button><button type="button" class="btn primary" id="askOk">OK</button></div></div>
+</dialog>
+
+<dialog id="lightbox"><button class="lbx" aria-label="Schliessen"><i data-i="x"></i></button><img alt=""><div class="lbn"></div></dialog>
+
+<input type="file" id="photoFile" accept="image/*" multiple hidden>
+<input type="file" id="photoCam" accept="image/*" capture="environment" hidden>
+
+<div id="datalists"></div>
+<div class="toast" id="toast"></div>
+
+<script src="lib/xlsx.full.min.js"></script>
+<script src="lib/jspdf.umd.min.js"></script>
+<script src="lib/jspdf.plugin.autotable.min.js"></script>
+<script>
+const SEED = [];
+const PWA = true;
+const KNOW = [{"kind": "Traube", "name": "Nebbiolo", "aka": "Chiavennasca, Spanna", "color": "Rot", "match": ["nebbiolo", "chiavennasca"], "origin": "Piemont (Barolo, Barbaresco, Langhe, Roero) und im Veltlin in der Lombardei, wo sie Chiavennasca heisst. Ausserhalb Norditaliens ist sie selten.", "taste": "Helle Farbe, aber viel Kraft: Rosen, Veilchen, Kirsche, Himbeere, mit dem Alter Teer, Leder, Trüffel und getrocknete Kräuter. Hohe Säure und markantes Tannin.", "special": "Der Name kommt von «nebbia» (Nebel), weil sie spät im Oktober bei Nebel geerntet wird. Gilt als eine der edelsten Trauben der Welt. Junge Weine sind oft verschlossen und brauchen Jahre der Lagerung; vor dem Trinken dekantieren.", "food": "Wild, geschmortes Rind (Brasato al Barolo), Trüffelgerichte, Risotto, gereifter Käse.", "id": "k00", "prof": {"body": 4, "acid": 5, "tannin": 5, "sweet": 1, "arom": 4}, "berry": "#5a2a43"}, {"kind": "Traube", "name": "Barbera", "aka": "", "color": "Rot", "match": ["barbera", "nizza"], "origin": "Piemont, vor allem um Asti (Barbera d'Asti, Nizza) und Alba (Barbera d'Alba). Die meistangebaute rote Traube des Piemonts.", "taste": "Saftige Kirsche, Pflaume, Brombeere, Veilchen; wenig Tannin, aber sehr frische Säure. Mit Holzausbau kommen Vanille, Kakao und Gewürze dazu.", "special": "Lange der «Alltagswein» der Piemontesen, heute gibt es auch grosse Lagenweine. Nizza DOCG (seit 2014) ist die Spitzenstufe der Barbera aus dem Asti-Gebiet. Dank der Säure ein idealer Begleiter zu fettigen und tomatigen Gerichten.", "food": "Pasta mit Tomaten- oder Fleischsauce, Pizza, Salumi, Vitello tonnato, Kaninchen, Schmorgerichte.", "id": "k01", "prof": {"body": 3, "acid": 5, "tannin": 2, "sweet": 1, "arom": 3}, "berry": "#3d1838"}, {"kind": "Traube", "name": "Arneis", "aka": "", "color": "Weiss", "match": ["arneis"], "origin": "Roero und Langhe im Piemont. Wurde in den 1970er-Jahren vor dem Aussterben gerettet.", "taste": "Birne, Apfel, weisse Blüten, Kamille, Mandel im Abgang; eher sanfte Säure.", "special": "«Arneis» heisst im Dialekt «kleiner Schlingel», weil die Rebe schwierig anzubauen ist. Wird manchmal «Barolo bianco» genannt. Jung trinken.", "food": "Apéro, Vorspeisen, Fisch, Gemüse, leichte Pasta.", "id": "k02", "prof": {"body": 2, "acid": 2, "tannin": null, "sweet": 1, "arom": 3}, "berry": "#cfd27e"}, {"kind": "Traube", "name": "Cortese", "aka": "", "color": "Weiss", "match": ["cortese", "gavi"], "origin": "Südöstliches Piemont (Alto Monferrato, Gavi). Bekanntester Wein ist der Gavi.", "taste": "Zitrone, grüner Apfel, Mandel, leicht mineralisch; schlank und frisch.", "special": "Ein klassischer Wein zu Meeresfrüchten, oft getrunken in Ligurien gleich nebenan.", "food": "Meeresfrüchte, Fisch, Pesto, Apéro.", "id": "k03", "prof": {"body": 2, "acid": 4, "tannin": null, "sweet": 1, "arom": 2}, "berry": "#c4cf86"}, {"kind": "Traube", "name": "Moscato", "aka": "Muscat, Muskateller", "color": "Weiss", "match": ["moscato", "muskat"], "origin": "Weltweit verbreitet; in Italien besonders das Piemont (Canelli, Asti). Moscato Bianco ist eine der ältesten Rebsorten überhaupt.", "taste": "Sehr traubig: Pfirsich, Aprikose, Orangenblüte, Holunder, Salbei. Süss, leicht perlend.", "special": "Beim Moscato d'Asti wird die Gärung früh gestoppt, darum hat er nur rund 5 % Alkohol und viel natürliche Süsse. Jung trinken, gut gekühlt.", "food": "Desserts mit Früchten, Panettone, Gebäck, Apéro im Sommer.", "id": "k04", "prof": {"body": 2, "acid": 3, "tannin": null, "sweet": 5, "arom": 5}, "berry": "#d8c768"}, {"kind": "Traube", "name": "Chasselas", "aka": "Fendant, Gutedel", "color": "Weiss", "match": ["chasselas", "fendant", "gutedel"], "origin": "Die Schweizer Traube schlechthin: Waadt (Lavaux, La Côte, Chablais), im Wallis als Fendant, am Bielersee. In Deutschland heisst sie Gutedel.", "taste": "Zart und neutral: Lindenblüte, Zitrus, Apfel, Mandel, oft ein mineralischer Feuerstein-Ton. Wenig Säure.", "special": "Spiegelt den Boden besonders klar, darum schmeckt jeder Ort anders. Das Lavaux mit seinen Terrassen am Genfersee ist UNESCO-Welterbe. Fendant ist der Walliser Name.", "food": "Raclette, Fondue, Käse, Apéro, Eglifilets, Seefisch.", "id": "k05", "prof": {"body": 2, "acid": 2, "tannin": null, "sweet": 1, "arom": 2}, "berry": "#cdd48d"}, {"kind": "Traube", "name": "Gewürztraminer", "aka": "", "color": "Weiss", "match": ["gewürztraminer", "gewurztraminer"], "origin": "Elsass, Südtirol (Tramin), Wallis, Pfalz.", "taste": "Sehr intensiv: Litschi, Rosen, Ingwer, exotische Früchte; vollmundig und oft mit etwas Restsüsse.", "special": "Die rosa Beeren machen ihn zum aromatischsten Weisswein überhaupt. Wenig Säure, darum fühlt er sich ölig und üppig an.", "food": "Asiatische und scharfe Küche, Curry, würziger Käse (Münster), Foie gras.", "id": "k06", "prof": {"body": 4, "acid": 2, "tannin": null, "sweet": 3, "arom": 5}, "berry": "#c78f8a"}, {"kind": "Traube", "name": "Pinot noir", "aka": "Blauburgunder, Spätburgunder", "color": "Rot", "match": ["pinot noir", "blauburgunder", "pinot nero"], "origin": "Burgund ist die Heimat; dazu Champagne, Deutschland (Spätburgunder), die Schweiz (Graubünden, Wallis, Neuenburg), Neuseeland, Oregon. Wichtigste Rotweintraube der Schweiz.", "taste": "Himbeere, Kirsche, Erdbeere, mit dem Alter Waldboden und Pilze. Hell, feines Tannin, frische Säure.", "special": "Gilt als sehr anspruchsvoll im Anbau, spiegelt aber das Terroir besonders fein. Leicht gekühlt (14–16 °C) am besten.", "food": "Geflügel, Kalb, Lachs, Pilzgerichte, Käse.", "id": "k07", "prof": {"body": 2, "acid": 4, "tannin": 2, "sweet": 1, "arom": 3}, "berry": "#4a2a4e"}, {"kind": "Traube", "name": "Sangiovese", "aka": "", "color": "Rot", "match": ["sangiovese", "chianti", "brunello"], "origin": "Toskana (Chianti, Brunello di Montalcino, Vino Nobile), Romagna, Umbrien. Meistangebaute Rotweintraube Italiens.", "taste": "Sauerkirsche, Pflaume, Tomatenblatt, Kräuter, Tabak, Leder; markante Säure und feste Tannine.", "special": "Name von «sanguis Jovis», Blut des Jupiter. Im Chianti Classico ist Gran Selezione seit 2014 die höchste Stufe (Trauben nur vom eigenen Gut, lange Reife).", "food": "Bistecca alla Fiorentina, Pasta mit Ragù, Pizza, Pecorino.", "id": "k08", "prof": {"body": 3, "acid": 5, "tannin": 4, "sweet": 1, "arom": 3}, "berry": "#4b2040"}, {"kind": "Traube", "name": "Tempranillo", "aka": "Tinto Fino, Tinta Roriz", "color": "Rot", "match": ["tempranillo", "rioja", "ribera", "tinta del país", "tinto fino"], "origin": "Spanien: Rioja, Ribera del Duero (dort Tinto Fino), Toro, Cigales, Navarra; in Portugal als Tinta Roriz.", "taste": "Kirsche, Pflaume, Erdbeere, Tabak, Leder; mit amerikanischer Eiche Vanille, Kokos und Dill.", "special": "Der Name kommt von «temprano» (früh), weil sie früh reif ist. In Spanien sagt die Reifestufe viel: Joven (jung), Roble (kurz im Holz), Crianza (2 Jahre, davon 1 im Fass in Rioja), Reserva (3 Jahre), Gran Reserva (5 Jahre, davon 2 im Fass).", "food": "Lamm, Grilladen, Chorizo, Tapas, Manchego.", "id": "k09", "prof": {"body": 4, "acid": 3, "tannin": 4, "sweet": 1, "arom": 3}, "berry": "#2f1a3d"}, {"kind": "Traube", "name": "Garnacha / Grenache", "aka": "", "color": "Rot", "match": ["garnacha", "grenache"], "origin": "Spanien (Aragón, Rioja, Priorat) und Südfrankreich (Châteauneuf-du-Pape, Côtes du Rhône).", "taste": "Reife Erdbeere, Himbeere, Gewürze, Kräuter; viel Alkohol, weiche Tannine.", "special": "Mag Hitze und Trockenheit. Fast immer Teil der Cuvée im Châteauneuf und im Rioja.", "food": "Lamm, Grill, mediterrane Schmorgerichte.", "id": "k10", "prof": {"body": 4, "acid": 2, "tannin": 3, "sweet": 1, "arom": 3}, "berry": "#4f2244"}, {"kind": "Traube", "name": "Mazuelo / Carignan", "aka": "", "color": "Rot", "match": ["mazuelo", "carignan", "cariñena"], "origin": "Rioja, Katalonien, Südfrankreich, Sardinien (Carignano).", "taste": "Dunkle Frucht, Würze, kräftige Säure und Tannin.", "special": "Wird meist in kleinen Mengen beigemischt, um einem Wein Säure und Farbe zu geben.", "food": "Grill, Eintöpfe.", "id": "k11", "prof": {"body": 3, "acid": 4, "tannin": 4, "sweet": 1, "arom": 2}, "berry": "#2c1735"}, {"kind": "Traube", "name": "Primitivo", "aka": "Zinfandel", "color": "Rot", "match": ["primitivo", "zinfandel"], "origin": "Apulien in Süditalien (Manduria, Gioia del Colle); identisch mit dem kalifornischen Zinfandel. Ursprung in Kroatien.", "taste": "Sehr reife dunkle Frucht: Pflaume, Feige, Brombeere, Rosinen, Schokolade; weich und oft fruchtsüss, viel Alkohol.", "special": "«Primitivo» heisst die Frühe, weil sie sehr früh reif wird. Primitivo di Manduria ist die bekannteste Herkunft.", "food": "Grilladen, Burger, Lasagne, würziger Hartkäse.", "id": "k12", "prof": {"body": 5, "acid": 2, "tannin": 3, "sweet": 2, "arom": 4}, "berry": "#2a1636"}, {"kind": "Traube", "name": "Negroamaro", "aka": "", "color": "Rot", "match": ["negroamaro"], "origin": "Salento im Süden Apuliens, der «Absatz» des italienischen Stiefels.", "taste": "Pflaume, Schwarzkirsche, Schokolade, Gewürze, ein leicht bitterer Abgang (amaro).", "special": "Der Name verbindet «niger» und «mavros», zweimal «schwarz». Wird auch für Rosé verwendet und oft mit Primitivo verschnitten.", "food": "Pasta, Pizza, Grill, Orecchiette mit Fleischsauce.", "id": "k13", "prof": {"body": 4, "acid": 3, "tannin": 3, "sweet": 1, "arom": 3}, "berry": "#25142f"}, {"kind": "Traube", "name": "Nero di Troia", "aka": "Uva di Troia", "color": "Rot", "match": ["nero di troia", "uva di troia"], "origin": "Nordapulien (Castel del Monte, Foggia).", "taste": "Brombeere, Pflaume, Veilchen, Pfeffer; kräftige, aber reife Tannine.", "special": "Eine autochthone Traube, die laut Legende von den Griechen aus Troja nach Apulien gebracht wurde.", "food": "Rotes Fleisch, Lamm, Grill.", "id": "k14", "prof": {"body": 4, "acid": 3, "tannin": 4, "sweet": 1, "arom": 3}, "berry": "#28162f"}, {"kind": "Traube", "name": "Nero d'Avola", "aka": "Calabrese", "color": "Rot", "match": ["nero d'avola", "nero d’avola"], "origin": "Sizilien, vor allem der Südosten um Avola und Noto.", "taste": "Schwarzkirsche, Pflaume, Kakao, Gewürze, Süssholz; weich, warm und vollmundig.", "special": "Wichtigste Rotweintraube Siziliens, auch Calabrese genannt.", "food": "Grill, Pasta alla Norma, Thunfisch, Pizza.", "id": "k15", "prof": {"body": 4, "acid": 3, "tannin": 3, "sweet": 1, "arom": 3}, "berry": "#2a1533"}, {"kind": "Traube", "name": "Malbec", "aka": "Côt", "color": "Rot", "match": ["malbec"], "origin": "Ursprünglich aus Cahors (Südwestfrankreich), heute vor allem in Argentinien (Mendoza). Vereinzelt in Italien.", "taste": "Brombeere, Pflaume, Veilchen, Schokolade; dunkel, samtig, weiche Tannine.", "special": "In Argentinien wächst er in grosser Höhe und ergibt sehr dunkle, weiche Weine.", "food": "Steak, Grill, Burger, Empanadas.", "id": "k16", "prof": {"body": 4, "acid": 3, "tannin": 3, "sweet": 1, "arom": 3}, "berry": "#2b1a3f"}, {"kind": "Traube", "name": "Syrah", "aka": "Shiraz", "color": "Rot", "match": ["syrah", "shiraz"], "origin": "Nördliche Rhône (Hermitage, Côte-Rôtie), Südfrankreich, Wallis, Australien (Shiraz).", "taste": "Brombeere, Heidelbeere, schwarzer Pfeffer, Veilchen, Oliven, Rauch.", "special": "Kam um 1920 ins Wallis und ist dort heute eine der beliebtesten Sorten. Typisch ist der Pfeffer-Ton.", "food": "Lamm, Wild, Grill, würzige Gerichte.", "id": "k17", "prof": {"body": 4, "acid": 3, "tannin": 4, "sweet": 1, "arom": 4}, "berry": "#231838"}, {"kind": "Traube", "name": "Mourvèdre", "aka": "Monastrell", "color": "Rot", "match": ["mourvèdre", "mourvedre", "monastrell"], "origin": "Südfrankreich (Bandol, Rhône), Spanien (Monastrell).", "taste": "Dunkle Frucht, Leder, Wildnoten, Kräuter.", "special": "Gibt Cuvées Struktur und Langlebigkeit.", "food": "Wild, Lamm, Eintöpfe.", "id": "k18", "prof": {"body": 4, "acid": 3, "tannin": 5, "sweet": 1, "arom": 3}, "berry": "#211533"}, {"kind": "Traube", "name": "Merlot", "aka": "", "color": "Rot", "match": ["merlot"], "origin": "Bordeaux (Pomerol, Saint-Émilion), Tessin, weltweit verbreitet.", "taste": "Pflaume, Kirsche, Schokolade; weich, rund, samtige Tannine.", "special": "Im Tessin die Hauptsorte (rund 80 % der Rebfläche). Oft in Cuvées mit Cabernet Sauvignon.", "food": "Kalb, Geflügel, Pasta, Risotto.", "id": "k19", "prof": {"body": 3, "acid": 3, "tannin": 3, "sweet": 1, "arom": 3}, "berry": "#33203f"}, {"kind": "Traube", "name": "Cabernet Sauvignon", "aka": "", "color": "Rot", "match": ["cabernet"], "origin": "Bordeaux (Médoc), Kalifornien, Chile, Toskana (Supertuscans), weltweit.", "taste": "Schwarze Johannisbeere, Zeder, Paprika, Minze; kräftiges Tannin.", "special": "Eine Kreuzung aus Cabernet Franc und Sauvignon Blanc. Sehr lagerfähig.", "food": "Rotes Fleisch, Lamm, Hartkäse.", "id": "k20", "prof": {"body": 4, "acid": 4, "tannin": 5, "sweet": 1, "arom": 3}, "berry": "#221838"}, {"kind": "Traube", "name": "Gamay", "aka": "", "color": "Rot", "match": ["gamay"], "origin": "Beaujolais, Waadt, Genf, Wallis (in der Dôle mit Pinot noir).", "taste": "Kirsche, Himbeere, Banane bei jungen Weinen; leicht und saftig.", "special": "Die Dôle ist ein typischer Walliser Verschnitt aus Pinot noir und Gamay.", "food": "Charcuterie, Wurst, Geflügel.", "id": "k21", "prof": {"body": 2, "acid": 4, "tannin": 2, "sweet": 1, "arom": 3}, "berry": "#4a2650"}, {"kind": "Traube", "name": "Garanoir und Diolinoir", "aka": "", "color": "Rot", "match": ["garanoir", "diolinoir", "gamaret"], "origin": "Schweizer Neuzüchtungen der Forschungsanstalt Agroscope in Changins (Waadt), angebaut in der Westschweiz und im Wallis.", "taste": "Dunkle Farbe, Brombeere, Kirsche, Gewürze, weiche Tannine.", "special": "Garanoir und Gamaret sind Kreuzungen aus Gamay und Reichensteiner; Diolinoir ist eine Kreuzung aus Rouge de Diolly und Pinot noir. Sie geben Assemblagen Farbe und Fülle.", "food": "Grill, Wurst, Käse.", "id": "k22", "prof": {"body": 3, "acid": 3, "tannin": 3, "sweet": 1, "arom": 3}, "berry": "#2d1838"}, {"kind": "Traube", "name": "Cornalin", "aka": "", "color": "Rot", "match": ["cornalin"], "origin": "Wallis, eine alte einheimische Sorte, auch im Aostatal.", "taste": "Kirsche, Brombeere, Gewürze, kräftige Säure.", "special": "War fast verschwunden und ist heute ein Walliser Spezialitätenwein.", "food": "Wild, Trockenfleisch, Käse.", "id": "k23", "prof": {"body": 3, "acid": 4, "tannin": 3, "sweet": 1, "arom": 3}, "berry": "#3a1a36"}, {"kind": "Traube", "name": "Humagne rouge", "aka": "", "color": "Rot", "match": ["humagne"], "origin": "Wallis (aus dem Aostatal, dort Cornalin d'Aoste genannt).", "taste": "Wild, rustikal: Brombeere, Veilchen, Rinde, Waldnoten.", "special": "Eine typische Walliser Spezialität, passt gut zu Wildgerichten.", "food": "Wild, Wildpfeffer, Trockenfleisch.", "id": "k24", "prof": {"body": 3, "acid": 3, "tannin": 3, "sweet": 1, "arom": 3}, "berry": "#35203a"}, {"kind": "Traube", "name": "Teroldego", "aka": "", "color": "Rot", "match": ["teroldego"], "origin": "Trentino (Campo Rotaliano).", "taste": "Dunkle Beeren, Veilchen, frische Säure.", "special": "Eine einheimische Sorte des Trentino, die weiche, dunkle Weine gibt.", "food": "Speck, Polenta, Wild.", "id": "k25", "prof": {"body": 3, "acid": 4, "tannin": 3, "sweet": 1, "arom": 3}, "berry": "#2a1838"}, {"kind": "Traube", "name": "Silvaner / Johannisberg", "aka": "Johannisberg (Wallis)", "color": "Weiss", "match": ["johannisberg", "silvaner", "sylvaner"], "origin": "Franken, Rheinhessen, Elsass; im Wallis heisst der Silvaner Johannisberg.", "taste": "Mandel, Quitte, Heu, Kräuter; rund und fein.", "special": "Im Wallis bis zu überreif geerntet und dann sehr füllig.", "food": "Spargel, Fisch, Käse, Fondue.", "id": "k26", "prof": {"body": 3, "acid": 3, "tannin": null, "sweet": 1, "arom": 2}, "berry": "#c6cf80"}, {"kind": "Traube", "name": "Riesling-Silvaner / Müller-Thurgau", "aka": "Müller-Thurgau", "color": "Weiss", "match": ["riesling", "riseling", "müller-thurgau", "muller"], "origin": "Deutschschweiz (Zürich, Schaffhausen, Bielersee), Deutschland. Gezüchtet 1882 vom Thurgauer Hermann Müller.", "taste": "Apfel, Muskat, Zitrus, leicht blumig; frisch und leicht.", "special": "In der Schweiz heisst er Riesling-Silvaner, ist aber eine Kreuzung aus Riesling und Madeleine Royale.", "food": "Apéro, Fisch, Spargel.", "id": "k27", "prof": {"body": 2, "acid": 3, "tannin": null, "sweet": 1, "arom": 3}, "berry": "#cdd283"}, {"kind": "Traube", "name": "Chardonnay", "aka": "", "color": "Weiss", "match": ["chardonnay"], "origin": "Burgund (Chablis, Meursault), Champagne und weltweit.", "taste": "Ohne Holz: Apfel, Zitrus, mineralisch. Mit Holz: Butter, Vanille, Nüsse, reife tropische Frucht.", "special": "Eine der vielseitigsten Trauben, sie zeigt stark, wie der Winzer arbeitet.", "food": "Fisch, Geflügel, Pasta mit Rahmsauce.", "id": "k28", "prof": {"body": 3, "acid": 3, "tannin": null, "sweet": 1, "arom": 3}, "berry": "#d4cf78"}, {"kind": "Traube", "name": "Viognier", "aka": "", "color": "Weiss", "match": ["viognier"], "origin": "Nördliche Rhône (Condrieu), Südfrankreich, Wallis, Waadt.", "taste": "Aprikose, Pfirsich, Blüten, Honig; vollmundig, wenig Säure.", "special": "Fast ausgestorben in den 1960er-Jahren, heute wieder beliebt.", "food": "Asiatisch, Curry, Geflügel.", "id": "k29", "prof": {"body": 4, "acid": 2, "tannin": null, "sweet": 1, "arom": 5}, "berry": "#dcc76a"}, {"kind": "Traube", "name": "Fiano, Verdeca, Malvasia", "aka": "", "color": "Weiss", "match": ["fiano", "verdeca", "malvasia"], "origin": "Süditalien (Kampanien, Apulien) und die Inseln.", "taste": "Gelbe Früchte, Blüten, Nüsse, Kräuter.", "special": "Einheimische Sorten, die oft in apulischen und süditalienischen Cuvées stecken.", "food": "Fisch, Meeresfrüchte, Pasta.", "id": "k30", "prof": {"body": 3, "acid": 3, "tannin": null, "sweet": 1, "arom": 3}, "berry": "#d0cb7a"}, {"kind": "Region", "name": "Piemont: Langhe, Roero, Barbaresco", "aka": "", "color": "Italien", "match": ["neive", "langhe", "barbaresco", "alba", "roero"], "origin": "Hügelland im Südosten des Piemonts um Alba, am Fuss der Alpen. Neive ist eine der vier Barbaresco-Gemeinden.", "taste": "Nebbiolo (Barbaresco, Barolo, Langhe Nebbiolo), Barbera, Dolcetto, Arneis.", "special": "Die Langhe sind UNESCO-Welterbe und berühmt für weisse Trüffel aus Alba. Barbaresco muss mindestens 26 Monate reifen, die Riserva 50 Monate.", "food": "Tajarin mit Trüffel, Vitello tonnato, Brasato, Haselnüsse.", "id": "k31"}, {"kind": "Region", "name": "Piemont: Asti, Monferrato, Nizza", "aka": "", "color": "Italien", "match": ["asti", "monferrato", "nizza", "canelli", "cassinasco"], "origin": "Hügel um Asti im Süden des Piemonts; Canelli und Cassinasco liegen im Moscato-Gebiet.", "taste": "Barbera d'Asti, Nizza, Moscato d'Asti, Cortese.", "special": "Die unterirdischen Keller (Cattedrali Sotterranee) von Canelli sind UNESCO-Welterbe.", "food": "Bollito misto, Agnolotti, Desserts mit Moscato.", "id": "k32"}, {"kind": "Region", "name": "Valtellina (Veltlin)", "aka": "", "color": "Italien", "match": ["valtellina", "sforzato", "sfursat"], "origin": "Alpines Tal in der Lombardei, direkt an der Grenze zu Graubünden. Steile Terrassen am Südhang der Rätischen Alpen.", "taste": "Nebbiolo (Chiavennasca): Valtellina Superiore mit Unterzonen wie Sassella, Grumello, Inferno; Sforzato aus angetrockneten Trauben.", "special": "Viele Rebberge gehörten früher Bündnern. Beim Sforzato trocknen die Trauben bis Januar auf Gestellen und verlieren rund 30–40 % Gewicht.", "food": "Pizzoccheri, Bresaola, Bitto-Käse, Wild.", "id": "k33"}, {"kind": "Region", "name": "Toskana: Chianti Classico", "aka": "", "color": "Italien", "match": ["toscana", "chianti"], "origin": "Hügel zwischen Florenz und Siena. Das Wahrzeichen ist der schwarze Hahn (Gallo Nero).", "taste": "Sangiovese (mindestens 80 %), teils mit Canaiolo, Merlot oder Cabernet.", "special": "Qualitätsstufen: Annata, Riserva und seit 2014 Gran Selezione.", "food": "Bistecca, Wildschwein, Pecorino, Ribollita.", "id": "k34"}, {"kind": "Region", "name": "Apulien und Salento", "aka": "", "color": "Italien", "match": ["puglia", "salento", "manduria", "apulien"], "origin": "Die Ferse des italienischen Stiefels: heiss, flach, viel Sonne, zwischen Adria und Ionischem Meer.", "taste": "Primitivo, Negroamaro, Nero di Troia; wird auch für viele preiswerte Weine im Handel genutzt.", "special": "Früher vor allem Fasswein für den Norden, heute viele eigenständige, fruchtige Weine.", "food": "Orecchiette, Grill, Burrata.", "id": "k35"}, {"kind": "Region", "name": "Sizilien", "aka": "", "color": "Italien", "match": ["sicilia", "sizilien"], "origin": "Grösste Insel des Mittelmeers mit sehr unterschiedlichen Lagen, vom heissen Süden bis zum Ätna.", "taste": "Nero d'Avola, Nerello Mascalese, Grillo, Marsala.", "special": "Vom Massenwein zu einer der spannendsten Weinregionen Italiens.", "food": "Pasta alla Norma, Caponata, Thunfisch.", "id": "k36"}, {"kind": "Region", "name": "Trentino", "aka": "", "color": "Italien", "match": ["trentino", "vallagarina"], "origin": "Alpenregion im Etschtal zwischen Südtirol und dem Gardasee. Vallagarina ist der südliche Teil.", "taste": "Teroldego, Marzemino, Chardonnay, Trentodoc-Schaumwein.", "special": "Kühles Klima, frische und elegante Weine.", "food": "Speck, Polenta, Pilze.", "id": "k37"}, {"kind": "Region", "name": "Rioja", "aka": "", "color": "Spanien", "match": ["rioja"], "origin": "Nordspanien am Ebro, unterteilt in Rioja Alta, Rioja Alavesa und Rioja Oriental.", "taste": "Tempranillo, Garnacha, Mazuelo, Graciano.", "special": "Seit 1991 als erste Region Spaniens DOCa. Typisch ist der Ausbau in amerikanischer Eiche und die Reifestufen Crianza, Reserva, Gran Reserva.", "food": "Lamm, Chorizo, Tapas.", "id": "k38"}, {"kind": "Region", "name": "Ribera del Duero", "aka": "", "color": "Spanien", "match": ["ribera", "duero", "valduero"], "origin": "Hochebene am Fluss Duero in Kastilien, auf 700–1000 m Höhe; heisse Tage, kalte Nächte.", "taste": "Tempranillo (Tinto Fino), oft rein sortig.", "special": "Bekannt durch Vega Sicilia. Die Weine sind meist kräftiger und dunkler als Rioja.", "food": "Lechazo (Milchlamm), rotes Fleisch.", "id": "k39"}, {"kind": "Region", "name": "Cigales", "aka": "", "color": "Spanien", "match": ["cigales"], "origin": "Kleine Region nördlich von Valladolid am Duero.", "taste": "Tempranillo, früher vor allem Rosado.", "special": "Wenig bekannt, darum oft gutes Preis-Leistungs-Verhältnis.", "food": "Lamm, Grill.", "id": "k40"}, {"kind": "Region", "name": "Châteauneuf-du-Pape und südliche Rhône", "aka": "", "color": "Frankreich", "match": ["côtes du rhône", "cotes du rhone", "châteauneuf", "chateauneuf"], "origin": "Südliche Rhône bei Avignon; die Päpste hatten dort im 14. Jahrhundert ihre Sommerresidenz.", "taste": "Grenache, Syrah, Mourvèdre und bis zu 13 weitere erlaubte Sorten.", "special": "Typisch sind die runden Kieselsteine (galets roulés), die Wärme speichern. Die Flaschen tragen oft das Papstwappen.", "food": "Lamm, Daube, Wild, Kräuter der Provence.", "id": "k41"}, {"kind": "Region", "name": "Wallis", "aka": "", "color": "Schweiz", "match": ["valais", "wallis", "sion", "naters", "chamoson", "matterhorn"], "origin": "Grösster Weinkanton der Schweiz (rund ein Drittel der Fläche), entlang der Rhône von Visp bis Martigny. Sehr sonnig und trocken, mit dem Föhn.", "taste": "Fendant (Chasselas), Pinot noir, Gamay, Syrah, Johannisberg, Petite Arvine, Humagne, Cornalin, Heida.", "special": "Hier gibt es die höchsten Rebberge Europas (Visperterminen). Chamoson ist die grösste Weinbaugemeinde des Wallis. Viele alte Sorten gibt es nur hier.", "food": "Raclette, Fondue, Trockenfleisch, Wild, Walliser Roggenbrot.", "id": "k42"}, {"kind": "Region", "name": "Waadt: Lavaux und La Côte", "aka": "", "color": "Schweiz", "match": ["lavaux", "la côte", "la cote", "mont-sur-rolle", "saphorin", "romand", "léman"], "origin": "Nordufer des Genfersees. La Côte liegt zwischen Genf und Lausanne, Lavaux zwischen Lausanne und Montreux.", "taste": "Vor allem Chasselas, daneben Gamay, Pinot noir, Gamaret, Garanoir.", "special": "Die Terrassen des Lavaux sind seit 2007 UNESCO-Welterbe. «Drei Sonnen»: direkte Sonne, Spiegelung vom See und Wärme der Mauern.", "food": "Eglifilets, Saucisson vaudois, Käse, Apéro.", "id": "k43"}, {"kind": "Region", "name": "Bern: Bielersee und Thunersee", "aka": "", "color": "Schweiz", "match": ["bern aoc", "de bern", "bielersee", "thunersee"], "origin": "Kleines Weinbaugebiet am Bielersee und am Thunersee (Spiez, Oberhofen).", "taste": "Chasselas, Pinot noir, Riesling-Silvaner.", "special": "Frische, leichte Weine aus kühlerem Klima.", "food": "Fisch aus dem See, Apéro.", "id": "k44"}, {"kind": "Stil", "name": "Grappa", "aka": "", "color": "", "match": ["grappa"], "origin": "Italien, besonders Piemont, Venetien, Trentino und Friaul.", "taste": "Junge Grappa ist klar und fruchtig; gereifte (Riserva, Stravecchia) ist goldbraun mit Vanille, Karamell und Holz.", "special": "Grappa wird aus dem Trester gebrannt, also aus den Schalen und Kernen nach dem Pressen. «Stravecchia» heisst mindestens 18 Monate Holzreife. Bei 16–18 °C im Tulpenglas trinken, nicht eiskalt.", "food": "Digestif, zu Espresso (Caffè corretto), dunkle Schokolade.", "id": "k45"}, {"kind": "Stil", "name": "Passito und Appassimento", "aka": "", "color": "", "match": ["passito", "appassimento", "sforzato", "amarone"], "origin": "Ganz Italien: Amarone und Recioto (Venetien), Sforzato (Veltlin), Passito di Pantelleria, Piemonte Passito.", "taste": "Konzentriert: getrocknete Früchte, Rosinen, Feige, Honig, Schokolade. Je nach Stil trocken (Amarone, Sforzato) oder süss (Passito).", "special": "Die Trauben trocknen nach der Ernte Wochen bis Monate auf Strohmatten oder Gestellen. Sie verlieren Wasser, Zucker und Aroma werden konzentriert.", "food": "Trocken: Wild, Schmorgerichte, Hartkäse. Süss: Desserts, Blauschimmelkäse.", "id": "k46"}, {"kind": "Stil", "name": "Moscato d'Asti", "aka": "", "color": "", "match": ["moscato d'asti", "moscato d’asti", "spumante"], "origin": "Piemont, rund um Canelli und Asti.", "taste": "Pfirsich, Muskat, Blüten; süss, leicht perlend (frizzante), rund 5 % Alkohol.", "special": "Anders als der Asti Spumante perlt er nur leicht und hat einen normalen Korken. Jung trinken, gut gekühlt.", "food": "Früchtedessert, Panettone, Gebäck.", "id": "k47"}, {"kind": "Stil", "name": "Assemblage und Cuvée", "aka": "", "color": "", "match": ["assemblage", "cuvée", "cuvee"], "origin": "Überall, besonders Bordeaux, Rhône und die Westschweiz.", "taste": "Je nach Sorten: die eine bringt Frucht, die andere Tannin, Säure oder Farbe.", "special": "Ein Verschnitt aus mehreren Sorten, damit der Wein ausgewogener wird als jede Sorte allein.", "food": "Je nach Stil, oft vielseitig zu Grill und Käse.", "id": "k48"}, {"kind": "Stil", "name": "Ausbau im Holzfass (Barrique)", "aka": "", "color": "", "match": ["barrique", "eichenfass", "fût de chêne", "roble", "cask", "holz"], "origin": "Weltweit verbreitet.", "taste": "Vanille, Toast, Kokos (amerikanische Eiche), Gewürze, Kaffee, Rauch (französische Eiche).", "special": "Ein Barrique ist ein 225-Liter-Fass. Neue Fässer geben mehr Aroma ab als alte; das Holz lässt auch etwas Sauerstoff herein und macht den Wein runder.", "food": "Kräftige Gerichte, Grill, rotes Fleisch.", "id": "k49"}];
+</script>
+<script>
+"use strict";
+/* ---------- Konstanten ---------- */
+const TYPES = [
+  {k:'rosso',   l:'Rotwein',    c:'var(--rosso)',    e:''},
+  {k:'bianco',  l:'Weisswein',  c:'var(--bianco)',   e:''},
+  {k:'rosato',  l:'Rosé',       c:'var(--rosato)',   e:''},
+  {k:'spumante',l:'Schaumwein', c:'var(--spumante)', e:''},
+  {k:'dolce',   l:'Süss-/Dessertwein', c:'var(--dolce)', e:''},
+  {k:'grappa',  l:'Grappa / Spirituose', c:'var(--grappa)', e:''},
+];
+const TYPE = Object.fromEntries(TYPES.map(t=>[t.k,t]));
+const TYPE_ALIASES = {rot:'rosso',rotwein:'rosso',red:'rosso',rouge:'rosso',tinto:'rosso',weiss:'bianco',weisswein:'bianco','weiß':'bianco',white:'bianco',blanc:'bianco',blanco:'bianco',rose:'rosato','rosé':'rosato',rosado:'rosato',schaumwein:'spumante',sekt:'spumante',champagner:'spumante',prosecco:'spumante',sparkling:'spumante',frizzante:'spumante',cava:'spumante',crémant:'spumante',suesswein:'dolce','süsswein':'dolce',dessertwein:'dolce',dessert:'dolce',passito:'dolce',sweet:'dolce',spirituose:'grappa',schnaps:'grappa',spirit:'grappa',brandy:'grappa'};
+const COUNTRIES = {ITA:['Italien','🇮🇹'],CH:['Schweiz','🇨🇭'],ESP:['Spanien','🇪🇸'],FRA:['Frankreich','🇫🇷'],DEU:['Deutschland','🇩🇪'],AUT:['Österreich','🇦🇹'],PRT:['Portugal','🇵🇹'],USA:['USA','🇺🇸'],ARG:['Argentinien','🇦🇷'],CHL:['Chile','🇨🇱'],ZAF:['Südafrika','🇿🇦'],AUS:['Australien','🇦🇺'],NZL:['Neuseeland','🇳🇿'],GRC:['Griechenland','🇬🇷'],HUN:['Ungarn','🇭🇺'],LBN:['Libanon','🇱🇧']};
+const COUNTRY_ALIASES = {IT:'ITA',ITALIEN:'ITA',ITALIA:'ITA',ITALY:'ITA',SCHWEIZ:'CH',SUISSE:'CH',SVIZZERA:'CH',SWITZERLAND:'CH',CHE:'CH',ES:'ESP',SPANIEN:'ESP',ESPAÑA:'ESP',ESPANA:'ESP',SPAIN:'ESP',FR:'FRA',FRANKREICH:'FRA',FRANCE:'FRA',DE:'DEU',DEUTSCHLAND:'DEU',GERMANY:'DEU',AT:'AUT','ÖSTERREICH':'AUT',AUSTRIA:'AUT',PT:'PRT',PORTUGAL:'PRT',US:'USA',ARGENTINIEN:'ARG',ARGENTINA:'ARG',CHILE:'CHL','SÜDAFRIKA':'ZAF',AUSTRALIEN:'AUS',AUSTRALIA:'AUS',NEUSEELAND:'NZL',GRIECHENLAND:'GRC',UNGARN:'HUN'};
+const YEAR = new Date().getFullYear();
+const $ = (s,el=document)=>el.querySelector(s);
+const $$ = (s,el=document)=>[...el.querySelectorAll(s)];
+const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = ()=> Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const num = v => (v===''||v==null||isNaN(+v)) ? '' : +v;
+const fmtMoney = (v,cur)=> v===''||v==null ? '–' : `${cur||''} ${(+v).toLocaleString('de-CH',{minimumFractionDigits:2,maximumFractionDigits:2})}`.trim();
+const fmtVol = v => v ? (+v).toLocaleString('de-CH',{maximumFractionDigits:3})+' l' : '';
+const fmtDate = d => d ? new Date(d+'T12:00:00').toLocaleDateString('de-CH',{day:'2-digit',month:'2-digit',year:'numeric'}) : '';
+const today = ()=> new Date().toISOString().slice(0,10);
+const countryName = c => COUNTRIES[c]?COUNTRIES[c][0]:c;
+const countryFlag = c => '';
+const normCountry = c => { if(!c) return ''; const u=String(c).trim().toUpperCase(); return COUNTRIES[u]?u:(COUNTRY_ALIASES[u]||String(c).trim()); };
+const normType = t => { if(!t) return ''; const l=String(t).trim().toLowerCase(); return TYPE[l]?l:(TYPE_ALIASES[l]||l); };
+const stars = n => n ? '★'.repeat(n)+'☆'.repeat(5-n) : '';
+
+
+const ICONS={
+ bottle:'<path d="M10 2.5h4M10.5 2.5v4.2L8.6 9.4A3 3 0 0 0 8 11.2V20a1.5 1.5 0 0 0 1.5 1.5h5A1.5 1.5 0 0 0 16 20v-8.8a3 3 0 0 0-.6-1.8l-1.9-2.7V2.5"/><path d="M8 13.5h8v4H8z"/>',
+ glass:'<path d="M7 3h10l-.4 4.6a4.6 4.6 0 0 1-9.2 0z"/><path d="M7.3 7h9.4M12 12.2V20M8.5 21h7"/>',
+ book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>',
+ chart:'<path d="M3.5 20.5h17"/><path d="M7 16.5v-5M12 16.5V6.5M17 16.5v-8"/>',
+ swap:'<path d="M7 20V5M3.5 8.5 7 5l3.5 3.5M17 4v15M13.5 15.5 17 19l3.5-3.5"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ x:'<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
+ share:'<path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 5 21h14a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 19 11h-1"/>',
+ list:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r=".9"/><circle cx="4.5" cy="12" r=".9"/><circle cx="4.5" cy="18" r=".9"/>',
+ file:'<path d="M6 2.5h8.5L19 7v14.5H6z"/><path d="M14 2.5V7h5M9 12.5h7M9 16.5h5"/>',
+ table:'<rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 9.5V20"/>',
+ clip:'<path d="M20 11.5l-8.2 8.2a5 5 0 0 1-7-7l8.5-8.6a3.4 3.4 0 0 1 4.8 4.8l-8.4 8.4a1.7 1.7 0 0 1-2.4-2.4l7.7-7.7"/>',
+ spark:'<path d="M11 3.5l1.7 4.8 4.8 1.7-4.8 1.7L11 16.5l-1.7-4.8L4.5 10l4.8-1.7z"/><path d="M18.5 15l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>',
+ upload:'<path d="M12 15.5V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v4.5h16V15"/>',
+ save:'<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M4 15v4.5h16V15"/>',
+ restore:'<path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.5"/><path d="M4 4v4.5h4.5"/>',
+ camera:'<path d="M4 8h3l1.8-2.5h6.4L17 8h3a.5.5 0 0 1 .5.5v10a.5.5 0 0 1-.5.5H4a.5.5 0 0 1-.5-.5v-10A.5.5 0 0 1 4 8z"/><circle cx="12" cy="13.2" r="3.4"/>',
+ image:'<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M20.5 16l-5-5L6 19.5"/>',
+ pencil:'<path d="M4 20h4L19.2 8.8a2.3 2.3 0 0 0-3.2-3.2L4.8 16.8z"/><path d="M14.5 7l2.8 2.8"/>',
+ copy:'<rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M15.5 8.5V5a1.5 1.5 0 0 0-1.5-1.5H5A1.5 1.5 0 0 0 3.5 5v9A1.5 1.5 0 0 0 5 15.5h3.5"/>',
+ note:'<path d="M5 3.5h9.5L19 8v12.5H5z"/><path d="M14 3.5V8h5M8.5 13h7M8.5 16.5h4.5"/>',
+ scissors:'<circle cx="6" cy="6.5" r="2.7"/><circle cx="6" cy="17.5" r="2.7"/><path d="M8.3 8.2 20 19M8.3 15.8 20 5"/>',
+ gift:'<rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8.5h14V12M12 8v12.5M12 8C10.5 4 7 4 7 6s3 2 5 2zM12 8c1.5-4 5-4 5-2s-3 2-5 2z"/>',
+ users:'<circle cx="9" cy="8" r="3.3"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5a3 3 0 0 1 0 6M17.5 14.2A5.5 5.5 0 0 1 21 19.5"/>',
+ pin:'<path d="M12 21s6.5-5.8 6.5-11A6.5 6.5 0 0 0 5.5 10c0 5.2 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2.4"/>',
+ fork:'<path d="M7 3v18M4.5 3v5a2.5 2.5 0 0 0 5 0V3M17.5 21V3c-2.3 1.4-3.5 4-3.5 8h3.5"/>',
+ phone:'<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+ cloud:'<path d="M7 18.5a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.4 1A4 4 0 0 1 17.5 18.5z"/>',
+ sync:'<path d="M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3"/><path d="M18 3v3.7h-3.7M6 21v-3.7h3.7"/>',
+ check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+ grape:'<circle cx="9" cy="10" r="2.3"/><circle cx="14" cy="10" r="2.3"/><circle cx="11.5" cy="14" r="2.3"/><circle cx="16.5" cy="14" r="2.3" opacity=".0"/><circle cx="6.8" cy="14" r="2.3" opacity=".0"/><circle cx="11.5" cy="18.3" r="2.3"/><path d="M11.5 7.6V3.5M11.5 5c1.8-1.8 4-1.8 5.5-1"/>',
+ map:'<path d="M9 4.5 3.5 6.5v13L9 17.5l6 2 5.5-2v-13L15 6.5z"/><path d="M9 4.5v13M15 6.5v13"/>',
+ drop:'<path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11z"/>',
+ trash:'<path d="M4 7h16M9.5 7V4.5h5V7M6 7l1 13.5h10L18 7"/>',
+ info:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.2"/>',
+};
+const ic=(n,cls='')=>`<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]||''}</svg>`;
+function hydrateIcons(root=document){ root.querySelectorAll('i[data-i]').forEach(e=>{ e.outerHTML=ic(e.dataset.i); }); }
+hydrateIcons();
+const GRAPE_COLOR={Rot:'#4b2542',Weiss:'#c8cd78'};
+function grapeSvg(col,big){ // stilisierte Traube
+  const rows=[[4,0],[4,0],[3,.5],[3,.5],[2,1],[1,1.5]]; let c=''; const r=8.2, d=15.6; let y=34;
+  const id='g'+Math.random().toString(36).slice(2,7);
+  rows.forEach(([n,o],ri)=>{ for(let k=0;k<n;k++){ const x=60-((n-1)*d)/2+k*d+(ri%2?2:0); c+=`<circle cx="${x.toFixed(1)}" cy="${y}" r="${r}" fill="url(#${id})"/>`; } y+=13.5; });
+  return `<svg class="g" viewBox="0 0 120 140" aria-hidden="true"><defs><radialGradient id="${id}" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".35" stop-color="${col}"/><stop offset="1" stop-color="${col}" stop-opacity=".85"/></radialGradient></defs>
+  <path d="M60 26 C60 16 62 10 68 6" stroke="#7a6a4f" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M64 14 C76 2 98 6 104 18 C92 18 86 26 76 26 C72 22 68 18 64 14Z" fill="#7d9467"/><path d="M66 15 C78 12 90 14 100 18" stroke="#5f7550" stroke-width="1.5" fill="none"/>
+  ${c}</svg>`;
+}
+
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('show'),2600); }
+
+/* ---------- Trinkfenster ---------- */
+function parseWindow(text){
+  const t=String(text||''); const ys=(t.match(/\b(19|20)\d{2}\b/g)||[]).map(Number);
+  if(!ys.length) return {};
+  if(ys.length>=2) return {drinkFrom:Math.min(...ys), drinkTo:Math.max(...ys)};
+  if(/bis|until|jusqu|entro/i.test(t)) return {drinkTo:ys[0]};
+  return {drinkFrom:ys[0]};
+}
+function drinkStatus(w){
+  const f=num(w.drinkFrom), t=num(w.drinkTo);
+  if(f===''&&t==='') return {k:'unknown',l:'Trinkreife offen',c:''};
+  if(f!==''&&YEAR<f) return {k:'young',l:`Lagern bis ${f}`,c:'info'};
+  if(t!==''&&YEAR>t) return {k:'over',l:`Überfällig (bis ${t})`,c:'bad'};
+  if(t!==''&&YEAR===t) return {k:'last',l:`Jetzt trinken (bis ${t})`,c:'warn'};
+  return {k:'ready',l: t!==''?`Trinkreif bis ${t}`:`Trinkreif seit ${f}`,c:'ok'};
+}
+const STATUS_ORDER={over:0,last:1,ready:2,unknown:3,young:4};
+
+/* ---------- Speicher: lokal (IndexedDB) oder Cloud (claude.ai) ---------- */
+const LocalDB={kind:'local',db:null,
+  open(){ return new Promise((res,rej)=>{ const r=indexedDB.open('weinkeller',1);
+    r.onupgradeneeded=()=>{ const d=r.result; d.createObjectStore('wines',{keyPath:'id'}); d.createObjectStore('meta',{keyPath:'k'}); };
+    r.onsuccess=()=>{this.db=r.result;res()}; r.onerror=()=>rej(r.error); }); },
+  tx(store,mode='readonly'){ return this.db.transaction(store,mode).objectStore(store); },
+  all(){ return new Promise((res,rej)=>{ const r=this.tx('wines').getAll(); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }); },
+  put(w){ return new Promise((res,rej)=>{ const r=this.tx('wines','readwrite').put(w); r.onsuccess=res; r.onerror=()=>rej(r.error); }); },
+  putMany(ws){ return new Promise((res,rej)=>{ const tx=this.db.transaction('wines','readwrite'); const s=tx.objectStore('wines'); ws.forEach(w=>s.put(w)); tx.oncomplete=res; tx.onerror=()=>rej(tx.error); }); },
+  del(id){ return new Promise((res,rej)=>{ const r=this.tx('wines','readwrite').delete(id); r.onsuccess=res; r.onerror=()=>rej(r.error); }); },
+  async clear(){ await new Promise((res,rej)=>{ const r=this.tx('wines','readwrite').clear(); r.onsuccess=res; r.onerror=()=>rej(r.error); }); },
+  getMeta(k){ return new Promise(res=>{ const r=this.tx('meta').get(k); r.onsuccess=()=>res(r.result?r.result.v:undefined); r.onerror=()=>res(undefined); }); },
+  setMeta(k,v){ return new Promise(res=>{ const r=this.tx('meta','readwrite').put({k,v}); r.onsuccess=res; r.onerror=res; }); },
+  async photo(blob){ return await new Promise((res,rej)=>{ const fr=new FileReader(); fr.onload=()=>res(fr.result); fr.onerror=rej; fr.readAsDataURL(blob); }); },
+  async dropPhoto(){},
+};
+/* Cloud: ein Dokument pro Wein in "wines", Fotos als Assets. Synchron auf allen Geräten, auf denen du in claude.ai angemeldet bist. */
+const CloudDB={kind:'cloud',db:null,assets:null,
+  plain(w){ return JSON.parse(JSON.stringify(w)); },
+  async all(){ const snap=await this.db.collection('wines').get(); return snap.docs.map(d=>({...d.data(),id:d.id})); },
+  _busy:new Map(), _next:new Map(),
+  async put(w){ // eine Schreiboperation pro Dokument gleichzeitig, letzte Version gewinnt
+    const id=w.id; this._next.set(id,this.plain(w)); if(this._busy.get(id)) return this._busy.get(id);
+    const run=(async()=>{ try{ while(this._next.has(id)){ const v=this._next.get(id); this._next.delete(id); await this.db.collection('wines').doc(id).set(v); } } finally{ this._busy.delete(id); } })();
+    this._busy.set(id,run); return run; },
+  async putMany(ws){ for(let i=0;i<ws.length;i+=8) await Promise.all(ws.slice(i,i+8).map(w=>this.put(w))); },
+  async del(id){ await this.db.collection('wines').doc(id).delete(); },
+  async clear(){ const snap=await this.db.collection('wines').get(); for(const d of snap.docs) await this.db.collection('wines').doc(d.id).delete(); },
+  async getMeta(k){ try{ const s=await this.db.collection('meta').doc('app').get(); return s.exists?(s.data()||{})[k]:undefined; }catch(e){ return undefined; } },
+  async setMeta(k,v){ try{ const s=await this.db.collection('meta').doc('app').get(); const d={...(s.exists?s.data():{}),[k]:v}; await this.db.collection('meta').doc('app').set(d); }catch(e){} },
+  async photo(blob){ if(!this.assets) throw new Error('no assets'); const r=await this.assets.upload(blob); return '/_blob/'+r.id; },
+  async dropPhoto(url){ if(this.assets&&String(url).startsWith('/_blob/')) try{ await this.assets.delete(String(url).slice(7)); }catch(e){} },
+  subscribe(cb){ return this.db.collection('wines').onSnapshot(snap=>{ if(snap.metadata&&snap.metadata.fromCache&&!snap.docs.length) return; cb(snap.docs.map(d=>({...d.data(),id:d.id}))); },err=>console.warn(err)); },
+};
+let DB=LocalDB;
+
+/* ---------- Dialoge (statt confirm) ---------- */
+function ask(msg,okLabel='OK'){ return new Promise(res=>{ const d=$('#dlgAsk'); $('#askMsg').textContent=msg; $('#askOk').textContent=okLabel;
+  const done=v=>{ d.close(); res(v); }; $('#askOk').onclick=()=>done(true); $('#askCancel').onclick=()=>done(false); d.oncancel=()=>res(false); d.showModal(); }); }
+
+/* ---------- Dateien speichern ---------- */
+let DL=null;
+async function saveFile(blob,name){
+  if(DL){ try{ await DL.save({filename:name,data:blob}); return true; }catch(e){ if(e&&e.code==='declined') return false; if(e&&e.code==='host_unavailable'){ toast('Speichern ist hier nicht möglich. Bitte im Browser oder am Computer öffnen.'); return false; } toast('Datei konnte nicht gespeichert werden.'); return false; } }
+  const mobile=/iPhone|iPad|iPod|Android/.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform));
+  if(mobile&&navigator.canShare){ try{ const file=new File([blob],name,{type:blob.type||'application/octet-stream'}); if(navigator.canShare({files:[file]})){ await navigator.share({files:[file]}); return true; } }catch(e){ if(e&&e.name==='AbortError') return false; console.warn(e); } }
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000); return true;
+}
+
+let wines=[];
+const state={type:'',country:'',status:'',pair:'',kq:'',kkind:'',seg:'know',vq:'',vsrc:'',vtype:'',vsort:'name',vmax:60,q:'',sort:'name',showEmpty:false,view:'cellar',current:null};
+
+function makeWine(o){
+  const w={ id:uid(), name:'', producer:'', dealer:'', grape:'', type:'rosso', appellation:'', region:'', country:'',
+    vintage:'', vintageNote:'', volume:0.75, alcohol:'', price:'', currency:'CHF', quantity:1, drinkFrom:'', drinkTo:'',
+    drinkWindowText:'', location:'', purchaseDate:'', giftFrom:'', rating:0, notes:'', photos:[], tastings:[], body:'', aromas:[], pairing:[], description:'',
+    createdAt:new Date().toISOString(), updatedAt:new Date().toISOString(), ...o };
+  w.type=normType(w.type)||'rosso'; w.country=normCountry(w.country);
+  ['aromas','pairing'].forEach(k=>{ if(!Array.isArray(w[k])) w[k]=String(w[k]||'').split(/[,;]/).map(x=>x.trim()).filter(Boolean); });
+  if(w.drinkWindowText && w.drinkFrom==='' && w.drinkTo===''){ Object.assign(w,parseWindow(w.drinkWindowText)); }
+  return w;
+}
+async function save(w){ w.updatedAt=new Date().toISOString(); await DB.put(w); }
+
+/* ---------- Rendering: Keller ---------- */
+function filtered(){
+  const q=state.q.trim().toLowerCase();
+  let r=wines.filter(w=>{
+    if(!state.showEmpty && !(w.quantity>0)) return false;
+    if(state.type && w.type!==state.type) return false;
+    if(state.country && w.country!==state.country) return false;
+    if(state.status && drinkStatus(w).k!==state.status) return false;
+    if(state.pair && !(w.pairing||[]).includes(state.pair)) return false;
+    if(q){ const hay=[w.name,w.producer,w.dealer,w.grape,w.appellation,w.region,countryName(w.country),w.vintage,w.notes,w.location,w.giftFrom,(TYPE[w.type]||{}).l,w.description,w.body,...(w.aromas||[]),...(w.pairing||[]),...w.tastings.flatMap(t=>[t.note,t.occasion,...(t.people||[])])].join(' ').toLowerCase();
+      if(!q.split(/\s+/).every(p=>hay.includes(p))) return false; }
+    return true;
+  });
+  const by={
+    name:(a,b)=>a.name.localeCompare(b.name,'de'),
+    vintage:(a,b)=>(num(a.vintage)||9999)-(num(b.vintage)||9999),
+    vintageDesc:(a,b)=>(num(b.vintage)||0)-(num(a.vintage)||0),
+    drink:(a,b)=>STATUS_ORDER[drinkStatus(a).k]-STATUS_ORDER[drinkStatus(b).k]||(num(a.drinkTo)||9999)-(num(b.drinkTo)||9999),
+    priceDesc:(a,b)=>(num(b.price)||0)-(num(a.price)||0),
+    qtyDesc:(a,b)=>b.quantity-a.quantity,
+    country:(a,b)=>countryName(a.country).localeCompare(countryName(b.country),'de')||String(a.region).localeCompare(String(b.region),'de')||a.name.localeCompare(b.name,'de'),
+    updated:(a,b)=>String(b.updatedAt).localeCompare(String(a.updatedAt)),
+  };
+  return r.sort(by[state.sort]||by.name);
+}
+function totals(list){
+  const val={}; let bottles=0, liters=0;
+  list.forEach(w=>{ const q=+w.quantity||0; bottles+=q; liters+=q*(+w.volume||0); if(num(w.price)!=='') val[w.currency||'CHF']=(val[w.currency||'CHF']||0)+q*w.price; });
+  return {bottles,liters,val};
+}
+function renderStats(){
+  const inStock=wines.filter(w=>w.quantity>0); const t=totals(inStock);
+  const ready=inStock.filter(w=>['ready','last','over'].includes(drinkStatus(w).k)).reduce((s,w)=>s+w.quantity,0);
+  const urgent=inStock.filter(w=>['last','over'].includes(drinkStatus(w).k)).length;
+  const vals=Object.entries(t.val).map(([c,v])=>`<div class="stat"><b>${esc(fmtMoney(v,c))}</b><span>Wert ${esc(c)}</span></div>`).join('');
+  $('#stats').innerHTML=`<div class="stat"><b>${inStock.length}</b><span>Weine</span></div>
+    <div class="stat"><b>${t.bottles}</b><span>Flaschen · ${t.liters.toLocaleString('de-CH',{maximumFractionDigits:1})} l</span></div>
+    ${vals}
+    <div class="stat" style="cursor:pointer" data-status="ready"><b>${ready}</b><span>Flaschen trinkreif</span></div>
+    <div class="stat" style="cursor:pointer" data-status="urgent"><b style="color:${urgent?'var(--bad)':'inherit'}">${urgent}</b><span>Weine bald/überfällig</span></div>`;
+  $$('#stats [data-status]').forEach(el=>el.onclick=()=>{ if(el.dataset.status==='ready'){ state.status='ready'; } else { state.status=''; state.sort='drink'; $('#sort').value='drink'; } $('#fStatus').value=state.status; renderList(); });
+}
+function renderFilters(){
+  const counts={}; wines.filter(w=>state.showEmpty||w.quantity>0).forEach(w=>counts[w.type]=(counts[w.type]||0)+(+w.quantity||0));
+  $('#typeChips').innerHTML=`<button class="chip ${!state.type?'on':''}" data-t="">Alle</button>`+
+    TYPES.filter(t=>counts[t.k]!==undefined||state.type===t.k).map(t=>`<button class="chip ${state.type===t.k?'on':''}" data-t="${t.k}"><span class="dot" style="background:${t.c}"></span>${t.l} <span class="muted" style="${state.type===t.k?'color:#fff':''}">${counts[t.k]||0}</span></button>`).join('');
+  $$('#typeChips .chip').forEach(b=>b.onclick=()=>{state.type=b.dataset.t; renderList();});
+  const cs=[...new Set(wines.map(w=>w.country).filter(Boolean))].sort((a,b)=>countryName(a).localeCompare(countryName(b),'de'));
+  const pc={}; wines.filter(w=>state.showEmpty||w.quantity>0).forEach(w=>(w.pairing||[]).forEach(x=>pc[x]=(pc[x]||0)+1));
+  $('#fPair').innerHTML='<option value="">Passt zu …</option>'+Object.keys(pc).sort((a,b)=>a.localeCompare(b,'de')).map(x=>`<option value="${esc(x)}" ${state.pair===x?'selected':''}>${esc(x)} (${pc[x]})</option>`).join('');
+  $('#fCountry').innerHTML='<option value="">Alle Länder</option>'+cs.map(c=>`<option value="${esc(c)}" ${state.country===c?'selected':''}>${countryFlag(c)} ${esc(countryName(c))}</option>`).join('');
+}
+function wineCard(w){
+  const t=TYPE[w.type]||{c:'#999',e:'',l:w.type}; const s=drinkStatus(w);
+  const sub=[w.vintage||(w.vintageNote||'o. Jg.'), w.producer||w.dealer, w.grape].filter(Boolean).join(' · ');
+  const origin=[countryFlag(w.country)+' '+(w.appellation||countryName(w.country)||''), w.region].filter(x=>x&&x.trim()).join(' · ');
+  return `<div class="wine ${w.quantity>0?'':'empty'}" data-id="${w.id}">
+    <span class="stripe" style="background:${t.c}"></span>
+    <div class="thumb">${w.photos[0]?`<img src="${w.photos[0]}" alt="Foto ansehen" loading="lazy" data-zoom="${w.id}">`:ic('bottle')}</div>
+    <div class="body">
+      <div class="name" style="padding-right:42px">${esc(w.name)}</div>
+      <div class="sub">${esc(sub)}</div>
+      <div class="sub">${esc(origin)}</div>
+      ${(w.pairing||[]).length?`<div class="sub pair">${ic('fork')}${esc(w.pairing.slice(0,3).join(' · '))}</div>`:''}
+      <div class="meta">
+        ${s.k!=='unknown'?`<span class="badge ${s.c}">${esc(s.l)}</span>`:''}
+        <span class="badge">${esc(fmtVol(w.volume))}</span>
+        ${num(w.price)!==''&&w.price>0?`<span class="badge">${esc(fmtMoney(w.price,w.currency))}</span>`:''}
+        ${w.giftFrom?`<span class="badge">${ic('gift')}${esc(w.giftFrom)}</span>`:''}
+        ${w.rating?`<span class="stars" style="font-size:12px">${stars(w.rating)}</span>`:''}
+        ${w.tastings.length?`<span class="badge">${ic('glass')}${w.tastings.length}×</span>`:''}
+      </div>
+    </div>
+    <span class="qty" title="Flaschen">${w.quantity}</span>
+  </div>`;
+}
+function renderList(){
+  renderFilters(); renderStats();
+  const list=filtered();
+  const t=totals(list);
+  $('#resultInfo').textContent=`${list.length} Weine · ${t.bottles} Flaschen`;
+  $('#list').innerHTML=list.length?list.map(wineCard).join(''):`<div class="empty-state">${wines.length?'Keine Weine für diese Auswahl.':'Noch keine Weine erfasst. Tippe auf «+» oder importiere eine Liste.'}</div>`;
+  $$('#list .wine').forEach(el=>el.onclick=e=>{ const z=e.target.closest('[data-zoom]'); if(z){ e.stopPropagation(); const w=wines.find(x=>x.id===z.dataset.zoom); if(w) showPhotos(w.photos,0); return; } openDetail(el.dataset.id); });
+}
+
+/* ---------- Foto-Ansicht ---------- */
+let LB={list:[],i:0};
+function showPhotos(list,i){ LB={list,i}; drawLB(); if(!$('#lightbox').open) $('#lightbox').showModal(); }
+function drawLB(){ $('#lightbox img').src=LB.list[LB.i]; $('#lightbox .lbn').textContent=LB.list.length>1?`${LB.i+1} / ${LB.list.length}  ·  tippen für nächstes`:''; }
+$('#lightbox').addEventListener('click',e=>{ if(e.target.closest('.lbx')||e.target===$('#lightbox')||LB.list.length<2){ $('#lightbox').close(); return; } LB.i=(LB.i+1)%LB.list.length; drawLB(); });
+(()=>{ let x0=null; const lb=$('#lightbox'); lb.addEventListener('touchstart',e=>{ x0=e.touches[0].clientX; },{passive:true}); lb.addEventListener('touchend',e=>{ if(x0==null) return; const dx=e.changedTouches[0].clientX-x0; x0=null; if(Math.abs(dx)>50&&LB.list.length>1){ LB.i=(LB.i+(dx<0?1:LB.list.length-1))%LB.list.length; drawLB(); e.preventDefault(); } }); })();
+
+/* ---------- Geschmack & Wissen ---------- */
+function knowFor(w){
+  const all=[w.appellation,w.region,w.name,w.type==='grappa'?'grappa':''].join(' ').toLowerCase(), gr=String(w.grape||'').toLowerCase();
+  return KNOW.filter(k=>k.match.some(m=>(k.kind==='Traube'?gr:all).includes(m)));
+}
+function winesFor(k){ return wines.filter(w=>knowFor(w).includes(k)); }
+function tasteHtml(w){
+  const kn=knowFor(w);
+  if(!w.description&&!(w.aromas||[]).length&&!(w.pairing||[]).length&&!w.body&&!kn.length) return '';
+  return `<div class="section"><h3>Geschmack &amp; Speiseempfehlung</h3>
+    ${w.description?`<p style="margin:0 0 8px;line-height:1.45">${esc(w.description)}</p>`:''}
+    ${w.body?`<div class="hint" style="margin:0 0 4px">Körper: <b>${esc(w.body)}</b></div>`:''}
+    ${(w.aromas||[]).length?`<small class="muted">Aromen</small><div class="tags" style="margin-bottom:8px">${w.aromas.map(a=>`<span class="tag">${esc(a)}</span>`).join('')}</div>`:''}
+    ${(w.pairing||[]).length?`<small class="muted">Passt zu</small><div class="tags" style="margin-bottom:8px">${w.pairing.map(a=>`<button class="tag pair" data-pair="${esc(a)}" title="Alle Weine dazu zeigen">${ic('fork')}${esc(a)}</button>`).join('')}</div>`:''}
+    ${kn.length?`<small class="muted">Mehr erfahren</small><div class="tags">${kn.map(k=>`<button class="tag" data-know="${k.id}">${ic(k.kind==='Traube'?'grape':k.kind==='Region'?'map':'drop')}${esc(k.name)}</button>`).join('')}</div>`:''}
+  </div>`;
+}
+function profHtml(k){
+  const P=k.prof||{}; const rows=[['Körper',P.body],['Säure',P.acid],['Tannin',P.tannin],['Süsse',P.sweet],['Aromatik',P.arom]];
+  return `<div class="ghead">${grapeSvg(k.berry||GRAPE_COLOR[k.color]||'#4b2542')}<div class="prof">${rows.map(([l,v])=>`<div class="pr"><span>${l}</span>${v==null?'<span class="pd na">– (Weisswein)</span>':`<span class="pd">${[1,2,3,4,5].map(n=>`<i class="${n<=v?'on':''}"></i>`).join('')}</span>`}</div>`).join('')}</div></div>`;
+}
+function renderKnow(){
+  const kinds=['Traube','Region','Stil'];
+  $('#kChips').innerHTML=`<button class="chip ${!state.kkind?'on':''}" data-k="">Alle</button>`+kinds.map(k=>`<button class="chip ${state.kkind===k?'on':''}" data-k="${k}">${{Traube:'Trauben',Region:'Regionen',Stil:'Stile'}[k]}</button>`).join('');
+  $$('#kChips .chip').forEach(b=>b.onclick=()=>{ state.kkind=b.dataset.k; renderKnow(); });
+  const q=state.kq.trim().toLowerCase();
+  const list=KNOW.filter(k=>(!state.kkind||k.kind===state.kkind)&&(!q||q.split(/\s+/).every(p=>[k.name,k.aka,k.color,k.origin,k.taste,k.special,k.food].join(' ').toLowerCase().includes(p))));
+  $('#kList').innerHTML=list.length?list.map(k=>{ const mine=winesFor(k);
+    return `<details class="know" id="know-${k.id}"><summary><span class="kic">${k.kind==='Traube'?grapeSvg(k.berry||GRAPE_COLOR[k.color]||'#4b2542'):ic(k.kind==='Region'?'map':'drop')}</span><span class="kn">${esc(k.name)}${k.aka?`<br><span class="muted" style="font-weight:400;font-size:12.5px">auch: ${esc(k.aka)}</span>`:''}</span>${k.color?`<span class="badge">${esc(k.color)}</span>`:''}${mine.length?`<span class="badge info">${mine.length} im Keller</span>`:''}</summary>
+    <div class="kb">${k.kind==='Traube'?profHtml(k):''}<h4>Wo</h4><p>${esc(k.origin)}</p><h4>${k.kind==='Region'?'Typische Trauben und Weine':'Geschmack'}</h4><p>${esc(k.taste)}</p><h4>Besonderheiten</h4><p>${esc(k.special)}</p><h4>Passt zu</h4><p>${esc(k.food)}</p>
+    ${mine.length?`<h4>Deine Weine</h4><div class="tags">${mine.map(w=>`<button class="tag" data-wine="${w.id}">${esc(w.name)}${w.vintage?' '+w.vintage:''}${w.quantity>0?` (${w.quantity})`:' (leer)'}</button>`).join('')}</div>`:''}</div></details>`; }).join(''):'<div class="empty-state">Nichts gefunden.</div>';
+  $$('#kList [data-wine]').forEach(b=>b.onclick=()=>openDetail(b.dataset.wine));
+}
+function renderDir(){
+  const c=CATALOG||[]; const q=state.vq.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const srcs=[...new Set(c.map(x=>x.source))];
+  $('#vChips').innerHTML=`<button class="chip ${!state.vsrc?'on':''}" data-s="">Alle <span class="muted" style="${!state.vsrc?'color:#fff':''}">${c.length}</span></button>`+srcs.map(s=>{ const n=c.filter(x=>x.source===s).length; return `<button class="chip ${state.vsrc===s?'on':''}" data-s="${esc(s)}">${esc(SRC_LABEL[s]||s)} <span class="muted" style="${state.vsrc===s?'color:#fff':''}">${n}</span></button>`; }).join('');
+  $$('#vChips .chip').forEach(b=>b.onclick=()=>{ state.vsrc=b.dataset.s; state.vmax=60; renderDir(); });
+  const types=[...new Set(c.map(x=>x.type))].filter(Boolean);
+  $('#vType').innerHTML='<option value="">Alle Arten</option>'+TYPES.filter(t=>types.includes(t.k)).map(t=>`<option value="${t.k}" ${state.vtype===t.k?'selected':''}>${t.l}</option>`).join('');
+  const by={name:(a,b)=>a.name.localeCompare(b.name,'de'),priceAsc:(a,b)=>(num(a.price)||9e9)-(num(b.price)||9e9),priceDesc:(a,b)=>(num(b.price)||0)-(num(a.price)||0),vintage:(a,b)=>(num(a.vintage)||9999)-(num(b.vintage)||9999)};
+  const list=c.filter(x=>(!state.vsrc||x.source===state.vsrc)&&(!state.vtype||x.type===state.vtype)&&(!q.length||q.every(t=>[x.name,x.producer,x.dealer,x.grape,x.appellation,x.region,countryName(x.country),x.vintage,x.source,(TYPE[x.type]||{}).l].join(' ').toLowerCase().includes(t)))).sort(by[state.vsort]||by.name);
+  const own=new Set(wines.map(w=>String(w.name).toLowerCase().replace(/[^a-z0-9]/g,'')));
+  $('#vInfo').textContent=c.length?`${list.length} Weine${list.length>state.vmax?`, die ersten ${state.vmax} angezeigt`:''}. Tippe auf einen Wein, um ihn in deinen Keller zu übernehmen.`:'Das Verzeichnis ist hier nicht verfügbar.';
+  $('#vList').innerHTML=list.slice(0,state.vmax).map((x,i)=>{ const img=x.img; const mine=own.has(String(x.name).toLowerCase().replace(/[^a-z0-9]/g,''));
+    return `<div class="catitem" data-i="${i}">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:'<span class="ph">'+ic('bottle')+'</span>'}<div><div class="t">${esc(x.name)}${x.vintage?' '+esc(x.vintage):''}</div><div class="s">${esc([SRC_LABEL[x.source]||x.source,(TYPE[x.type]||{}).l,x.appellation||x.region,countryName(x.country),fmtVol(x.volume)].filter(Boolean).join(' · '))}</div><div class="s" style="color:var(--ink);font-weight:600;margin-top:2px">${num(x.price)!==''&&x.price>0?esc(fmtMoney(x.price,x.currency)):''}${mine?' <span class="badge ok">im Keller</span>':''}</div></div><span class="add btn small">${ic('plus')}</span></div>`; }).join('')+(list.length>state.vmax?'<button class="btn" id="vMore" style="width:100%">Weitere anzeigen</button>':'');
+  const shown=list.slice(0,state.vmax);
+  $$('#vList .catitem').forEach(el=>el.onclick=()=>{ openEdit(makeWine({}),true); pickCat(shown[+el.dataset.i]); });
+  if($('#vMore')) $('#vMore').onclick=()=>{ state.vmax+=100; renderDir(); };
+}
+function setSeg(v){ state.seg=v; $$('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.seg===v)); $('#segKnow').hidden=v!=='know'; $('#segDir').hidden=v!=='dir'; if(v==='dir') loadCatalog().then(renderDir); else renderKnow(); }
+$$('.seg button').forEach(b=>b.onclick=()=>setSeg(b.dataset.seg));
+$('#vq').oninput=e=>{ state.vq=e.target.value; state.vmax=60; renderDir(); };
+$('#vType').onchange=e=>{ state.vtype=e.target.value; renderDir(); };
+$('#vSort').onchange=e=>{ state.vsort=e.target.value; renderDir(); };
+function openKnow(id){ setSeg('know'); state.kq=''; state.kkind=''; $('#kq').value=''; switchView('know'); const el=$('#know-'+id); if(el){ el.open=true; el.scrollIntoView({block:'start'}); window.scrollBy(0,-70); el.classList.add('flash'); setTimeout(()=>el.classList.remove('flash'),1500); } }
+
+/* ---------- Detail ---------- */
+function openDetail(id){
+  const w=wines.find(x=>x.id===id); if(!w) return; state.current=w;
+  const t=TYPE[w.type]||{l:w.type}; const s=drinkStatus(w);
+  $('#dTitle').textContent=w.name;
+  const q=encodeURIComponent([w.name,w.producer,w.vintage].filter(Boolean).join(' '));
+  const kv=(k,v)=> v!==''&&v!=null&&v!==0? `<div><small>${k}</small>${esc(v)}</div>`:'';
+  $('#dBody').innerHTML=`
+    ${w.photos[0]?`<div class="hero"><img src="${w.photos[0]}" alt="Foto"></div>`:''}
+    <div class="section">
+      <div class="row" style="justify-content:space-between">
+        <div><div class="muted" style="font-size:13px">${esc(t.l||'')}${w.vintage?' · '+w.vintage:(w.vintageNote?' · '+esc(w.vintageNote):'')}</div>
+          <div class="row" style="margin-top:6px">${s.k!=='unknown'?`<span class="badge ${s.c}">${esc(s.l)}</span>`:'<span class="badge">Trinkreife nicht erfasst</span>'}${w.rating?`<span class="stars">${stars(w.rating)}</span>`:''}</div></div>
+        <div class="row">
+          <span class="stepper"><button data-q="-1" aria-label="weniger">−</button><b id="dQty">${w.quantity}</b><button data-q="1" aria-label="mehr">+</button></span>
+        </div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn primary" id="dDrink" ${w.quantity>0?'':'disabled'}>${ic('glass')}Flasche getrunken</button>
+        <button class="btn" id="dNote">${ic('note')}Notiz</button>
+        <button class="btn" id="dEdit">${ic('pencil')}Bearbeiten</button>
+        <button class="btn" id="dDup">${ic('copy')}Duplizieren</button>
+        ${SAMPLE?`<button class="btn" id="dEnrich">${ic('spark')}Infos ergänzen</button>`:''}
+      </div>
+    </div>
+    ${tasteHtml(w)}
+    <div class="section">
+      <h3>Fotos</h3>
+      <div class="photos">${w.photos.map((p,i)=>`<div class="photo"><img src="${p}" data-i="${i}" alt="Foto ${i+1}"><button data-del="${i}" title="Foto entfernen">${ic('x')}</button></div>`).join('')||'<span class="hint">Noch kein Foto.</span>'}</div>
+      ${DB.kind==='cloud'&&!CloudDB.assets?'<p class="hint">Fotos sind in dieser Ansicht nicht verfügbar.</p>':'<div class="row" style="margin-top:10px"><button class="btn" id="dCam">'+ic('camera')+'Foto aufnehmen</button><button class="btn" id="dUpload">'+ic('image')+'Foto hochladen</button></div>'+(CUTOUT_OK?`<label class="hint" style="display:block;margin-top:8px"><input type="checkbox" id="dCut" ${cutPref()?'checked':''}> Flasche freistellen (Hintergrund entfernen, weisser Hintergrund)</label>`:'')}
+    </div>
+    <div class="section"><h3>Angaben</h3><div class="kv">
+      ${kv('Produzent / Weingut',w.producer)}${kv('Traubensorte(n)',w.grape)}${kv('Label / Appellation',w.appellation)}
+      ${kv('Land',w.country?countryFlag(w.country)+' '+countryName(w.country):'')}${kv('Region / Ort',w.region)}
+      ${kv('Flaschengrösse',fmtVol(w.volume))}${kv('Alkohol',w.alcohol!==''?w.alcohol+' %':'')}
+      ${kv('Preis pro Flasche',num(w.price)!==''?fmtMoney(w.price,w.currency):'')}${kv('Bestandeswert',num(w.price)!==''&&w.quantity?fmtMoney(w.price*w.quantity,w.currency):'')}
+      ${kv('Händler / Bezugsquelle',w.dealer)}${kv('Kaufdatum',fmtDate(w.purchaseDate))}${kv('Geschenk von',w.giftFrom)}${kv('Lagerort',w.location)}
+      ${kv('Trinkfenster',[w.drinkFrom,w.drinkTo].some(x=>x!=='')?`${w.drinkFrom||'…'} – ${w.drinkTo||'…'}`:'')}${kv('Notiz Trinkreife',w.drinkWindowText)}
+    </div>
+    ${w.notes?`<div style="margin-top:10px"><small class="muted">Bemerkungen</small><div style="white-space:pre-wrap">${esc(w.notes)}</div></div>`:''}
+    </div>
+    <div class="section"><h3>Getrunken / Verkostungen (${w.tastings.length})</h3>
+      ${w.tastings.length?[...w.tastings].sort((a,b)=>String(b.date).localeCompare(a.date)).map(tt=>`
+        <div class="tasting"><div class="row" style="justify-content:space-between"><span class="when">${fmtDate(tt.date)}${tt.bottles>1?` · ${tt.bottles} Fl.`:''}${tt.noDeduct?' · <span class="muted">Notiz</span>':''}</span>
+          <span>${tt.rating?`<span class="stars">${stars(tt.rating)}</span>`:''} <button class="btn small" data-tdel="${tt.id}" title="Eintrag löschen">${ic('x')}</button></span></div>
+          ${tt.people&&tt.people.length?`<div class="ico">${ic('users')}${esc(tt.people.join(', '))}</div>`:''}
+          ${tt.occasion?`<div class="muted ico">${ic('pin')}${esc(tt.occasion)}</div>`:''}
+          ${tt.note?`<div style="white-space:pre-wrap">${esc(tt.note)}</div>`:''}</div>`).join(''):'<span class="hint">Noch keine Einträge.</span>'}
+    </div>
+    <div class="section"><h3>Online nachschlagen</h3>
+      <div class="links"><a href="https://www.vivino.com/search/wines?q=${q}" target="_blank" rel="noopener">Vivino</a><a href="https://www.wine-searcher.com/find/${encodeURIComponent([w.name,w.producer].filter(Boolean).join(' ')).replace(/%20/g,'+')}${w.vintage?'/'+w.vintage:''}" target="_blank" rel="noopener">Wine-Searcher</a><a href="https://www.google.com/search?q=${q}+Wein+Trinkreife" target="_blank" rel="noopener">Google</a></div>
+      <p class="hint" style="margin:6px 0 0">Öffnet die Suche in einem neuen Tab, z. B. für Bewertungen, Preise und Trinkfenster.</p>
+    </div>`;
+  const b=$('#dBody');
+  $$('[data-know]',b).forEach(x=>x.onclick=()=>{ $('#dlgDetail').close(); openKnow(x.dataset.know); });
+  $$('[data-pair]',b).forEach(x=>x.onclick=()=>{ $('#dlgDetail').close(); state.pair=x.dataset.pair; state.q=''; $('#q').value=''; switchView('cellar'); });
+  $$('[data-q]',b).forEach(x=>x.onclick=async()=>{ w.quantity=Math.max(0,(+w.quantity||0)+(+x.dataset.q)); $('#dQty').textContent=w.quantity; $('#dDrink').disabled=!(w.quantity>0); await save(w); renderAll(); });
+  $('#dDrink').onclick=()=>openDrink(w,false);
+  $('#dNote').onclick=()=>openDrink(w,true);
+  if($('#dEnrich')) $('#dEnrich').onclick=()=>aiEnrich(w);
+  $('#dEdit').onclick=()=>{ $('#dlgDetail').close(); openEdit(w); };
+  $('#dDup').onclick=()=>{ const c=makeWine({...structuredClone(w),id:uid(),tastings:[],quantity:1,createdAt:new Date().toISOString()}); c.vintage=''; $('#dlgDetail').close(); openEdit(c,true); };
+  if($('#dCut')) $('#dCut').onchange=e=>cutPref(e.target.checked);
+  if($('#dCam')){ $('#dCam').onclick=()=>$('#photoCam').click(); $('#dUpload').onclick=()=>$('#photoFile').click(); }
+  $$('[data-del]',b).forEach(x=>x.onclick=async()=>{ if(!await ask('Foto entfernen?')) return; const [gone]=w.photos.splice(+x.dataset.del,1); await save(w); DB.dropPhoto(gone); renderAll(); openDetail(w.id); });
+  $$('.photo img',b).forEach(x=>x.onclick=()=>showPhotos(w.photos,+x.dataset.i));
+  if($('.hero img',b)) $('.hero img',b).onclick=()=>showPhotos(w.photos,0);
+  $$('[data-tdel]',b).forEach(x=>x.onclick=async()=>{ const tt=w.tastings.find(t=>t.id===x.dataset.tdel); if(!tt||!await ask('Eintrag löschen?'+(tt.noDeduct?'':' Die Flasche(n) werden dem Bestand wieder gutgeschrieben.'))) return;
+    if(!tt.noDeduct) w.quantity+=(+tt.bottles||1); w.tastings=w.tastings.filter(t=>t!==tt); await save(w); renderAll(); openDetail(w.id); });
+  if(!$('#dlgDetail').open) $('#dlgDetail').showModal();
+}
+
+/* ---------- Fotos ---------- */
+function resizeImage(file,max=1400,q=.82){
+  return new Promise((res,rej)=>{ const url=URL.createObjectURL(file); const img=new Image(); img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('img'));}; img.onload=()=>{
+    const s=Math.min(1,max/Math.max(img.width,img.height)); const c=document.createElement('canvas'); c.width=Math.round(img.width*s); c.height=Math.round(img.height*s);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(url); c.toBlob(b=>b?res(b):rej(new Error('blob')),'image/jpeg',q); }; img.src=url; });
+}
+async function addPhotos(files){
+  const w=state.current; if(!w||!files.length) return;
+  const cut=CUTOUT_OK&&cutPref(); toast(cut?'Flasche wird freigestellt … (beim ersten Mal kann das eine Minute dauern)':'Foto wird gespeichert …'); for(const f of files){ try{ let blob=await resizeImage(f,cut?1600:1400); if(cut){ try{ blob=await cutoutBottle(blob); }catch(e){ console.warn(e); toast('Freistellen hat nicht geklappt, Originalfoto wird gespeichert.'); } } w.photos.push(await DB.photo(blob)); }catch(e){ console.warn(e); toast('Foto konnte nicht gespeichert werden.'); } }
+  await save(w); renderAll(); openDetail(w.id); toast('Foto gespeichert');
+}
+$('#photoFile').onchange=e=>{ addPhotos([...e.target.files]); e.target.value=''; };
+$('#photoCam').onchange=e=>{ addPhotos([...e.target.files]); e.target.value=''; };
+
+/* ---------- Sterne ---------- */
+function starInput(el,hidden,val=0){
+  const draw=v=>{ hidden.value=v||''; el.innerHTML=[1,2,3,4,5].map(i=>`<button type="button" class="${i<=v?'on':''}" data-v="${i}" aria-label="${i} Sterne">★</button>`).join(''); $$('button',el).forEach(b=>b.onclick=()=>draw(+b.dataset.v===+hidden.value?0:+b.dataset.v)); };
+  draw(+val||0);
+}
+
+/* ---------- Bearbeiten ---------- */
+let editing=null, editingIsNew=false;
+function openEdit(w,isNew=false){
+  editing=w; editingIsNew=isNew;
+  const f=$('#editForm');
+  f.type.innerHTML=TYPES.map(t=>`<option value="${t.k}">${t.l}</option>`).join('');
+  ['name','producer','grape','type','vintage','appellation','region','country','alcohol','quantity','price','currency','dealer','purchaseDate','giftFrom','location','drinkFrom','drinkTo','drinkWindowText','notes','description','body'].forEach(k=>{ if(f[k]) f[k].value=w[k]??''; });
+  f.aromas.value=(w.aromas||[]).join(', '); f.pairing.value=(w.pairing||[]).join(', ');
+  const vol=String(+w.volume||0.75); if(![...f.volume.options].some(o=>o.value===vol)) f.volume.insertAdjacentHTML('beforeend',`<option value="${vol}">${fmtVol(vol)}</option>`); f.volume.value=vol;
+  starInput($('#editStars'),f.rating,w.rating);
+  $('#eTitle').textContent=isNew?'Neuer Wein':'Wein bearbeiten';
+  $('#catSection').hidden=!isNew; $('#catQ').value=''; $('#catRes').innerHTML=''; $('#catInfo').textContent='';
+  if(isNew) loadCatalog().then(c=>{ $('#catSection').hidden=!(c.length||wines.length); $('#catInfo').textContent=c.length?`${c.length} Weine im Verzeichnis (Riem & Daepp, Vacca, Denner) plus deine eigenen.`:'Suche in deinen bisherigen Weinen.'; });
+  $('#btnDelete').style.display=isNew?'none':'';
+  $('#dlgEdit').showModal(); setTimeout(()=>f.name.focus(),50);
+}
+$('#editForm').onsubmit=async e=>{
+  e.preventDefault(); const f=e.target; const w=wines.find(x=>x.id===editing.id)||editing;
+  ['name','producer','grape','type','appellation','region','currency','dealer','purchaseDate','giftFrom','location','drinkWindowText','notes','description','body'].forEach(k=>w[k]=f[k].value.trim());
+  ['aromas','pairing'].forEach(k=>w[k]=f[k].value.split(/[,;]/).map(x=>x.trim()).filter(Boolean));
+  ['vintage','alcohol','price','drinkFrom','drinkTo'].forEach(k=>w[k]=num(f[k].value));
+  w.quantity=Math.max(0,parseInt(f.quantity.value)||0); w.volume=+f.volume.value; w.rating=+f.rating.value||0; w.country=normCountry(f.country.value);
+  if(w.vintage!=='') w.vintageNote='';
+  if(w.drinkFrom===''&&w.drinkTo===''&&w.drinkWindowText) Object.assign(w,parseWindow(w.drinkWindowText));
+  if(!w.name){ toast('Bitte einen Namen eingeben.'); return; }
+  await save(w); if(!wines.some(x=>x.id===w.id)) wines.push(w);
+  $('#dlgEdit').close(); renderAll(); openDetail(w.id); toast('Gespeichert');
+};
+$('#btnDelete').onclick=async()=>{ if(!editing||!await ask(`„${editing.name}“ wirklich löschen? Fotos und Verkostungen gehen verloren.`)) return;
+  await DB.del(editing.id); wines=wines.filter(w=>w.id!==editing.id); $('#dlgEdit').close(); renderAll(); toast('Gelöscht'); };
+
+/* ---------- Trinken ---------- */
+let drinking=null;
+function allPeople(){ const c={}; wines.forEach(w=>w.tastings.forEach(t=>(t.people||[]).forEach(p=>c[p]=(c[p]||0)+1))); return Object.entries(c).sort((a,b)=>b[1]-a[1]).map(x=>x[0]); }
+function openDrink(w,noteOnly){
+  drinking=w; const f=$('#drinkForm'); f.reset(); f.date.value=today(); f.bottles.value=1; f.bottles.max=Math.max(1,w.quantity);
+  $('#drNoDeduct').checked=!!noteOnly; $('#drTitle').textContent=(noteOnly?'Notiz: ':'Getrunken: ')+w.name;
+  starInput($('#drinkStars'),f.rating,0);
+  const ppl=allPeople().slice(0,16);
+  const drawChips=()=>{ const cur=f.people.value.split(',').map(s=>s.trim()).filter(Boolean);
+    $('#drPeopleChips').innerHTML=ppl.map(p=>`<button type="button" class="chip ${cur.includes(p)?'on':''}" data-p="${esc(p)}">${esc(p)}</button>`).join('');
+    $$('#drPeopleChips .chip').forEach(b=>b.onclick=()=>{ let c=f.people.value.split(',').map(s=>s.trim()).filter(Boolean); const p=b.dataset.p; c=c.includes(p)?c.filter(x=>x!==p):[...c,p]; f.people.value=c.join(', '); drawChips(); }); };
+  f.people.oninput=drawChips; drawChips();
+  $('#dlgDrink').showModal();
+}
+$('#drinkForm').onsubmit=async e=>{
+  e.preventDefault(); const f=e.target, w=wines.find(x=>x.id===drinking.id)||drinking; const noDeduct=f.noDeduct.checked; const bottles=Math.max(1,parseInt(f.bottles.value)||1);
+  if(!noDeduct && bottles>w.quantity && !await ask(`Es sind nur ${w.quantity} Flasche(n) erfasst. Trotzdem speichern?`)) return;
+  w.tastings.push({id:uid(),date:f.date.value||today(),bottles,people:f.people.value.split(',').map(s=>s.trim()).filter(Boolean),occasion:f.occasion.value.trim(),rating:+f.rating.value||0,note:f.note.value.trim(),noDeduct});
+  if(!noDeduct) w.quantity=Math.max(0,w.quantity-bottles);
+  await save(w); $('#dlgDrink').close(); renderAll(); openDetail(w.id);
+  toast(noDeduct?'Notiz gespeichert':(w.quantity?`Zum Wohl! Noch ${w.quantity} Flasche(n).`:'Zum Wohl! Das war die letzte Flasche.'));
+};
+
+/* ---------- Verlauf ---------- */
+function renderHistory(){
+  const ppl=allPeople(); const sel=$('#hPerson'); const cur=sel.value;
+  sel.innerHTML='<option value="">Alle Personen</option>'+ppl.map(p=>`<option ${p===cur?'selected':''}>${esc(p)}</option>`).join('');
+  const q=$('#hq').value.trim().toLowerCase();
+  const items=wines.flatMap(w=>w.tastings.map(t=>({w,t}))).filter(({w,t})=>(!cur||(t.people||[]).includes(cur))&&(!q||[w.name,w.producer,t.note,t.occasion,...(t.people||[])].join(' ').toLowerCase().includes(q)))
+    .sort((a,b)=>String(b.t.date).localeCompare(a.t.date));
+  $('#historyList').innerHTML=items.length?items.map(({w,t})=>`<div class="item" data-id="${w.id}" style="cursor:pointer">
+    <div class="row" style="justify-content:space-between"><b>${esc(w.name)}${w.vintage?' '+w.vintage:''}</b><span class="muted">${fmtDate(t.date)}</span></div>
+    <div class="row" style="gap:12px;margin-top:4px">${t.rating?`<span class="stars">${stars(t.rating)}</span>`:''}${t.people&&t.people.length?`<span class="ico">${ic('users')}${esc(t.people.join(', '))}</span>`:''}${t.occasion?`<span class="muted ico">${ic('pin')}${esc(t.occasion)}</span>`:''}${t.bottles>1?`<span class="badge">${t.bottles} Fl.</span>`:''}${t.noDeduct?'<span class="badge">Notiz</span>':''}</div>
+    ${t.note?`<div style="margin-top:4px;white-space:pre-wrap">${esc(t.note)}</div>`:''}</div>`).join('')
+    :'<div class="empty-state">Noch nichts getrunken. Öffne einen Wein und tippe auf «Flasche getrunken».</div>';
+  $$('#historyList .item').forEach(el=>el.onclick=()=>openDetail(el.dataset.id));
+}
+$('#hq').oninput=renderHistory; $('#hPerson').onchange=renderHistory;
+
+/* ---------- Statistik ---------- */
+function bars(el,entries){
+  const max=Math.max(1,...entries.map(e=>e[1]));
+  el.innerHTML=entries.length?entries.map(([k,v,c])=>`<div class="statrow"><span>${k}</span><span class="bar"><i style="width:${v/max*100}%;${c?'background:'+c:''}"></i></span><b style="text-align:right">${v}</b></div>`).join(''):'<span class="hint">Keine Daten</span>';
+}
+function renderStatsView(){
+  const s=wines.filter(w=>w.quantity>0); const sum=(keyFn)=>{ const m={}; s.forEach(w=>{ const k=keyFn(w); if(k) m[k]=(m[k]||0)+w.quantity; }); return Object.entries(m).sort((a,b)=>b[1]-a[1]); };
+  bars($('#stType'),sum(w=>w.type).map(([k,v])=>[esc((TYPE[k]||{l:k}).l),v,(TYPE[k]||{}).c]));
+  bars($('#stCountry'),sum(w=>w.country||'?').map(([k,v])=>[countryFlag(k)+' '+esc(countryName(k)),v]));
+  const lbl={over:'Überfällig',last:'Jetzt trinken',ready:'Trinkreif',young:'Noch lagern',unknown:'Ohne Angabe'}, col={over:'var(--bad)',last:'var(--warn)',ready:'var(--ok)',young:'var(--info)',unknown:'#bbb'};
+  bars($('#stDrink'),sum(w=>drinkStatus(w).k).sort((a,b)=>STATUS_ORDER[a[0]]-STATUS_ORDER[b[0]]).map(([k,v])=>[lbl[k],v,col[k]]));
+  const g={}; s.forEach(w=>String(w.grape||'').split(/[,/]+/).map(x=>x.replace(/\(.*?\)/g,'').replace(/^evtl\.?\s*/i,'').trim()).filter(Boolean).forEach(x=>g[x]=(g[x]||0)+w.quantity));
+  bars($('#stGrape'),Object.entries(g).sort((a,b)=>b[1]-a[1]).slice(0,12).map(([k,v])=>[esc(k),v]));
+  bars($('#stDealer'),sum(w=>w.dealer||w.producer).slice(0,12).map(([k,v])=>[esc(k),v]));
+}
+
+/* ---------- Export ---------- */
+const EXPORT_COLS=[
+  ['Name',w=>w.name],['Produzent',w=>w.producer],['Sorte',w=>w.grape],['Art',w=>(TYPE[w.type]||{l:w.type}).l],['Label',w=>w.appellation],
+  ['Jahrgang',w=>w.vintage||(w.vintageNote?'o. Jg.':'')],['Händler',w=>w.dealer],['Ort / Region',w=>w.region],['Land',w=>w.country],['Geschenk von',w=>w.giftFrom],
+  ['Volumen (l)',w=>+w.volume||''],['Alkohol (%)',w=>w.alcohol],['Preis p. Fl.',w=>w.price],['Währung',w=>w.currency],['Anzahl',w=>w.quantity],
+  ['Total',w=>num(w.price)!==''?Math.round(w.price*w.quantity*100)/100:''],['Trinkbar ab',w=>w.drinkFrom],['Trinkbar bis',w=>w.drinkTo],['Trinkreife',w=>w.drinkWindowText],
+  ['Lagerort',w=>w.location],['Kaufdatum',w=>w.purchaseDate],['Bewertung',w=>w.rating||''],['Bemerkungen',w=>w.notes],
+  ['Körper',w=>w.body],['Aromen',w=>(w.aromas||[]).join(', ')],['Passt zu',w=>(w.pairing||[]).join(', ')],['Beschrieb',w=>w.description],
+];
+function exportList(){
+  const base=$('#exportFiltered').checked?filtered():wines;
+  return base.filter(w=>w.quantity>0).sort((a,b)=>(TYPES.findIndex(t=>t.k===a.type)-TYPES.findIndex(t=>t.k===b.type))||countryName(a.country).localeCompare(countryName(b.country),'de')||a.name.localeCompare(b.name,'de'));
+}
+const stamp=()=>today();
+async function exportXlsx(){
+  const list=exportList(); if(!list.length) return toast('Keine Weine zum Exportieren.');
+  const aoa=[["Zaddy's Weinkeller – Bestand per "+fmtDate(today())],[],EXPORT_COLS.map(c=>c[0]),...list.map(w=>EXPORT_COLS.map(c=>c[1](w)??''))];
+  const ws=XLSX.utils.aoa_to_sheet(aoa);
+  const first=4,last=3+list.length, L=XLSX.utils.encode_col;
+  const ci=n=>EXPORT_COLS.findIndex(c=>c[0]===n);
+  // Formeln für Total-Spalte
+  list.forEach((w,i)=>{ const r=first+i; if(num(w.price)!=='') ws[L(ci('Total'))+r]={t:'n',f:`${L(ci('Preis p. Fl.'))}${r}*${L(ci('Anzahl'))}${r}`,v:w.price*w.quantity,z:'#,##0.00'}; const p=ws[L(ci('Preis p. Fl.'))+r]; if(p&&p.t==='n') p.z='#,##0.00'; });
+  const t=totals(list); let r=last+2;
+  XLSX.utils.sheet_add_aoa(ws,[['Total Flaschen',null,null,null,null,null,null,null,null,null,null,null,null,null,{t:'n',f:`SUM(${L(ci('Anzahl'))}${first}:${L(ci('Anzahl'))}${last})`,v:t.bottles}]],{origin:'A'+r});
+  Object.entries(t.val).forEach(([cur,v])=>{ r++; XLSX.utils.sheet_add_aoa(ws,[[`Total Wert ${cur}`,null,null,null,null,null,null,null,null,null,null,null,null,null,null,{t:'n',f:`SUMIF(${L(ci('Währung'))}${first}:${L(ci('Währung'))}${last},"${cur}",${L(ci('Total'))}${first}:${L(ci('Total'))}${last})`,v:Math.round(v*100)/100,z:'#,##0.00'}]],{origin:'A'+r}); });
+  ws['!cols']=EXPORT_COLS.map(([h])=>({wch:{Name:38,Produzent:24,Sorte:26,Label:18,'Händler':24,'Ort / Region':18,'Bemerkungen':40,'Trinkreife':18,'Geschenk von':14}[h]||11}));
+  ws['!autofilter']={ref:`A3:${L(EXPORT_COLS.length-1)}${last}`};
+  const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,ws,'Weinkeller');
+  // Verlauf als zweites Blatt
+  const hist=wines.flatMap(w=>w.tastings.map(t=>[t.date,w.name,w.vintage,t.bottles,(t.people||[]).join(', '),t.occasion,t.rating||'',t.note])).sort((a,b)=>String(b[0]).localeCompare(a[0]));
+  if(hist.length){ const hs=XLSX.utils.aoa_to_sheet([['Datum','Wein','Jahrgang','Flaschen','Mit wem','Anlass','Bewertung','Notiz'],...hist]); hs['!cols']=[{wch:11},{wch:38},{wch:9},{wch:8},{wch:28},{wch:22},{wch:9},{wch:50}]; XLSX.utils.book_append_sheet(wb,hs,'Getrunken'); }
+  if(await saveFile(new Blob([XLSX.write(wb,{type:'array',bookType:'xlsx'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),`Weinkeller_${stamp()}.xlsx`)) toast('Excel-Liste erstellt');
+}
+async function exportCsv(){
+  const list=exportList(); if(!list.length) return toast('Keine Weine zum Exportieren.');
+  const ws=XLSX.utils.aoa_to_sheet([EXPORT_COLS.map(c=>c[0]),...list.map(w=>EXPORT_COLS.map(c=>c[1](w)??''))]);
+  saveFile(new Blob(['﻿'+XLSX.utils.sheet_to_csv(ws,{FS:';'})],{type:'text/csv;charset=utf-8'}),`Weinkeller_${stamp()}.csv`);
+}
+async function exportPdf(){
+  const list=exportList(); if(!list.length) return toast('Keine Weine zum Exportieren.');
+  const {jsPDF}=window.jspdf; const doc=new jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
+  const t=totals(list);
+  doc.setFont('helvetica','bold'); doc.setFontSize(17); doc.setTextColor(31,77,74); doc.text("Zaddy's Weinkeller",14,15);
+  doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.setTextColor(90,90,90);
+  doc.text(`Bestand per ${fmtDate(today())}  ·  ${list.length} Weine  ·  ${t.bottles} Flaschen  ·  ${Object.entries(t.val).map(([c,v])=>fmtMoney(v,c)).join('  ·  ')}`,14,21);
+  const body=[]; let lastType=null;
+  list.forEach(w=>{
+    if(w.type!==lastType){ lastType=w.type; const tl=(TYPE[w.type]||{l:w.type}).l; const n=list.filter(x=>x.type===w.type).reduce((s,x)=>s+x.quantity,0);
+      body.push([{content:`${tl}  (${n} Flaschen)`,colSpan:10,styles:{fillColor:[236,233,228],fontStyle:'bold',textColor:[31,77,74]}}]); }
+    const s=drinkStatus(w);
+    body.push([w.name+(w.producer?`\n${w.producer}`:''), w.vintage||(w.vintageNote?'o. Jg.':''), w.grape, [w.appellation,w.region].filter(Boolean).join(', '), w.country,
+      fmtVol(w.volume), num(w.price)!==''?fmtMoney(w.price,w.currency):'', String(w.quantity), num(w.price)!==''?fmtMoney(w.price*w.quantity,w.currency):'',
+      s.k==='unknown'?(w.drinkWindowText||''):`${w.drinkFrom||'…'}–${w.drinkTo||'…'}`]);
+  });
+  doc.autoTable({startY:26,head:[['Wein / Produzent','Jg.','Traube(n)','Herkunft','Land','Gr.','Preis/Fl.','Anz.','Total','Trinkfenster']],body,
+    styles:{fontSize:8,cellPadding:1.6,valign:'middle',overflow:'linebreak'},headStyles:{fillColor:[31,77,74],textColor:255},
+    columnStyles:{0:{cellWidth:62},1:{cellWidth:12},2:{cellWidth:44},3:{cellWidth:42},4:{cellWidth:12},5:{cellWidth:14},6:{cellWidth:22,halign:'right'},7:{cellWidth:11,halign:'center'},8:{cellWidth:24,halign:'right'},9:{cellWidth:24}},
+    didDrawPage:d=>{ doc.setFontSize(8); doc.setTextColor(150); doc.text(`Seite ${doc.internal.getNumberOfPages()}`,doc.internal.pageSize.getWidth()-14,doc.internal.pageSize.getHeight()-7,{align:'right'}); },
+    margin:{left:14,right:14}});
+  if(await saveFile(doc.output('blob'),`Weinkeller_${stamp()}.pdf`)) toast('PDF-Liste erstellt');
+}
+$('#btnXlsx').onclick=exportXlsx; $('#btnPdf').onclick=exportPdf; $('#btnCsv').onclick=exportCsv;
+$('#btnExportQuick').onclick=()=>switchView('data');
+
+/* ---------- Import ---------- */
+const COL_ALIASES={
+  name:['name','wein','weinname','bezeichnung','wine','artikel','produkt'],
+  grape:['sorte','traube','traubensorte','rebsorte','grape','variety','vitigno','cépage','cepage'],
+  type:['art','typ','farbe','type','colour','color','tipo','kategorie'],
+  appellation:['label','appellation','klassifikation','qualität','qualitaet','denominazione','aoc','doc'],
+  vintage:['jahrgang','jg','vintage','annata','millésime','millesime','jahr'],
+  producer:['produzent','weingut','hersteller','producer','winery','cantina','domaine','erzeuger'],
+  dealer:['händler','haendler','lieferant','bezugsquelle','dealer','shop','gekauft bei'],
+  seller:['verkäufer','verkaeufer','seller'],
+  region:['ort','region','herkunft','anbaugebiet','gebiet','origin'],
+  country:['land','country','paese','pays'],
+  giftFrom:['geschenk von','geschenkt von','gift','geschenk'],
+  volume:['volumen','flaschengrösse','flaschengroesse','grösse','groesse','inhalt','volume','size','liter','format','volumen (l)'],
+  alcohol:['promille','alkohol','alkohol (%)','alc','abv','vol%','% vol','alcohol'],
+  price:['preis p. fl.','preis','preis pro flasche','price','prezzo','einzelpreis','preis p. fl'],
+  currency:['währung','waehrung','currency'],
+  quantity:['anzahl','menge','flaschen','stück','stueck','qty','quantity','bestand','anz'],
+  drinkWindowText:['lagerung','trinkreife','trinkfenster','drink window','genussreife','trinken bis'],
+  drinkFrom:['trinkbar ab'], drinkTo:['trinkbar bis'],
+  location:['lagerort','fach','regal','location'],
+  purchaseDate:['kaufdatum','gekauft am','datum'],
+  rating:['bewertung','rating','punkte'],
+  notes:['bemerkungen','bemerkung','notiz','notizen','kommentar','notes','note'],
+};
+let pendingImport=null;
+function mapHeader(h){ const n=String(h||'').trim().toLowerCase().replace(/\s+/g,' '); if(!n) return null; for(const [k,al] of Object.entries(COL_ALIASES)) if(al.includes(n)) return k; for(const [k,al] of Object.entries(COL_ALIASES)) if(al.some(a=>a.length>3&&n.startsWith(a))) return k; return null; }
+function splitSeller(s){ s=String(s||'').trim(); const m=s.split(/\s+-\s+(?:V\.\s?d\.|Vertrieb durch)\s+/i); if(m.length===2) return {producer:m[0].trim(),dealer:m[1].trim()}; return {producer:s,dealer:''}; }
+function curFromFormat(z){ z=String(z||''); if(/€|EUR/.test(z)) return 'EUR'; if(/CHF/.test(z)) return 'CHF'; if(/\$|USD/.test(z)) return 'USD'; return ''; }
+async function readImport(file){
+  const buf=await file.arrayBuffer();
+  const wb=XLSX.read(buf,{type:'array',cellNF:true,cellDates:true});
+  const rows=[];
+  for(const sn of wb.SheetNames){
+    const ws=wb.Sheets[sn]; if(!ws['!ref']) continue; const range=XLSX.utils.decode_range(ws['!ref']);
+    // Kopfzeile suchen
+    let hr=-1, map=null;
+    for(let r=range.s.r;r<=Math.min(range.e.r,range.s.r+15);r++){ const m={}; let hits=0;
+      for(let c=range.s.c;c<=range.e.c;c++){ const cell=ws[XLSX.utils.encode_cell({r,c})]; const k=cell&&mapHeader(cell.v); if(k&&!(k in m)){m[k]=c;hits++;} }
+      if(hits>=2&&'name' in m){hr=r;map=m;break;} }
+    if(hr<0) continue;
+    for(let r=hr+1;r<=range.e.r;r++){
+      const get=k=>{ if(!(k in map)) return undefined; const cell=ws[XLSX.utils.encode_cell({r,c:map[k]})]; return cell; };
+      const val=k=>{ const c=get(k); if(!c||c.v==null) return ''; let v=c.v; if(v instanceof Date) return v.toISOString().slice(0,10); if(typeof v==='string'){ v=v.trim(); if(v==='-'||v==='–') return ''; } return v; };
+      const name=String(val('name')||'').trim(); if(!name) continue;
+      const o={name};
+      ['grape','type','appellation','region','country','giftFrom','drinkWindowText','location','notes','currency','dealer','producer'].forEach(k=>{ const v=val(k); if(v!=='') o[k]=String(v); });
+      if(val('seller')!==''&&!o.producer&&!o.dealer) Object.assign(o,splitSeller(val('seller')));
+      const vg=val('vintage'); if(typeof vg==='number'||/^\d{4}$/.test(String(vg))) o.vintage=+vg; else if(vg) o.vintageNote=/o\.?\s*jg/i.test(vg)?'ohne Jahrgang':String(vg);
+      let vol=val('volume'); if(typeof vol==='string') vol=parseFloat(vol.replace(',','.')); if(vol>10) vol=vol/(vol>=100?1000:100); if(vol) o.volume=vol; // ml/cl → l
+      let alc=val('alcohol'); if(typeof alc==='string') alc=parseFloat(alc.replace(',','.').replace('%','')); if(alc!==''&&!isNaN(alc)) o.alcohol=alc<1?Math.round(alc*1000)/10:alc;
+      let pr=val('price'); if(typeof pr==='string') pr=parseFloat(pr.replace(/[^\d.,-]/g,'').replace(',','.')); if(pr!==''&&!isNaN(pr)) o.price=pr;
+      if(!o.currency){ const pc=get('price'); o.currency=curFromFormat(pc&&pc.z)||curFromFormat(pc&&pc.w)||'CHF'; }
+      const q=val('quantity'); o.quantity=q===''?1:(parseInt(q)||0);
+      ['drinkFrom','drinkTo','rating'].forEach(k=>{ const v=val(k); if(v!=='') o[k]=+v||''; });
+      const pd=val('purchaseDate'); if(pd&&/^\d{4}-\d{2}-\d{2}/.test(pd)) o.purchaseDate=pd.slice(0,10);
+      rows.push(makeWine(o));
+    }
+  }
+  return rows;
+}
+const wineKey=w=>[w.name,w.vintage||w.vintageNote,+w.volume].join('|').toLowerCase();
+$('#btnImport').onclick=()=>$('#importFile').click();
+$('#importFile').onchange=async e=>{
+  const f=e.target.files[0]; e.target.value=''; if(!f) return;
+  let list; try{ list=await readImport(f); }catch(err){ console.error(err); $('#importPreview').innerHTML='<p class="hint" style="color:var(--bad)">Datei konnte nicht gelesen werden.</p>'; return; }
+  if(!list.length){ $('#importPreview').innerHTML='<p class="hint" style="color:var(--bad)">Keine Weine gefunden. Die Liste braucht eine Kopfzeile mit mindestens einer Spalte „Name“.</p>'; return; }
+  showImportPreview(list,f.name,'#importPreview',false);
+};
+function showImportPreview(list,source,target,purchase){
+  pendingImport=list; pendingTarget=target;
+  const existing=new Set(wines.map(wineKey)); const dup=list.filter(w=>existing.has(wineKey(w))).length;
+  const t=totals(list);
+  $(target).innerHTML=`<p><b>${list.length} Weine</b> mit ${t.bottles} Flaschen in „${esc(source)}“ gefunden${dup?`, davon ${dup} bereits im Keller`:''}.</p>
+    <div class="scroll-x"><table class="preview"><tr><th>Name</th><th>Produzent</th><th>Jg.</th><th>Art</th><th>Land</th><th>Gr.</th><th>Preis</th><th>Anz.</th></tr>
+    ${list.slice(0,purchase?50:8).map(w=>`<tr><td>${esc(w.name)}</td><td>${esc(w.producer)}</td><td>${esc(w.vintage||'')}</td><td>${esc((TYPE[w.type]||{l:w.type}).l)}</td><td>${esc(w.country)}</td><td>${esc(fmtVol(w.volume))}</td><td>${esc(fmtMoney(w.price,w.currency))}</td><td>${esc(w.quantity)}</td></tr>`).join('')}
+    ${list.length>(purchase?50:8)?`<tr><td colspan="8" class="muted">… und ${list.length-(purchase?50:8)} weitere</td></tr>`:''}</table></div>
+    ${purchase?'<p class="hint">Prüfe die Angaben. Nach der Übernahme kannst du jeden Wein im Keller noch bearbeiten.</p>':''}
+    <div class="row" style="margin-top:10px">
+      ${dup?`<button class="btn primary" data-mode="addqty">Übernehmen (bei bekannten Weinen Anzahl erhöhen)</button><button class="btn" data-mode="add">Nur neue übernehmen</button>`:'<button class="btn primary" data-mode="add">In den Keller übernehmen</button>'}
+      ${dup&&!purchase?'<button class="btn" data-mode="update">Bekannte Weine mit Datei-Angaben überschreiben</button>':''}
+      ${purchase?'':'<button class="btn danger" data-mode="replace">Keller komplett ersetzen</button>'}
+      <button class="btn" data-mode="cancel">Abbrechen</button></div>`;
+  $$(target+' [data-mode]').forEach(b=>b.onclick=()=>doImport(b.dataset.mode));
+}
+let pendingTarget='#importPreview';
+async function doImport(mode){
+  if(mode==='cancel'||!pendingImport){ $(pendingTarget).innerHTML=''; pendingImport=null; return; }
+  let added=0, updated=0;
+  if(mode==='replace'){ if(!await ask('Alle bisherigen Weine inkl. Fotos und Verkostungen werden gelöscht. Fortfahren?')) return; await DB.clear(); wines=[]; }
+  const byKey=new Map(wines.map(w=>[wineKey(w),w]));
+  const toSave=[];
+  for(const w of pendingImport){ const ex=byKey.get(wineKey(w));
+    if(ex){ if(mode==='addqty'){ ex.quantity=(+ex.quantity||0)+(+w.quantity||0); ['purchaseDate','price','dealer'].forEach(k=>{ if(w[k]!==''&&w[k]!=null) ex[k]=w[k]; }); toSave.push(ex); updated++; } else if(mode==='update'){ const keep={id:ex.id,photos:ex.photos,tastings:ex.tastings,createdAt:ex.createdAt,rating:ex.rating||w.rating,location:ex.location||w.location,purchaseDate:ex.purchaseDate||w.purchaseDate}; Object.assign(ex,w,keep); ex.updatedAt=new Date().toISOString(); toSave.push(ex); updated++; } continue; }
+    wines.push(w); byKey.set(wineKey(w),w); toSave.push(w); added++; }
+  await DB.putMany(toSave);
+  $(pendingTarget).innerHTML=`<p class="hint">${ic('check')} ${added} Weine hinzugefügt${updated?`, ${updated} aktualisiert`:''}.</p>`; pendingImport=null;
+  renderAll(); toast('Import abgeschlossen');
+}
+
+/* ---------- KI (Claude): Rechnungen, Webseiten, Fotos, Infos ergänzen ---------- */
+let SAMPLE=null, IMG_OK=false, aiFiles=[];
+const AI_FIELDS=`Jeder Wein ist ein Objekt mit diesen Feldern (unbekannt = null, nichts erfinden):
+name (Weinname ohne Jahrgang), producer (Weingut/Produzent), dealer (Händler/Verkäufer, z. B. Absender der Rechnung oder Shop), grape (Traubensorte(n), Komma-getrennt),
+type (genau einer von: "rosso","bianco","rosato","spumante","dolce","grappa"), appellation (z. B. "AOC Valais", "Piemonte DOCG"), region (Region/Ort), country (Code: "ITA","CH","ESP","FRA","DEU","AUT","PRT","USA","ARG","CHL","ZAF","AUS" o. ä.),
+vintage (Zahl oder null), volume (Liter, z. B. 0.75), alcohol (Prozent, z. B. 13.5), price (Preis pro Flasche inkl. MwSt. nach Rabatt), currency ("CHF","EUR" o. ä.), quantity (Anzahl Flaschen, ganze Zahl),
+purchaseDate (YYYY-MM-DD, Rechnungs-/Bestelldatum), drinkFrom (Jahr), drinkTo (Jahr), notes (kurze Zusatzinfo, z. B. Auszeichnungen oder Ausbau, max. 1 Satz).`;
+function loadScript(src){ return new Promise((res,rej)=>{ const s=document.createElement('script'); s.src=src; s.onload=res; s.onerror=()=>rej(new Error('script '+src)); document.head.appendChild(s); }); }
+async function pdfToInput(file){
+  if(!window.pdfjsLib){ await loadScript('lib/pdf.worker.min.js'); await loadScript('lib/pdf.min.js'); }
+  const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise; let text='', imgs=[];
+  for(let p=1;p<=Math.min(pdf.numPages,8);p++){ const page=await pdf.getPage(p); const tc=await page.getTextContent(); text+=tc.items.map(i=>i.str+(i.hasEOL?'\n':' ')).join('')+'\n';
+    if(IMG_OK&&p<=4){ const vp=page.getViewport({scale:1.6}); const c=document.createElement('canvas'); c.width=vp.width; c.height=vp.height; await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise; imgs.push(await new Promise(r=>c.toBlob(r,'image/jpeg',.85))); } }
+  return {text:text.trim(), imgs: text.trim().length>200?[]:imgs};
+}
+const aiErr=e=>({not_granted:'Du hast Claude für diese Seite nicht freigegeben.',rate_limited:'Gerade zu viele Anfragen. Bitte später nochmals versuchen.',session_expired:'Bitte bei claude.ai neu anmelden.',image_rejected:'Ein Bild konnte nicht verwendet werden.',invalid_json:'Die Antwort war unvollständig. Bitte nochmals versuchen.',refused:'Claude konnte diese Eingabe nicht verarbeiten.'}[e&&e.code]||'Das hat nicht geklappt. Bitte nochmals versuchen.');
+$('#btnAiFile').onclick=()=>$('#aiFile').click();
+$('#aiFile').onchange=e=>{ aiFiles=[...e.target.files]; e.target.value=''; $('#aiFiles').textContent=aiFiles.map(f=>f.name).join(', '); };
+$('#btnAiRun').onclick=async()=>{
+  if(!SAMPLE) return; const btn=$('#btnAiRun'), st=$('#aiStatus');
+  let text=$('#aiText').value.trim(); const imgs=[];
+  btn.disabled=true; st.textContent='Dateien werden gelesen …';
+  try{
+    for(const f of aiFiles){
+      if(/pdf/i.test(f.type)||/\.pdf$/i.test(f.name)){ const r=await pdfToInput(f); if(r.text) text+=`\n\n--- ${f.name} ---\n`+r.text; imgs.push(...r.imgs); }
+      else if(/^image\//.test(f.type)){ if(!IMG_OK){ toast('Bilder sind in dieser Ansicht nicht möglich.'); continue; } imgs.push(await resizeImage(f,2000,.85)); }
+    }
+    if(!text&&!imgs.length){ st.textContent='Bitte Text einfügen oder eine Datei wählen.'; return; }
+    st.textContent='Claude liest … (kann bis zu einer Minute dauern)';
+    const prompt=`Du hilfst beim Erfassen von Weinen für einen privaten Weinkeller. Lies die folgenden Unterlagen (Rechnung, Lieferschein, Webshop-Text, Weinliste oder Foto von Etikett/Rechnung) und extrahiere jeden Wein bzw. jede Spirituose als eigenen Eintrag. Ignoriere Versandkosten, Rabattzeilen, Gutscheine und Nicht-Wein-Artikel. Wenn ein Rabatt für alle Positionen gilt, verrechne ihn im Flaschenpreis. Bei einer Produktseite ohne Menge: quantity = 1.
+${AI_FIELDS}
+Antworte NUR mit JSON in dieser Form: {"wines":[{...}], "hinweis": "optional, kurzer Hinweis auf Unsicherheiten auf Deutsch"}
+
+Unterlagen:
+${text.slice(0,60000)||'(siehe Bilder)'}`;
+    const res=await SAMPLE.json(prompt,{images:imgs.length?imgs.slice(0,8):undefined});
+    const arr=Array.isArray(res)?res:(res&&Array.isArray(res.wines)?res.wines:[]);
+    const clean=o=>Object.fromEntries(Object.entries(o||{}).filter(([k,v])=>v!==null&&v!==undefined&&v!==''));
+    const list=arr.filter(o=>o&&o.name).map(o=>{ const c=clean(o); c.name=String(c.name); c.quantity=parseInt(c.quantity)||1; ['vintage','volume','alcohol','price','drinkFrom','drinkTo'].forEach(k=>{ if(k in c) c[k]=num(c[k]); }); if(!c.volume) c.volume=0.75; return makeWine(c); });
+    if(!list.length){ st.textContent='Keine Weine erkannt.'; return; }
+    st.textContent=res&&res.hinweis?'Hinweis: '+res.hinweis:'';
+    showImportPreview(list,aiFiles.length?aiFiles.map(f=>f.name).join(', '):'eingefügtem Text','#aiPreview',true);
+  }catch(e){ console.warn(e); st.textContent=aiErr(e); }
+  finally{ btn.disabled=false; }
+};
+async function aiEnrich(w){
+  if(!SAMPLE) return; const b=$('#dEnrich'); b.disabled=true; b.textContent='Claude überlegt …';
+  try{
+    const prompt=`Ergänze Angaben zu diesem Wein aus deinem Weinwissen. Sei vorsichtig: lieber null als raten.
+Wein: ${JSON.stringify({name:w.name,producer:w.producer,dealer:w.dealer,grape:w.grape,type:w.type,appellation:w.appellation,region:w.region,country:w.country,vintage:w.vintage,volume:w.volume,alcohol:w.alcohol})}
+Heute ist ${today()}. Antworte NUR mit JSON: {"grape": string|null, "appellation": string|null, "region": string|null, "country": Code wie "ITA"/"CH"/"FRA"|null, "producer": string|null, "drinkFrom": Jahr|null, "drinkTo": Jahr|null, "description": "1-2 kurze Sätze auf Deutsch zu Stil und Geschmack", "body": "leicht"|"mittel"|"kräftig"|null, "aromas": [3-5 typische Aromen auf Deutsch, z. B. "Kirsche","Dunkle Schokolade"], "pairing": [3-5 passende Speisen/Anlässe auf Deutsch aus: Apéro, Vorspeisen, Fisch, Meeresfrüchte, Geflügel, Kalb/Schwein, Rotes Fleisch, Wild, Lamm, Pasta/Risotto, Pizza, Käse, Hartkäse, Raclette/Fondue, Vegetarisch, Asiatisch/scharf, Grill, Charcuterie, Schmorgerichte, Tapas, Dessert, Digestif], "confidence": "hoch"|"mittel"|"tief"}`;
+    const r=await SAMPLE.json(prompt,{modelTier:'default'}); if(!r||typeof r!=='object') throw {code:'invalid_json'};
+    const labels={grape:'Traubensorte',appellation:'Label / Appellation',region:'Region',country:'Land',producer:'Produzent',drinkFrom:'Trinkbar ab',drinkTo:'Trinkbar bis'};
+    const changes={}; Object.keys(labels).forEach(k=>{ const v=r[k]; if(v!==null&&v!==undefined&&v!==''&&(w[k]===''||w[k]==null)) changes[k]=['drinkFrom','drinkTo'].includes(k)?num(v):(k==='country'?normCountry(v):String(v)); });
+    const desc=r.description?String(r.description):'';
+    if(desc&&!w.description) changes.description=desc; else if(desc) { /* vorhandenen Beschrieb behalten */ }
+    if(r.body&&!w.body&&['leicht','mittel','kräftig'].includes(r.body)) changes.body=r.body;
+    ['aromas','pairing'].forEach(k=>{ if(Array.isArray(r[k])&&r[k].length&&!(w[k]||[]).length) changes[k]=r[k].map(String).slice(0,6); });
+    Object.assign(labels,{description:'Beschrieb',body:'Körper',aromas:'Aromen',pairing:'Passt zu'});
+    const lines=Object.entries(changes).map(([k,v])=>`• ${labels[k]}: ${Array.isArray(v)?v.join(', '):v}`);
+    if(!lines.length){ toast('Keine zusätzlichen Angaben gefunden.'); return; }
+    if(!await ask(`Vorschlag von Claude (Sicherheit: ${r.confidence||'?'}). Nur leere Felder werden ergänzt:\n\n${lines.join('\n')}`,'Übernehmen')) return;
+    const cur=wines.find(x=>x.id===w.id)||w; Object.assign(cur,changes);
+    await save(cur); renderAll(); openDetail(cur.id); toast('Angaben ergänzt');
+  }catch(e){ console.warn(e); toast(aiErr(e)); }
+  finally{ if(document.body.contains(b)){ b.disabled=false; b.innerHTML=ic('spark')+'Infos ergänzen'; } }
+}
+
+/* ---------- Flasche freistellen (läuft im Browser) ---------- */
+let CUTOUT_OK=false, bgLoading=null;
+function cutPref(v){ try{ if(v!==undefined) localStorage.setItem('wk_cut',v?'1':'0'); return localStorage.getItem('wk_cut')!=='0'; }catch(e){ return v!==undefined?v:true; } }
+let b64Installed=false;
+function installB64Fetch(){ // Modell-Teile liegen als Base64-Text neben der Seite; hier werden sie wieder zu Bytes
+  if(b64Installed) return; b64Installed=true; const orig=window.fetch.bind(window);
+  window.fetch=async(input,init)=>{ const url=typeof input==='string'?input:(input&&input.url)||String(input);
+    if(/\/bgr\/[0-9a-f]{64}\.txt(\?|$)/.test(url)){ const r=await orig(input,init); if(!r.ok) return r; const t=(await r.text()).trim(); const bin=atob(t); const u=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i); return new Response(u,{status:200,headers:{'Content-Type':'application/octet-stream'}}); }
+    return orig(input,init); };
+}
+async function cutoutBottle(blob){
+  if(!window.imglyBG){ installB64Fetch(); bgLoading=bgLoading||loadScript('lib/bgr.js'); await bgLoading; }
+  const out=await window.imglyBG.removeBackground(blob,{publicPath:new URL('bgr/',location.href).href,model:'small',proxyToWorker:false,output:{format:'image/png'}});
+  const img=await new Promise((res,rej)=>{ const u=URL.createObjectURL(out); const i=new Image(); i.onload=()=>{URL.revokeObjectURL(u);res(i)}; i.onerror=rej; i.src=u; });
+  const c=document.createElement('canvas'); c.width=img.width; c.height=img.height; const x=c.getContext('2d'); x.drawImage(img,0,0);
+  const d=x.getImageData(0,0,c.width,c.height).data; let x0=c.width,y0=c.height,x1=0,y1=0;
+  for(let y=0;y<c.height;y+=2) for(let xx=0;xx<c.width;xx+=2){ if(d[(y*c.width+xx)*4+3]>60){ if(xx<x0)x0=xx; if(xx>x1)x1=xx; if(y<y0)y0=y; if(y>y1)y1=y; } }
+  if(x1<=x0||y1<=y0) throw new Error('leer');
+  const bw=x1-x0+1,bh=y1-y0+1,pad=Math.round(bh*0.04); const W=Math.max(bw+2*pad,Math.round((bh+2*pad)*0.45)),H=bh+2*pad;
+  const o=document.createElement('canvas'); o.width=W; o.height=H; const ox=o.getContext('2d'); ox.fillStyle='#fff'; ox.fillRect(0,0,W,H); ox.drawImage(c,x0,y0,bw,bh,Math.round((W-bw)/2),pad,bw,bh);
+  return await new Promise((res,rej)=>o.toBlob(b=>b?res(b):rej(new Error('blob')),'image/jpeg',.88));
+}
+
+/* ---------- Wein-Verzeichnis ---------- */
+let CATALOG=null;
+async function loadCatalog(){ if(CATALOG) return CATALOG; try{ const m=await DB.getMeta('catalog'); if(Array.isArray(m)&&m.length){ CATALOG=m; return CATALOG; } }catch(e){} try{ const r=await fetch('catalog.json'); if(!r.ok) throw 0; CATALOG=await r.json(); }catch(e){ CATALOG=[]; } return CATALOG; }
+const SRC_LABEL={'Riem & Daepp':'Riem & Daepp','Denner':'Denner','Cascina Principe':'Vacca'};
+function catSearch(q){
+  const terms=q.toLowerCase().split(/\s+/).filter(Boolean); if(!terms.length) return [];
+  const own=wines.map(w=>({...w,_own:true}));
+  const all=[...own,...(CATALOG||[])];
+  return all.filter(x=>{ const hay=[x.name,x.producer,x.dealer,x.grape,x.appellation,x.region,countryName(x.country),x.vintage,x.source].join(' ').toLowerCase(); return terms.every(t=>hay.includes(t)); }).slice(0,40);
+}
+function renderCat(){
+  const q=$('#catQ').value; const hits=catSearch(q);
+  $('#catRes').innerHTML=hits.map((x,i)=>{ const img=(x.photos&&x.photos[0])||x.img; return `<div class="catitem" data-i="${i}">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:'<span class="ph">'+ic('bottle')+'</span>'}<div><div class="t">${esc(x.name)}${x.vintage?' '+esc(x.vintage):''}</div><div class="s">${esc([x._own?'Mein Keller':(SRC_LABEL[x.source]||x.source),(TYPE[x.type]||{}).l,x.appellation||x.region,countryName(x.country),fmtVol(x.volume),num(x.price)!==''&&x.price>0?fmtMoney(x.price,x.currency):''].filter(Boolean).join(' · '))}</div></div></div>`; }).join('')||(q.trim()?'<p class="hint">Nichts gefunden. Erfasse den Wein einfach unten.</p>':'');
+  $$('#catRes .catitem').forEach(el=>el.onclick=()=>pickCat(hits[+el.dataset.i]));
+}
+function pickCat(x){
+  const f=$('#editForm');
+  ['name','producer','grape','type','vintage','appellation','region','country','alcohol','price','currency','dealer','drinkFrom','drinkTo','drinkWindowText'].forEach(k=>{ if(f[k]) f[k].value=x[k]??''; });
+  const vol=String(+x.volume||0.75); if(![...f.volume.options].some(o=>o.value===vol)) f.volume.insertAdjacentHTML('beforeend',`<option value="${vol}">${fmtVol(vol)}</option>`); f.volume.value=vol;
+  f.quantity.value=1;
+  const img=(x.photos&&x.photos[0])||x.img; editing.photos=img?[img]:[];
+  $('#catInfo').textContent=`Übernommen: ${x.name}. Passe Jahrgang, Preis und Anzahl unten an und speichere.`;
+  $('#catRes').innerHTML=''; f.vintage.focus();
+}
+$('#catQ').oninput=()=>renderCat();
+
+/* ---------- Sicherung ---------- */
+$('#btnBackup').onclick=async()=>{ if(PWA) await loadCatalog();
+  if(!await saveFile(new Blob([JSON.stringify({app:'weinkeller',version:1,exportedAt:new Date().toISOString(),wines,...(PWA&&CATALOG&&CATALOG.length&&String((CATALOG[0]||{}).img||'').startsWith('data:')?{catalog:CATALOG}:{})})],{type:'application/json'}),`Weinkeller_Sicherung_${stamp()}.json`)) return;
+  await DB.setMeta('lastBackup',new Date().toISOString()); renderBackupInfo(); toast('Sicherung erstellt');
+};
+$('#btnRestore').onclick=()=>$('#restoreFile').click();
+$('#restoreFile').onchange=async e=>{
+  const f=e.target.files[0]; e.target.value=''; if(!f) return;
+  try{ const d=JSON.parse(await f.text()); if(!Array.isArray(d.wines)) throw 0;
+    if(!await ask(`Sicherung vom ${d.exportedAt?new Date(d.exportedAt).toLocaleString('de-CH'):'?'} mit ${d.wines.length} Weinen wiederherstellen? Der aktuelle Keller wird ersetzt.`)) return;
+    await DB.clear(); wines=d.wines.map(w=>makeWine(w)); await DB.putMany(wines);
+    if(Array.isArray(d.catalog)&&d.catalog.length&&DB.kind==='local'){ await DB.setMeta('catalog',d.catalog); CATALOG=d.catalog; }
+    $('#banner').innerHTML=''; renderAll(); toast('Sicherung wiederhergestellt');
+  }catch(err){ toast('Ungültige Sicherungsdatei.'); }
+};
+async function renderBackupInfo(){ const lb=await DB.getMeta('lastBackup'); $('#lastBackup').textContent=lb?`Letzte Sicherung: ${new Date(lb).toLocaleString('de-CH')}`:'Noch keine Sicherung erstellt.'; }
+$('#btnReseed').onclick=async()=>{ if(!await ask('Die Startliste „Vino in my cellar 2026“ wird zusätzlich geladen (bereits vorhandene Weine werden übersprungen).')) return;
+  const ex=new Set(wines.map(wineKey)); const add=SEED.map(s=>makeWine(s)).filter(w=>!ex.has(wineKey(w))); wines.push(...add); await DB.putMany(add); renderAll(); toast(`${add.length} Weine geladen`); };
+$('#btnWipe').onclick=async()=>{ if(!await ask('Wirklich ALLE Weine, Fotos und Verkostungen löschen?')||!await ask('Sicher? Das kann nicht rückgängig gemacht werden (ausser mit einer Sicherung).')) return;
+  await DB.clear(); wines=[]; renderAll(); toast('Alle Daten gelöscht'); };
+
+/* ---------- Datalists (Autovervollständigung) ---------- */
+function renderDatalists(){
+  const uniq=k=>[...new Set(wines.map(w=>w[k]).filter(Boolean).map(String))].sort((a,b)=>a.localeCompare(b,'de'));
+  const grapes=[...new Set(wines.flatMap(w=>String(w.grape||'').split(',').map(s=>s.trim())).filter(Boolean))].sort();
+  const occ=[...new Set(wines.flatMap(w=>w.tastings.map(t=>t.occasion)).filter(Boolean))];
+  const lists={name:uniq('name'),producer:uniq('producer'),grape:[...new Set([...uniq('grape'),...grapes])],appellation:uniq('appellation'),region:uniq('region'),
+    country:[...new Set([...Object.keys(COUNTRIES),...uniq('country')])],dealer:uniq('dealer'),gift:uniq('giftFrom'),location:uniq('location'),people:allPeople(),occasion:occ};
+  $('#datalists').innerHTML=Object.entries(lists).map(([k,v])=>`<datalist id="dl-${k}">${v.map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`).join('');
+}
+
+/* ---------- Navigation ---------- */
+function switchView(v){ state.view=v; $$('.view').forEach(s=>s.classList.toggle('on',s.id==='view-'+v)); $$('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.view===v));
+  $('#fab').style.display=v==='cellar'?'':'none'; renderAll(); window.scrollTo(0,0); }
+$$('nav.tabs button').forEach(b=>b.onclick=()=>switchView(b.dataset.view));
+function renderAll(){ renderDatalists(); if(state.view==='cellar') renderList(); if(state.view==='history') renderHistory(); if(state.view==='stats') renderStatsView(); if(state.view==='know'){ if(state.seg==='dir') loadCatalog().then(renderDir); else renderKnow(); } if(state.view==='data') renderBackupInfo(); }
+$('#q').oninput=e=>{state.q=e.target.value; renderList();};
+$('#kq').oninput=e=>{state.kq=e.target.value; renderKnow();};
+$('#fCountry').onchange=e=>{state.country=e.target.value; renderList();};
+$('#fStatus').onchange=e=>{state.status=e.target.value; renderList();};
+$('#fPair').onchange=e=>{state.pair=e.target.value; renderList();};
+$('#sort').onchange=e=>{state.sort=e.target.value; renderList();};
+$('#showEmpty').onchange=e=>{state.showEmpty=e.target.checked; renderList();};
+$('#fab').onclick=()=>openEdit(makeWine({}),true);
+document.addEventListener('click',e=>{ if(e.target.matches('[data-close]')) e.target.closest('dialog').close(); });
+$$('dialog').forEach(d=>d.addEventListener('click',e=>{ if(e.target===d) d.close(); }));
+
+/* ---------- Start ---------- */
+function setSync(t,title){ $('#syncState').innerHTML=t; $('#syncState').title=title||''; }
+function applyRemote(list){ // Objekte behalten ihre Identität, damit offene Dialoge aktuell bleiben
+  const byId=new Map(wines.map(w=>[w.id,w])); const next=[];
+  for(const raw of list){ if(CloudDB._busy.has(raw.id)&&byId.has(raw.id)){ next.push(byId.get(raw.id)); continue; }
+    const fresh=makeWine(raw); const ex=byId.get(raw.id); if(ex){ for(const k of Object.keys(ex)) if(!(k in fresh)) delete ex[k]; Object.assign(ex,fresh); next.push(ex); } else next.push(fresh); }
+  wines=next; renderAll();
+  if($('#dlgDetail').open&&state.current){ if(wines.some(w=>w.id===state.current.id)) openDetail(state.current.id); else $('#dlgDetail').close(); }
+}
+async function startLocal(note){
+  DB=LocalDB;
+  try{ await DB.open(); }catch(e){ $('#list').innerHTML='<div class="empty-state">Dieser Browser erlaubt keinen lokalen Speicher. Bitte in Safari, Chrome, Edge oder Firefox öffnen (nicht im privaten Modus).</div>'; return; }
+  wines=(await DB.all()).map(w=>makeWine(w));
+  if(!wines.length && SEED.length && !(await DB.getMeta('seeded'))){ wines=SEED.map(s=>makeWine(s)); await DB.putMany(wines); await DB.setMeta('seeded',true); setTimeout(()=>toast(`Deine Liste mit ${wines.length} Weinen wurde geladen.`),300); }
+  if(navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(()=>{});
+  if(PWA){ CUTOUT_OK=true; setSync(ic('phone')+' Auf diesem Gerät','Deine Daten liegen nur auf diesem Gerät. Erstelle regelmässig eine Sicherung (Import/Export).'); }
+  else setSync(ic('phone')+' Nur dieses Gerät','Daten liegen nur in diesem Browser. Für den Abgleich zwischen Geräten die Online-Version in claude.ai nutzen.');
+  if(note) $('#banner').innerHTML=`<div class="banner">${note}</div>`;
+  else if(PWA&&!wines.length) $('#banner').innerHTML=`<div class="banner">Willkommen! Um deine Weinliste zu laden, öffne <b>Import/Export</b> → <b>Sicherung wiederherstellen</b> und wähle die Datei <b>Weinkeller_Startdaten.json</b>. <br><button class="btn small primary" id="bnRestore">${ic('restore')}Startdaten laden</button></div>`;
+  else if(PWA){ const lb=await DB.getMeta('lastBackup'); const days=lb?(Date.now()-new Date(lb))/864e5:999; if(days>14) $('#banner').innerHTML=`<div class="banner">${lb?`Deine letzte Sicherung ist ${Math.floor(days)} Tage alt.`:'Du hast noch keine Sicherung erstellt.'} Sichere deinen Keller z. B. in iCloud Drive, damit nichts verloren geht. <button class="btn small primary" id="bnBackup">${ic('save')}Jetzt sichern</button></div>`; }
+  if($('#bnRestore')) $('#bnRestore').onclick=()=>$('#restoreFile').click();
+  if($('#bnBackup')) $('#bnBackup').onclick=async()=>{ await $('#btnBackup').onclick(); $('#banner').innerHTML=''; };
+  renderAll();
+}
+if(PWA&&'serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(e=>console.warn(e)));
+(async function init(){
+  $('#btnReseed').hidden=!SEED.length;
+  const hasClaude=!!(window.claude&&typeof window.claude.use==='function');
+  if(!hasClaude){ await startLocal(); return; }
+  setSync(ic('sync')+' Verbinde …'); $('#list').innerHTML='<div class="empty-state">Keller wird geladen …</div>';
+  const use=n=>Promise.resolve().then(()=>window.claude.use(n)).catch(()=>null);
+  use('downloads').then(d=>{ DL=d; });
+  use('sample').then(async sm=>{ SAMPLE=sm; if(sm){ try{ IMG_OK=!!(await sm.limits()).images; }catch(e){} } $('#aiSection').hidden=!SAMPLE; if(!IMG_OK) $('#aiFile').accept='.pdf,application/pdf'; });
+  const db=await Promise.race([use('db'),new Promise(r=>setTimeout(()=>r(null),20000))]);
+  if(!db){ await startLocal('Der Cloud-Speicher ist gerade nicht erreichbar (bist du bei claude.ai angemeldet?). Änderungen werden vorerst nur auf diesem Gerät gespeichert. Lade die Seite später neu.'); return; }
+  CloudDB.db=db; CloudDB.assets=await use('assets'); DB=CloudDB; CUTOUT_OK=!!CloudDB.assets;
+  let first=true; const timer=setTimeout(()=>{ if(first){ $('#list').innerHTML='<div class="empty-state">Das Laden dauert ungewöhnlich lange. Prüfe deine Internetverbindung.</div>'; } },10000);
+  CloudDB.subscribe(list=>{ if(first){ first=false; clearTimeout(timer); } applyRemote(list); setSync(ic('cloud')+' Synchronisiert','Gespeichert in deinem claude.ai-Konto, auf allen deinen Geräten gleich.'); });
+})();
+</script>
+</body>
+</html>
