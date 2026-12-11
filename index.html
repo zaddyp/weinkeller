@@ -1409,7 +1409,7 @@ function openEdit(w,isNew=false){
   starInput($('#editStars'),f.rating,w.rating);
   $('#eTitle').textContent=isNew?'Neuer Wein':'Wein bearbeiten';
   $('#catSection').hidden=!isNew; $('#catQ').value=''; $('#catRes').innerHTML=''; $('#catInfo').textContent='';
-  if(isNew) loadCatalog().then(c=>{ $('#catSection').hidden=!(c.length||wines.length); $('#catInfo').textContent=c.length?`${c.length} Weine im Verzeichnis (Riem & Daepp, Denner, Mövenpick, Lidl, Cascina Principe, Cascina Cerutti) plus deine eigenen.`:'Suche in deinen bisherigen Weinen.'; });
+  if(isNew) loadCatalog().then(c=>{ $('#catSection').hidden=!(c.length||wines.length); $('#catInfo').textContent=c.length?`${c.length} Weine im Verzeichnis (Riem & Daepp, Denner, Mövenpick, Lidl, Aldi, Cascina Principe, Cascina Cerutti) plus deine eigenen.`:'Suche in deinen bisherigen Weinen.'; });
   $('#btnDelete').style.display=isNew?'none':'';
   const hasP=!isNew&&Array.isArray(w.purchases)&&w.purchases.length; $('#pdLabel').style.display=hasP?'none':''; if(isNew) f.purchaseDate.value=today();
   f.quantity.readOnly=false;
@@ -1796,7 +1796,7 @@ async function loadCatalogBase(){ let CATALOG=null, imgs=null; try{ const m=awai
   if(imgs&&CATALOG!==imgs){ const mi=new Map(imgs.map(x=>[x.id,x.img])); CATALOG.forEach(x=>{ const im=mi.get(x.id); if(im&&String(im).startsWith('data:')) x.img=im; }); }
   if(PWA) CATALOG.forEach(x=>{ if(x.img&&!String(x.img).startsWith('data:')) x.img=''; });
   return CATALOG; }
-const SRC_LABEL={'Riem & Daepp':'Riem & Daepp','Denner':'Denner','Cascina Principe':'Cascina Principe - Vacca','Mövenpick Wein':'Mövenpick','Lidl':'Lidl','Cascina Cerutti':'Cascina Cerutti'};
+const SRC_LABEL={'Riem & Daepp':'Riem & Daepp','Denner':'Denner','Cascina Principe':'Cascina Principe - Vacca','Mövenpick Wein':'Mövenpick','Lidl':'Lidl','Aldi':'Aldi','Cascina Cerutti':'Cascina Cerutti'};
 function catSearch(q){
   const terms=q.toLowerCase().split(/\s+/).filter(Boolean); if(!terms.length) return [];
   const own=wines.map(w=>({...w,_own:true}));
