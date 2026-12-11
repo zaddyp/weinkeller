@@ -86,6 +86,9 @@ nav.tabs button.on .ic svg{stroke-width:2.1}
 .toolbar input[type=search]{flex:1 1 240px;padding:10px 14px;border-radius:12px;border:0;background:var(--fill);font-size:16px;outline:none}
 .toolbar select{padding:9px 10px;border-radius:12px;border:0;background:var(--card);box-shadow:var(--shadow);font-size:14px;-webkit-appearance:none;appearance:none}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.chips.dish{align-items:center}
+.chips.dish .lbl{font-size:13px;color:var(--muted);white-space:nowrap;flex:none}
+.chip.dsh.on{background:var(--pairfg,#c9a24a);border-color:transparent;color:#1b1b1b}
 .chips::-webkit-scrollbar{display:none}
 .chip{border:0;background:var(--card);box-shadow:var(--shadow);border-radius:999px;padding:7px 14px;white-space:nowrap;cursor:pointer;font-size:14px;display:inline-flex;align-items:center;gap:6px}
 .chip.on{background:var(--chiponbg);color:var(--chiponfg)}
@@ -396,6 +399,7 @@ details.fold[open]>summary{margin-bottom:12px}
         <select id="vSort"><option value="name">Sortieren: Name</option><option value="priceAsc">Preis (tief → hoch)</option><option value="priceDesc">Preis (hoch → tief)</option><option value="vintage">Jahrgang (alt → jung)</option></select>
       </div>
       <div class="chips" id="vChips"></div>
+      <div class="chips dish" id="vDish"></div>
       <p class="hint" id="vInfo" style="margin:0 0 10px"></p>
       <div class="vlist" id="vList"></div>
     </div>
@@ -839,7 +843,7 @@ async function saveFile(blob,name){
 }
 
 let wines=[];
-const state={hseg:'hist',type:'',country:'',status:'',pair:'',kq:'',kkind:'',seg:'know',vq:'',vsrc:'',vtype:'',vsort:'name',vmax:60,q:'',sort:'name',showEmpty:false,view:'cellar',current:null};
+const state={hseg:'hist',type:'',country:'',status:'',pair:'',kq:'',kkind:'',seg:'know',vq:'',vsrc:'',vtype:'',vdish:'',vsort:'name',vmax:60,q:'',sort:'name',showEmpty:false,view:'cellar',current:null};
 
 function makeWine(o){
   const w={ id:uid(), name:'', producer:'', dealer:'', grape:'', type:'rosso', appellation:'', region:'', country:'',
@@ -1277,18 +1281,49 @@ function renderKnow(){
     ${mine.length?`<h4>Deine Weine</h4><div class="tags">${mine.map(w=>`<button class="tag" data-wine="${w.id}">${esc(w.name)}${w.vintage?' '+w.vintage:''}${w.quantity>0?` (${w.quantity})`:' (leer)'}</button>`).join('')}</div>`:''}</div></details>`; }).join(''):'<div class="empty-state">Nichts gefunden.</div>';
   $$('#kList [data-wine]').forEach(b=>b.onclick=()=>openDetail(b.dataset.wine));
 }
+/* ---------- Speisen → passende Weine (Faustregeln) ---------- */
+const W_LIGHT=/pinot noir|blauburgunder|spätburgunder|gamay|beaujolais|dolcetto|grignolino|freisa|lambrusco|dôle|dole |schiava|vernatsch|bardolino|cinsault|zweigelt|trollinger|mencía|mencia/;
+const W_FULL=/nebbiolo|barolo|barbaresco|amarone|ripasso|appassimento|syrah|shiraz|cabernet|merlot|malbec|tempranillo|rioja|ribera|toro|priorat|brunello|aglianico|taurasi|sagrantino|primitivo|zinfandel|nero d.avola|negroamaro|touriga|douro|bordeaux|médoc|medoc|pomerol|émilion|emilion|châteauneuf|chateauneuf|gigondas|cahors|madiran|tannat|carmen[eè]re|pinotage|bolgheri|montepulciano|cannonau|sforzat|valtellina|monastrell|petit verdot|humagne rouge|cornalin|gran reserva|riserva/;
+const W_WILD=/nebbiolo|barolo|barbaresco|amarone|syrah|shiraz|brunello|châteauneuf|chateauneuf|gigondas|aglianico|taurasi|sagrantino|cabernet|bordeaux|pomerol|rioja.*(gran )?reserva|gran reserva|ribera|priorat|sforzat|cornalin|humagne rouge|ripasso|appassimento|cahors|madiran/;
+const W_AROM=/riesling|gewürz|gewurz|traminer|pinot gris|pinot grigio|grauburgunder|malvoisie|grüner veltliner|gruner veltliner|sauvignon blanc|sauvignon|chenin|torront|muscat|muskateller|moscato|viognier|albariño|albarino|verdejo|petite arvine|heida|païen|paien|savagnin|kerner|scheurebe|müller|muller|riesling-silvaner|silvaner|vermentino|vinho verde|fiano|falanghina|gruener/;
+const W_SWISSWHITE=/chasselas|fendant|johannisberg|petite arvine|heida|païen|amigne|humagne blanche|lavaux|dézaley|dezaley|epesses|saint-saphorin|st\. saphorin|féchy|fechy|mont-sur-rolle|yvorne|aigle|riesling-silvaner|müller-thurgau/;
+const W_SWEET=/moscato d.asti|asti spumante|passito|recioto|sauternes|barsac|tokaj|tokaji|eiswein|eiswein|beerenauslese|trockenbeeren|auslese|late harvest|vendange tardive|porto|port |portwein|madeira|marsala|banyuls|maury|vin santo|demi-sec|\bdolce\b|\bdoux\b|\bsüss|\bsweet\b|muscat de|brachetto|malvasia delle lipari|icewine/;
+const W_DRYSPARK=/champagne|franciacorta|cava|crémant|cremant|brut|extra dry|prosecco|trento|alta langa|metodo classico|sekt|spumante/;
+const DISHES=[
+ ['apero','Apéro',x=>x._t==='spumante'&&!W_SWEET.test(x._n)||x._t==='rosato'||x._t==='bianco'&&(W_AROM.test(x._h)||W_SWISSWHITE.test(x._h)||/chardonnay/.test(x._h)===false)],
+ ['fisch','Fisch & Meeresfrüchte',x=>(x._t==='bianco'||x._t==='rosato'||x._t==='spumante'&&W_DRYSPARK.test(x._n)&&!W_SWEET.test(x._n))],
+ ['gefl','Geflügel',x=>x._t==='rosato'||x._t==='rosso'&&W_LIGHT.test(x._h)||x._t==='rosso'&&/barbera|grenache|garnacha|sangiovese|chianti|valpolicella|côtes du rhône|cotes du rhone|merlot/.test(x._h)&&!W_WILD.test(x._h)||x._t==='bianco'&&/chardonnay|viognier|chenin|petite arvine|marsanne|roussanne|pinot blanc|weissburgunder|bourgogne|bourgogne|meursault|chablis/.test(x._h)],
+ ['fleisch','Rotes Fleisch & Grill',x=>x._t==='rosso'&&!W_LIGHT.test(x._h)],
+ ['wild','Wild & Schmorgerichte',x=>x._t==='rosso'&&W_WILD.test(x._h)],
+ ['ital','Italienisch (Pasta, Pizza)',x=>(x.country==='ITA'||/sangiovese|barbera|chianti|nebbiolo|montepulciano|primitivo|nero d.avola|aglianico/.test(x._h))&&x._t!=='dolce'&&!W_SWEET.test(x._n)],
+ ['asia','Asiatisch & Thai',x=>(x._t==='bianco'&&W_AROM.test(x._h))||x._t==='rosato'||x._t==='spumante'&&/prosecco|moscato|demi-sec|extra dry|riesling|sekt/.test(x._h)],
+ ['ind','Indisch & Orientalisch',x=>(x._t==='bianco'&&/gewürz|gewurz|traminer|riesling|pinot gris|grauburgunder|viognier|muscat|malvoisie|torront|chenin/.test(x._h))||x._t==='rosato'||x._t==='rosso'&&(/grenache|garnacha|syrah|shiraz|primitivo|zinfandel|malbec|côtes du rhône|cotes du rhone|pinot noir|gamay|carignan|mourvèdre|monastrell|cinsault/.test(x._h)||x.country==='LBN')],
+ ['kaese','Käse & Fondue',x=>x._t==='dolce'||W_SWEET.test(x._n)&&x._t!=='spumante'||x._t==='bianco'&&(W_SWISSWHITE.test(x._h)||/chardonnay|chablis|savagnin|jura/.test(x._h))||x._t==='rosso'&&W_WILD.test(x._n)],
+ ['veg','Vegetarisch',x=>x._t==='rosato'||x._t==='bianco'&&!W_SWEET.test(x._n)||x._t==='rosso'&&(W_LIGHT.test(x._h)||/barbera|grenache|garnacha|sangiovese|chianti|valpolicella|côtes du rhône|cotes du rhone/.test(x._h))],
+ ['dessert','Dessert',x=>x._t==='dolce'||W_SWEET.test(x._n)]];
+const DISH_TAGS={apero:/apéro|apero|vorspeise|tapas/i,fisch:/fisch|meeresfr|sushi/i,gefl:/geflügel|huhn|poulet/i,fleisch:/rotes fleisch|grill|lamm|bistecca|burger|kalb|schwein/i,wild:/wild|schmor/i,ital:/pasta|pizza|risotto|italien|pizzoccheri/i,asia:/asiatisch|thai|sushi/i,ind:/indisch|orient|curry|scharf/i,kaese:/käse|raclette|fondue/i,veg:/vegetar|gemüse|pilz/i,dessert:/dessert|schokolade|gebäck|panettone|früchte/i};
+const DISH_CACHE=new WeakMap();
+function dishPrep(x){ let o=DISH_CACHE.get(x); if(!o){ o={_n:[x.name,x.grape,x.appellation,x.region].join(' ').toLowerCase(),_h:[x.name,x.grape,x.appellation,x.region,x.description].join(' ').toLowerCase(),_t:normType(x.type)||x.type,country:x.country}; DISH_CACHE.set(x,o); } return o; }
+function dishFits(x,k){ const d=DISHES.find(d=>d[0]===k); if(!d) return true; const o=dishPrep(x);
+  if(x.type==='grappa') return false;
+  if(Array.isArray(x.pairing)&&x.pairing.some(p=>DISH_TAGS[k].test(p))) return true;
+  return !!d[2](o); }
 function renderDir(){
   const c=CATALOG||[]; const q=state.vq.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const srcs=[...new Set(c.map(x=>x.source))]; const nAkt=AKT?c.filter(x=>aktFor(x)).length:0;
   $('#vChips').innerHTML=`<button class="chip ${!state.vsrc?'on':''}" data-s="">Alle <span class="muted" style="${!state.vsrc?'color:inherit;opacity:.7':''}">${c.length}</span></button>`+srcs.map(s=>{ const n=c.filter(x=>x.source===s).length; return `<button class="chip ${state.vsrc===s?'on':''}" data-s="${esc(s)}">${esc(SRC_LABEL[s]||s)} <span class="muted" style="${state.vsrc===s?'color:inherit;opacity:.7':''}">${n}</span></button>`; }).join('');
   if(nAkt) $('#vChips').insertAdjacentHTML('afterbegin',`<button class="chip akt ${state.vsrc==='__akt'?'on':''}" data-s="__akt">${ic('star')}Aktionen <span class="muted" style="color:inherit;opacity:.7">${nAkt}</span></button>`);
   $$('#vChips .chip').forEach(b=>b.onclick=()=>{ state.vsrc=b.dataset.s; state.vmax=60; renderDir(); });
+  $('#vDish').innerHTML=`<span class="lbl">${ic('fork')} Passt zu:</span>`+DISHES.map(([k,l])=>`<button class="chip dsh ${state.vdish===k?'on':''}" data-d="${k}">${esc(l)}</button>`).join('');
+  $$('#vDish .chip').forEach(b=>b.onclick=()=>{ state.vdish=state.vdish===b.dataset.d?'':b.dataset.d; state.vmax=60; renderDir(); });
   const types=[...new Set(c.map(x=>x.type))].filter(Boolean);
   $('#vType').innerHTML='<option value="">Alle Arten</option>'+TYPES.filter(t=>types.includes(t.k)).map(t=>`<option value="${t.k}" ${state.vtype===t.k?'selected':''}>${t.l}</option>`).join('');
   const by={name:(a,b)=>a.name.localeCompare(b.name,'de'),priceAsc:(a,b)=>(num(a.price)||9e9)-(num(b.price)||9e9),priceDesc:(a,b)=>(num(b.price)||0)-(num(a.price)||0),vintage:(a,b)=>(num(a.vintage)||9999)-(num(b.vintage)||9999)};
-  const list=c.filter(x=>(!state.vsrc||(state.vsrc==='__akt'?!!aktFor(x):x.source===state.vsrc))&&(!state.vtype||x.type===state.vtype)&&(!q.length||q.every(t=>[x.name,x.producer,x.dealer,x.grape,x.appellation,x.region,countryName(x.country),x.vintage,x.source,(TYPE[x.type]||{}).l,x.description].join(' ').toLowerCase().includes(t)))).sort(by[state.vsort]||by.name);
+  const list=c.filter(x=>(!state.vdish||dishFits(x,state.vdish))&&(!state.vsrc||(state.vsrc==='__akt'?!!aktFor(x):x.source===state.vsrc))&&(!state.vtype||x.type===state.vtype)&&(!q.length||q.every(t=>[x.name,x.producer,x.dealer,x.grape,x.appellation,x.region,countryName(x.country),x.vintage,x.source,(TYPE[x.type]||{}).l,x.description].join(' ').toLowerCase().includes(t)))).sort(by[state.vsort]||by.name);
   const own=new Set(wines.map(w=>String(w.name).toLowerCase().replace(/[^a-z0-9]/g,'')));
-  $('#vInfo').textContent=c.length?`${list.length} Weine${list.length>state.vmax?`, die ersten ${state.vmax} angezeigt`:''}. Tippe auf einen Wein, um ihn in deinen Keller zu übernehmen.`:'Das Verzeichnis ist hier nicht verfügbar.';
+  const dl=state.vdish?DISHES.find(d=>d[0]===state.vdish)[1]:''; const ownFit=state.vdish?wines.filter(w=>(+w.quantity||0)>0&&dishFits(w,state.vdish)):[];
+  $('#vInfo').innerHTML=c.length?esc(`${list.length} Weine${dl?` passen zu «${dl}»`:''}${list.length>state.vmax?`, die ersten ${state.vmax} angezeigt`:''}. Tippe auf einen Wein, um ihn in deinen Keller zu übernehmen.`)
+      +(state.vdish?`<br><b>Dein Keller:</b> ${ownFit.length?esc(`${ownFit.length} passende ${ownFit.length===1?'Wein':'Weine'}, z. B. ${ownFit.slice(0,3).map(w=>w.name+(w.vintage?' '+w.vintage:'')).join(', ')}`):'kein passender Wein vorrätig'}.`:''):'Das Verzeichnis ist hier nicht verfügbar.';
   $('#vList').innerHTML=list.slice(0,state.vmax).map((x,i)=>{ const img=x.img; const mine=own.has(String(x.name).toLowerCase().replace(/[^a-z0-9]/g,''));
     return `<div class="catitem" data-i="${i}">${img?`<img src="${esc(img)}" alt="Bild ansehen" loading="lazy" data-zimg="1">`:'<span class="ph">'+ic('bottle')+'</span>'}<div><div class="t">${esc(x.name)}${x.vintage?' '+esc(x.vintage):''}</div><div class="s">${esc([SRC_LABEL[x.source]||x.source,(TYPE[x.type]||{}).l,x.appellation||x.region,countryName(x.country),fmtVol(x.volume)].filter(Boolean).join(' · '))}</div><div class="s" style="color:var(--ink);font-weight:600;margin-top:2px">${(()=>{ const a=aktFor(x); return a?`<span style="color:var(--bad)">CHF ${(+a.price).toFixed(2)}</span> <s class="muted" style="font-weight:400">${a.regularPrice?(+a.regularPrice).toFixed(2):''}</s> ${aktBadge(a,1)}`:(num(x.price)!==''&&x.price>0?esc(fmtMoney(x.price,x.currency)):''); })()}${mine?' <span class="badge ok">im Keller</span>':''}</div>${x.description?`<div class="ds">${esc(x.description)}</div>`:''}</div><span class="add btn small">${ic('plus')}</span></div>`; }).join('')+(list.length>state.vmax?'<button class="btn" id="vMore" style="width:100%">Weitere anzeigen</button>':'');
   const shown=list.slice(0,state.vmax);
