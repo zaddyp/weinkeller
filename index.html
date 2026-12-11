@@ -257,6 +257,15 @@ table.preview th,table.preview td{border-bottom:.5px solid var(--line);padding:5
 .wine.vg.open .vgl svg{transform:rotate(-90deg)}
 .wine.vg .thumb{position:relative}
 .wine.vg .stack{position:absolute;right:3px;bottom:3px;background:var(--card);border-radius:8px;font-size:11px;font-weight:700;padding:1px 5px;color:var(--ink)}
+.symgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:8px;margin:6px 0 4px}
+.symgrid button{border:0;background:none;padding:4px 2px;border-radius:14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--muted);font-size:10.5px;line-height:1.15;text-align:center}
+.symgrid button img{width:52px;height:52px;border-radius:12px;box-shadow:var(--shadow)}
+.symgrid button.on{background:var(--fill);color:var(--ink);font-weight:600}
+.symgrid button.on img{outline:2.5px solid var(--ink);outline-offset:2px}
+.appico img{width:76px;height:76px;border-radius:17px}
+#appSection ol li{margin-bottom:6px}
+#appSection ol .btn.small{margin-left:4px;vertical-align:middle}
+#appLink{word-break:break-all}
 </style>
 </head>
 <body>
@@ -368,12 +377,23 @@ table.preview th,table.preview td{border-bottom:.5px solid var(--line);padding:5
       <h3>App auf dem Home-Bildschirm</h3>
       <div class="appico"><img id="appPrev" alt="App-Symbol"><div><b id="appPrevName"></b><div class="hint" style="margin:2px 0 0">So erscheint die App, wenn du sie neu zum Home-Bildschirm hinzufügst.</div></div></div>
       <label class="f">Name der App<input id="appName" placeholder="wie der Kellername" maxlength="30"></label>
-      <div class="f lab" style="margin-top:10px">Farbe<div class="swatches" id="appCol"></div></div>
-      <div class="f lab">Symbol<div class="seg" id="appSym" style="margin:4px 0 0"><button data-sym="glass">Glas</button><button data-sym="bottle">Flasche</button><button data-sym="grape">Traube</button><button data-sym="text">Initialen</button></div></div>
+      <div class="f lab" style="margin-top:12px">Hintergrund<div class="swatches" id="appCol"></div></div>
+      <div class="f lab">Piktogramm<div class="symgrid" id="appSym"></div></div>
+      <div class="f lab" style="margin-top:10px">Farbe des Piktogramms<div class="seg" id="appFg" style="margin:4px 0 0"><button data-fg="auto">Passend</button><button data-fg="gold">Gold</button><button data-fg="white">Weiss</button><button data-fg="dark">Dunkel</button></div></div>
+      <div class="f lab" style="margin-top:10px">Beschriftung auf dem Symbol<div class="seg" id="appLab" style="margin:4px 0 0"><button data-lab="none">Ohne</button><button data-lab="name">Name</button><button data-lab="ini">Initialen</button><button data-lab="custom">Eigener</button></div></div>
+      <div class="grid" id="appLabRow" style="margin-top:8px"><label class="f">Eigener Text<input id="appLabTxt" maxlength="18" placeholder="z. B. Cave, Keller, 1983"></label>
+        <label class="f">Schrift<select id="appFont"><option value="sans">Modern</option><option value="serif">Klassisch</option><option value="mono">Technisch</option></select></label></div>
       <details style="margin-top:12px"><summary class="hint" style="cursor:pointer">So änderst du Name und Symbol auf dem iPhone</summary>
-        <p class="hint">iOS übernimmt Name und Symbol nur beim Hinzufügen zum Home-Bildschirm. Eine bereits installierte App ändert sich nicht von selbst. Wichtig: Jede App auf dem Home-Bildschirm hat ihren eigenen Speicher, darum zuerst sichern.</p>
-        <ol class="hint" style="padding-left:18px;margin:0"><li>Unter Profil eine Sicherung erstellen (z. B. in iCloud Drive).</li><li>Die Adresse in Safari öffnen, Name und Symbol hier einstellen, dann Teilen → «Zum Home-Bildschirm». Den Namen kannst du dort auch frei überschreiben.</li><li>In der neuen App «Sicherung wiederherstellen» wählen.</li><li>Die alte App vom Home-Bildschirm entfernen.</li></ol>
-        <p class="hint">Andere Personen öffnen einfach die Adresse in Safari, geben ihrem Keller einen Namen und fügen die App dann hinzu. Sie sehen nur ihre eigenen Weine.</p>
+        <p class="hint">iOS übernimmt Name und Symbol nur beim Hinzufügen zum Home-Bildschirm. Eine schon installierte App ändert sich nicht von selbst. Jede App auf dem Home-Bildschirm hat ihren eigenen Speicher, darum <b>zuerst sichern</b>.</p>
+        <ol class="hint" style="padding-left:18px;margin:0">
+          <li><b>Sicherung erstellen</b> und in iCloud Drive oder «Dateien» ablegen: <button class="btn small" id="appBackup" type="button"><i data-i="save"></i>Jetzt sichern</button></li>
+          <li>Die App-Adresse in <b>Safari</b> öffnen: <a id="appLink" href="#" target="_blank" rel="noopener"></a> <button class="btn small" id="appCopy" type="button"><i data-i="copy"></i>Kopieren</button></li>
+          <li>Dort unter Profil Name und Symbol wie gewünscht einstellen.</li>
+          <li>Teilen-Symbol → «Zum Home-Bildschirm». Den Namen kannst du dort auch frei überschreiben.</li>
+          <li>Die neue App öffnen, Profil → «Sicherung wiederherstellen» und die Sicherung aus Schritt 1 wählen.</li>
+          <li>Prüfen, ob alle Weine da sind, und erst dann die alte App vom Home-Bildschirm entfernen.</li>
+        </ol>
+        <p class="hint">Andere Personen öffnen einfach die gleiche Adresse in Safari, geben ihrem Keller einen Namen, wählen ein Symbol und fügen die App hinzu. Sie sehen nur ihre eigenen Weine.</p>
       </details>
     </div>
     <div class="section">
@@ -905,44 +925,94 @@ function cellarById(id){ return PROFILE.cellars.find(c=>c.id===id)||PROFILE.cell
 function scoped(){ return PROFILE.active==='all'||PROFILE.cellars.length<2?wines:wines.filter(w=>cellarOf(w)===PROFILE.active); }
 async function loadProfile(){ try{ const p=await DB.getMeta('profile'); if(p&&Array.isArray(p.cellars)&&p.cellars.length){ PROFILE={...PROFILE,...p}; if(PROFILE.name){ const n=PROFILE.name.trim(); if(n&&['Weinkeller','Mein Weinkeller'].includes(PROFILE.cellars[0].name)) PROFILE.cellars[0].name=(/s$/i.test(n)?n+"'":n+"'s")+' Weinkeller'; delete PROFILE.name; await DB.setMeta('profile',JSON.parse(JSON.stringify(PROFILE))); } } }catch(e){} if(PROFILE.active!=='all'&&!PROFILE.cellars.some(c=>c.id===PROFILE.active)) PROFILE.active='all'; renderTitle(); }
 async function saveProfile(){ await DB.setMeta('profile',JSON.parse(JSON.stringify(PROFILE))); renderTitle(); }
-const APP_COLORS=[['#5b1428','Bordeaux'],['#1f4d4a','Petrol'],['#8a6a2f','Messing'],['#2b2b33','Anthrazit'],['#b5546b','Rosé'],['#3d5a2a','Rebgrün'],['#264a7a','Blau']];
-function appCfg(v){ try{ if(v) localStorage.setItem('wk_app',JSON.stringify(v)); return JSON.parse(localStorage.getItem('wk_app')||'{}')||{}; }catch(e){ return {}; } }
-function appName(){ const c=appCfg(); if(c.name) return c.name; const cur=(PROFILE.active&&PROFILE.active!=='all'&&cellarById(PROFILE.active))||PROFILE.cellars[0]; return (cur&&cur.name)||'Weinkeller'; }
-function appSvg(sym,col,name){
-  const cream='#f6efe3', S=180; let g='';
-  if(sym==='bottle') g=`<path d="M78 22h24v40c0 6 16 16 16 34v62a8 8 0 0 1-8 8H70a8 8 0 0 1-8-8V96c0-18 16-28 16-34z" fill="${cream}"/><rect x="62" y="104" width="56" height="34" fill="${col}" opacity=".85"/><rect x="76" y="16" width="28" height="10" rx="3" fill="${cream}"/>`;
-  else if(sym==='grape') g=[[72,62],[108,62],[54,92],[90,92],[126,92],[72,122],[108,122],[90,150]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="17" fill="${cream}"/>`).join('')+`<path d="M90 46V22M90 32c12-12 26-12 38-6" stroke="${cream}" stroke-width="7" fill="none" stroke-linecap="round"/>`;
-  else if(sym==='text'){ const ini=String(name||'W').replace(/['’]s\b/g,'').split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0].toUpperCase()).join('')||'W'; g=`<text x="90" y="${ini.length>1?112:118}" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="${ini.length>1?78:96}" fill="${cream}">${esc(ini)}</text><path d="M50 136h80" stroke="${cream}" stroke-width="4" opacity=".7"/>`; }
-  else g=`<path d="M40 44h100c0 0 4 26-2 42-8 22-28 32-48 32s-40-10-48-32c-6-16-2-42-2-42z" fill="none" stroke="${cream}" stroke-width="7"/><path d="M45 74h90c-3 10-7 16-11 20-8 10-20 16-34 16s-26-6-34-16c-4-4-8-10-11-20z" fill="${cream}" opacity=".55"/><path d="M90 118v32M64 154h52" stroke="${cream}" stroke-width="7" stroke-linecap="round"/>`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${S}" height="${S}" viewBox="0 0 180 180"><rect width="180" height="180" fill="${col}"/>${g}</svg>`;
+const APP_BG=[
+ ['bordeaux','Bordeaux','#7a1d38','#3d0a1b'],['merlot','Merlot','#94284a','#5a1029'],['aubergine','Aubergine','#5a2a56','#2a1129'],['rose','Rosé','#e3a0ac','#b8607a'],
+ ['terra','Terrakotta','#c06a45','#7d3a20'],['messing','Messing','#c29a52','#7d5a22'],['champ','Champagner','#f3e8cf','#d9c49a'],['creme','Creme','#faf6ee','#e7dccb'],
+ ['reb','Rebgrün','#6b8a44','#33491d'],['olive','Olive','#83814b','#4b4a24'],['petrol','Petrol','#2f706c','#143836'],['nacht','Nachtblau','#284468','#0e1a2e'],
+ ['schiefer','Schiefer','#65717d','#2d343b'],['anthrazit','Anthrazit','#36363d','#141417'],['noir','Schwarz','#1e1e1e','#000000']];
+const APP_LIGHT=new Set(['rose','champ','creme']);
+const APP_FG={gold:'#e0c27a',white:'#ffffff',dark:'#3a1020'};
+const OLD_COL={'#5b1428':'bordeaux','#1f4d4a':'petrol','#8a6a2f':'messing','#2b2b33':'anthrazit','#b5546b':'rose','#3d5a2a':'reb','#264a7a':'nacht'};
+const APP_SYMS=[
+ ['glass','Weinglas','<path d="M30 12h40c2 18 1 31-7 39-4 4-8 6-13 6s-9-2-13-6c-8-8-9-21-7-39z"/><path d="M31.5 32h37c-1 8-3 13-6.5 16.5-3.5 3.5-7.5 5-12 5s-8.5-1.5-12-5c-3.5-3.5-5.5-8.5-6.5-16.5z" fill="currentColor" stroke="none" opacity=".3"/><path d="M50 57v28M37 87h26"/>'],
+ ['flute','Sektglas','<path d="M41 8h18l-2 38c-.5 8-3.5 12-7 12s-6.5-4-7-12z"/><path d="M50 58v27M39 87h22"/><circle cx="48" cy="38" r="1.6" fill="currentColor"/><circle cx="52" cy="30" r="1.3" fill="currentColor"/><circle cx="49" cy="22" r="1.1" fill="currentColor"/>'],
+ ['bordeauxbtl','Bordeaux-Flasche','<path d="M44 6h12v22c0 4 10 6 10 15v47a4 4 0 0 1-4 4H38a4 4 0 0 1-4-4V43c0-9 10-11 10-15z"/><path d="M34 56h32v20H34zM44 14h12"/>'],
+ ['burgund','Burgunder-Flasche','<path d="M45 6h10v16c0 10 15 15 15 30v38a4 4 0 0 1-4 4H34a4 4 0 0 1-4-4V52c0-15 15-20 15-30z"/><path d="M30 62h40v18H30zM45 13h10"/>'],
+ ['schlegel','Schlegel-Flasche','<path d="M46.5 3h7v20c0 8 8 13 8 25v45a3 3 0 0 1-3 3h-17a3 3 0 0 1-3-3V48c0-12 8-17 8-25z"/><path d="M38.5 62h23v16h-23zM46.5 10h7"/>'],
+ ['bocks','Bocksbeutel','<path d="M45 6h10v20M45 26h10"/><ellipse cx="50" cy="62" rx="25" ry="30"/><path d="M33 58h34"/><path d="M36 70h28"/>'],
+ ['champbtl','Champagner-Flasche','<path d="M44 4h12v8H44z"/><path d="M43 12h14v13c0 6 12 10 12 22v43a4 4 0 0 1-4 4H35a4 4 0 0 1-4-4V47c0-12 12-16 12-22z"/><path d="M43 12l-3 7M57 12l3 7M31 58h38v18H31z"/>'],
+ ['dekanter','Dekanter','<path d="M44 6h12v26c14 8 26 22 26 38 0 14-14 22-32 22S18 84 18 70c0-16 12-30 26-38z"/><path d="M21 66c8 3 18 3 29 0s21-3 29 0" /><path d="M44 12h12"/>'],
+ ['fass','Fass','<path d="M28 12h44c6 12 8 24 8 38s-2 26-8 38H28c-6-12-8-24-8-38s2-26 8-38z"/><path d="M22.5 27h55M22.5 73h55M40 12c-3.5 25-3.5 51 0 76M60 12c3.5 25 3.5 51 0 76"/><circle cx="50" cy="50" r="3.2"/>'],
+ ['fasslieg','Liegendes Fass','<ellipse cx="30" cy="50" rx="14" ry="26"/><path d="M30 24h42c8 6 12 15 12 26s-4 20-12 26H30"/><path d="M50 24c4 8 5 17 5 26s-1 18-5 26M68 24c4 8 5 17 5 26s-1 18-5 26"/><circle cx="30" cy="50" r="4"/><path d="M14 88h72"/>'],
+ ['keller','Gewölbekeller','<path d="M12 90V48a38 38 0 0 1 76 0v42"/><path d="M6 90h88"/><circle cx="38" cy="80" r="9"/><circle cx="62" cy="80" r="9"/><circle cx="50" cy="60" r="9"/><circle cx="38" cy="80" r="2.5"/><circle cx="62" cy="80" r="2.5"/><circle cx="50" cy="60" r="2.5"/><path d="M12 56h9M79 56h9M18 34l7 5M82 34l-7 5M50 10v9"/>'],
+ ['tuere','Kellertür','<path d="M24 92V44a26 26 0 0 1 52 0v48"/><path d="M14 92h72M50 18v74M24 52h52M24 72h52"/><circle cx="44" cy="62" r="2.2" fill="currentColor"/><circle cx="56" cy="62" r="2.2" fill="currentColor"/>'],
+ ['regal','Weinregal','<rect x="14" y="10" width="72" height="80" rx="3"/><path d="M14 36.7h72M14 63.3h72"/><circle cx="29" cy="23.3" r="8"/><circle cx="50" cy="23.3" r="8"/><circle cx="71" cy="23.3" r="8"/><circle cx="29" cy="50" r="8"/><circle cx="50" cy="50" r="8"/><circle cx="71" cy="50" r="8"/><circle cx="29" cy="76.7" r="8"/><circle cx="50" cy="76.7" r="8"/><circle cx="71" cy="76.7" r="8"/><circle cx="29" cy="23.3" r="2.5" fill="currentColor"/><circle cx="50" cy="50" r="2.5" fill="currentColor"/><circle cx="71" cy="76.7" r="2.5" fill="currentColor"/>'],
+ ['rauten','Rautenregal','<rect x="12" y="12" width="76" height="76" rx="3"/><path d="M12 12l76 76M88 12L12 88M50 12L12 50M50 12l38 38M12 50l38 38M88 50L50 88"/>'],
+ ['traube','Traube','<circle cx="38" cy="38" r="9"/><circle cx="58" cy="38" r="9"/><circle cx="28" cy="55" r="9"/><circle cx="48" cy="55" r="9"/><circle cx="68" cy="55" r="9"/><circle cx="38" cy="72" r="9"/><circle cx="58" cy="72" r="9"/><circle cx="48" cy="88" r="7"/><path d="M48 29V12M48 18c8-8 18-9 26-4"/>'],
+ ['blatt','Rebblatt','<path d="M50 92V56"/><path d="M50 56C30 60 13 48 15 31c8 3 11-3 9-11 10 2 16-2 18-10 4 6 12 6 16 0 2 8 8 12 18 10-2 8 1 14 9 11 2 17-15 29-35 25z"/><path d="M50 56V20M50 44L30 30M50 44l20-14M50 33l-9-9M50 33l9-9"/>'],
+ ['korken','Korkenzieher','<path d="M24 16h52"/><path d="M50 16v16"/><path d="M50 32c9 2.5 9 7.5 0 10-9 2.5-9 7.5 0 10 9 2.5 9 7.5 0 10-9 2.5-9 7.5 0 10"/><path d="M50 72v10"/><rect x="40" y="84" width="20" height="10" rx="2"/>'],
+ ['krone','Krone','<path d="M18 74l-4-44 20 18 16-30 16 30 20-18-4 44z"/><path d="M18 86h64"/><circle cx="50" cy="56" r="4"/>'],
+ ['ini','Initialen','']];
+function appCfg(v){ try{ if(v) localStorage.setItem('wk_app',JSON.stringify(v)); const c=JSON.parse(localStorage.getItem('wk_app')||'{}')||{}; if(c.color&&!c.bg) c.bg=OLD_COL[c.color]||'bordeaux'; if(c.sym==='text') c.sym='ini'; if(c.sym==='bottle') c.sym='bordeauxbtl'; if(c.sym==='grape') c.sym='traube'; return c; }catch(e){ return {}; } }
+function cellarDefaultName(){ const cur=(PROFILE.active&&PROFILE.active!=='all'&&cellarById(PROFILE.active))||PROFILE.cellars[0]; return (cur&&cur.name)||'Weinkeller'; }
+function appName(){ const c=appCfg(); return c.name||cellarDefaultName(); }
+function initials(t){ return String(t||'W').replace(/['’]s\b/g,'').split(/[\s\-]+/).filter(w=>w&&/[A-Za-zÀ-ÿ]/.test(w[0])).slice(0,2).map(x=>x[0].toUpperCase()).join('')||'W'; }
+const APP_FONTS={sans:"-apple-system,'SF Pro Display','Helvetica Neue',Helvetica,Arial,sans-serif",serif:"Georgia,'Times New Roman',serif",mono:"'SF Mono',Menlo,Consolas,monospace"};
+function appSvg(o){
+  const bg=APP_BG.find(x=>x[0]===o.bg)||APP_BG[0]; const light=APP_LIGHT.has(bg[0]);
+  const fg=o.fg&&o.fg!=='auto'?APP_FG[o.fg]:(light?'#5b1428':'#f6efe3');
+  const font=APP_FONTS[o.font]||APP_FONTS.sans; const sym=o.sym||'glass';
+  let lab=o.lab==='name'?o.name:o.lab==='ini'?initials(o.name):o.lab==='custom'?(o.labTxt||''):'';
+  lab=String(lab||'').trim(); if(sym==='ini'&&o.lab==='ini') lab='';
+  const lines=[]; if(lab){ const up=lab.toUpperCase(); if(up.length>13&&up.includes(' ')){ const ws=up.split(' '); let l1=''; while(ws.length&&(l1+' '+ws[0]).trim().length<=Math.ceil(up.length/2)) l1=(l1+' '+ws.shift()).trim(); lines.push(l1||ws.shift(), ws.join(' ')); } else lines.push(up); }
+  const L=Math.max(...lines.map(x=>x.length),1); const fs=Math.min(19,128/(L*0.68)); const lh=fs*1.18;
+  const textH=lines.length?lines.length*lh+6:0; const box=lines.length?(lines.length>1?62:72):96; const cy=lines.length?(84-textH/2):90;
+  let g='';
+  if(sym==='ini'){ const ini=initials(o.name); const ifs=box*(ini.length>1?0.5:0.62); g=`<text x="90" y="${(cy+ifs*0.36).toFixed(1)}" text-anchor="middle" font-family="${esc(font)}" font-weight="${o.font==='serif'?700:300}" font-size="${ifs.toFixed(1)}" letter-spacing="${o.font==='serif'?0:1}" fill="${fg}">${esc(ini)}</text><circle cx="90" cy="${cy}" r="${(box/2).toFixed(1)}" fill="none" stroke="${fg}" stroke-width="2.2" opacity=".7"/>`; }
+  else { const d=(APP_SYMS.find(x=>x[0]===sym)||APP_SYMS[0])[2]; const sc=box/100; g=`<g transform="translate(${90-box/2} ${cy-box/2}) scale(${sc})" fill="none" stroke="${fg}" color="${fg}" stroke-width="${(3.4/sc).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round">${d}</g>`; }
+  const ty=cy+box/2+8+fs*0.8;
+  const t=lines.map((x,i)=>`<text x="90" y="${(ty+i*lh).toFixed(1)}" text-anchor="middle" font-family="${esc(font)}" font-weight="${o.font==='serif'?600:600}" font-size="${fs.toFixed(1)}" letter-spacing="${o.font==='serif'?1:(fs>14?3:2)}" fill="${fg}">${esc(x)}</text>`).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${bg[2]}"/><stop offset="1" stop-color="${bg[3]}"/></linearGradient><radialGradient id="hl" cx=".25" cy=".15" r=".9"><stop offset="0" stop-color="#fff" stop-opacity="${light?.35:.16}"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="180" height="180" fill="url(#bg)"/><rect width="180" height="180" fill="url(#hl)"/>${g}${t}</svg>`;
 }
+function appOpts(over){ const c={...appCfg(),...(over||{})}; return {bg:c.bg||'bordeaux',sym:c.sym||'glass',fg:c.fg||'auto',lab:c.lab||'none',labTxt:c.labTxt||'',font:c.font||'sans',name:appName()}; }
 const _iconCache={};
-function appIconPng(size){ const c=appCfg(), col=c.color||APP_COLORS[0][0], sym=c.sym||'glass', nm=appName(); const key=[size,col,sym,sym==='text'?nm:''].join('|');
-  if(_iconCache[key]) return Promise.resolve(_iconCache[key]);
-  return new Promise(res=>{ const img=new Image(); img.onload=()=>{ const cv=document.createElement('canvas'); cv.width=cv.height=size; const x=cv.getContext('2d'); x.drawImage(img,0,0,size,size); try{ _iconCache[key]=cv.toDataURL('image/png'); }catch(e){ _iconCache[key]=img.src; } res(_iconCache[key]); }; img.onerror=()=>res(''); img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(appSvg(sym,col,nm)); }); }
+function svgPng(svg,size){ const key=size+'|'+svg; if(_iconCache[key]) return Promise.resolve(_iconCache[key]);
+  return new Promise(res=>{ const img=new Image(); img.onload=()=>{ const cv=document.createElement('canvas'); cv.width=cv.height=size; const x=cv.getContext('2d'); x.drawImage(img,0,0,size,size); try{ _iconCache[key]=cv.toDataURL('image/png'); }catch(e){ _iconCache[key]=img.src; } res(_iconCache[key]); }; img.onerror=()=>res(''); img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg); }); }
+function appIconPng(size){ return svgPng(appSvg(appOpts()),size); }
 let _appKey='';
 async function applyAppIdentity(){
-  const nm=appName(); document.title=nm; const c=appCfg(); const custom=!!(c.color||c.sym);
-  const key=nm+'|'+(c.color||'')+'|'+(c.sym||''); if(key===_appKey) return; _appKey=key;
+  const nm=appName(); document.title=nm; const c=appCfg(); const custom=['bg','sym','fg','lab','font','color'].some(k=>c[k]);
+  const key=nm+'|'+JSON.stringify(c); if(key===_appKey) return; _appKey=key;
   let m=document.querySelector('meta[name="apple-mobile-web-app-title"]'); if(!m){ m=document.createElement('meta'); m.name='apple-mobile-web-app-title'; document.head.appendChild(m); } m.content=nm;
   if(!PWA) return;
   let i180='icons/icon-180.png', i192='icons/icon-192.png', i512='icons/icon-512.png';
   if(custom){ i180=await appIconPng(180); i192=await appIconPng(192); i512=await appIconPng(512); }
   let l=document.querySelector('link[rel="apple-touch-icon"]'); if(!l){ l=document.createElement('link'); l.rel='apple-touch-icon'; document.head.appendChild(l); } l.href=i180;
-  const base=location.href.split('#')[0].split('?')[0].replace(/index\.html$/,'');
-  const abs=u=>u.startsWith('data:')?u:base+u;
+  const base=appUrl(); const abs=u=>u.startsWith('data:')?u:base+u;
   const man={name:nm,short_name:nm.length>14?nm.replace(/['’]s\b/,'').split(/\s+/).pop():nm,lang:'de-CH',start_url:base,scope:base,display:'standalone',background_color:'#f3f1ed',theme_color:'#f3f1ed',icons:[{src:abs(i192),sizes:'192x192',type:'image/png'},{src:abs(i512),sizes:'512x512',type:'image/png'}]};
   const ml=document.querySelector('link[rel="manifest"]'); if(ml){ try{ if(ml._blob) URL.revokeObjectURL(ml._blob); ml._blob=URL.createObjectURL(new Blob([JSON.stringify(man)],{type:'application/manifest+json'})); ml.href=ml._blob; }catch(e){} }
 }
+function appUrl(){ return PWA?location.href.split('#')[0].split('?')[0].replace(/index\.html$/,''):'https://zaddyp.github.io/weinkeller/'; }
+function setApp(k,v){ appCfg({...appCfg(),[k]:v}); renderAppIcon(); applyAppIdentity(); }
 function renderAppIcon(){
-  const c=appCfg(); const nm=$('#appName'); if(document.activeElement!==nm) nm.value=c.name||''; nm.placeholder=`wie der Kellername (${(()=>{ const cur=(PROFILE.active&&PROFILE.active!=='all'&&cellarById(PROFILE.active))||PROFILE.cellars[0]; return cur?cur.name:'Weinkeller'; })()})`;
-  const col=c.color||APP_COLORS[0][0], sym=c.sym||'glass';
-  $('#appCol').innerHTML=APP_COLORS.map(([h,l])=>`<button type="button" style="background:${h}" class="${h===col?'on':''}" data-col="${h}" aria-label="${l}" title="${l}"></button>`).join('');
-  $$('#appCol button').forEach(b=>b.onclick=()=>{ appCfg({...appCfg(),color:b.dataset.col}); renderAppIcon(); applyAppIdentity(); });
-  $$('#appSym button').forEach(b=>{ b.classList.toggle('on',b.dataset.sym===sym); b.onclick=()=>{ appCfg({...appCfg(),sym:b.dataset.sym}); renderAppIcon(); applyAppIdentity(); }; });
-  $('#appPrevName').textContent=appName(); appIconPng(128).then(u=>{ $('#appPrev').src=u; });
+  const c=appCfg(), o=appOpts(); const nm=$('#appName'); if(document.activeElement!==nm) nm.value=c.name||''; nm.placeholder=`wie der Kellername (${cellarDefaultName()})`;
+  $('#appCol').innerHTML=APP_BG.map(([id,l,a,b])=>`<button type="button" style="background:linear-gradient(135deg,${a},${b})" class="${id===o.bg?'on':''}" data-col="${id}" aria-label="${l}" title="${l}"></button>`).join('');
+  $$('#appCol button').forEach(b=>b.onclick=()=>setApp('bg',b.dataset.col));
+  $('#appSym').innerHTML=APP_SYMS.map(([id,l])=>`<button type="button" class="${id===o.sym?'on':''}" data-sym="${id}" title="${l}"><img alt="" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(appSvg({...o,sym:id,lab:'none'}))}"><span>${l}</span></button>`).join('');
+  $$('#appSym button').forEach(b=>b.onclick=()=>setApp('sym',b.dataset.sym));
+  $$('#appFg button').forEach(b=>{ b.classList.toggle('on',b.dataset.fg===o.fg); b.onclick=()=>setApp('fg',b.dataset.fg); });
+  $$('#appLab button').forEach(b=>{ b.classList.toggle('on',b.dataset.lab===o.lab); b.onclick=()=>setApp('lab',b.dataset.lab); });
+  $('#appLabRow').style.display=o.lab==='none'?'none':''; $('#appLabTxt').closest('label').style.display=o.lab==='custom'?'':'none';
+  if(document.activeElement!==$('#appLabTxt')) $('#appLabTxt').value=o.labTxt; $('#appFont').value=o.font;
+  const u=appUrl(); $('#appLink').href=u; $('#appLink').textContent=u.replace(/^https?:\/\//,'');
+  $('#appPrevName').textContent=appName(); appIconPng(180).then(u=>{ $('#appPrev').src=u; });
 }
-$('#appName').onchange=e=>{ appCfg({...appCfg(),name:e.target.value.trim()}); renderAppIcon(); applyAppIdentity(); toast('App-Name gespeichert'); };
+$('#appName').onchange=e=>{ setApp('name',e.target.value.trim()); toast('App-Name gespeichert'); };
+$('#appLabTxt').oninput=e=>{ appCfg({...appCfg(),labTxt:e.target.value}); appIconPng(180).then(u=>{ $('#appPrev').src=u; }); };
+$('#appLabTxt').onchange=e=>setApp('labTxt',e.target.value.trim());
+$('#appFont').onchange=e=>setApp('font',e.target.value);
+$('#appBackup').onclick=()=>$('#btnBackup').onclick();
+$('#appCopy').onclick=async()=>{ try{ await navigator.clipboard.writeText(appUrl()); toast('Link kopiert'); }catch(e){ toast(appUrl()); } };
 function renderTitle(){
   const multi=PROFILE.cellars.length>1; const cur=PROFILE.active==='all'&&multi?null:(PROFILE.active==='all'?PROFILE.cellars[0]:cellarById(PROFILE.active));
   $('#hCellar').textContent=cur?cur.name:'Alle Keller'; applyAppIdentity();
