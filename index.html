@@ -123,6 +123,8 @@ a.tag,button.tag{border:0;cursor:pointer;text-decoration:none;font:inherit;font-
 .wine .body{flex:1;min-width:0}
 .wine .name{font-weight:600;line-height:1.25;margin-bottom:3px;font-size:16px;letter-spacing:-.2px}
 .wine .sub{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:5px}
+.wine .sub .st{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.wine .body,.catitem>div{max-height:999999px}
 .wine .sub.pair{color:var(--pairfg)}
 .wine .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px;align-items:center}
 .badge{font-size:11.5px;padding:3px 8px;border-radius:999px;background:var(--fill);color:#5d5953;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;font-weight:500}
@@ -924,8 +926,8 @@ function groupCard(k,arr,open){
     <div class="thumb">${ph?`<img src="${ph[0]}" alt="Foto ansehen" loading="lazy" data-zgroup="1">`:ic('bottle')}<span class="stack">${arr.length}×</span></div>
     <div class="body">
       <div class="name" style="padding-right:42px">${esc(w.name)}</div>
-      <div class="sub">${esc([`${arr.length} Jahrgänge: ${vs.join(', ')}`,w.producer||w.dealer].filter(Boolean).join(' · '))}</div>
-      <div class="sub">${esc(origin)}</div>
+      <div class="sub"><span class="st">${esc([`${arr.length} Jahrgänge: ${vs.join(', ')}`,w.producer||w.dealer].filter(Boolean).join(' · '))}</span></div>
+      <div class="sub"><span class="st">${esc(origin)}</span></div>
       <div class="meta">${st?`<span class="badge ${st.c}">${esc(st.l)}</span>`:''}<span class="vgl">${ic('chevron')}${open?'Jahrgänge ausblenden':'Jahrgänge anzeigen'}</span></div>
     </div>
     <span class="qty">${q}</span></div>`;
@@ -939,9 +941,9 @@ function wineCard(w){
     <div class="thumb">${w.photos[0]?`<img src="${w.photos[0]}" alt="Foto ansehen" loading="lazy" data-zoom="${w.id}">`:ic('bottle')}</div>
     <div class="body">
       <div class="name" style="padding-right:42px">${esc(w.name)}</div>
-      <div class="sub">${esc(sub)}</div>
-      <div class="sub">${esc(origin)}</div>
-      ${(w.pairing||[]).length?`<div class="sub pair">${ic('fork')}${esc(w.pairing.slice(0,3).join(' · '))}</div>`:''}
+      <div class="sub"><span class="st">${esc(sub)}</span></div>
+      <div class="sub"><span class="st">${esc(origin)}</span></div>
+      ${(w.pairing||[]).length?`<div class="sub pair">${ic('fork')}<span class="st">${esc(w.pairing.slice(0,3).join(' · '))}</span></div>`:''}
       <div class="meta">
         ${s.k!=='unknown'?`<span class="badge ${s.c}">${esc(s.l)}</span>`:''}
         ${aktBadge(aktFor(w))}<span class="badge">${esc(fmtVol(w.volume))}</span>
