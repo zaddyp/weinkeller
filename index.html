@@ -222,7 +222,8 @@ table.preview th,table.preview td{border-bottom:.5px solid var(--line);padding:5
 #lightbox::backdrop{background:rgba(0,0,0,.88)}
 #lightbox img{width:min(92vw,560px);max-height:82vh;object-fit:contain;display:block;border-radius:16px;background:#fff}
 #lightbox .lbx{position:fixed;top:calc(env(safe-area-inset-top) + 14px);right:14px;border:0;background:rgba(255,255,255,.18);color:#fff;border-radius:999px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;cursor:pointer}
-#lightbox .lbn{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 18px);left:0;right:0;text-align:center;color:#fff;font-size:14px;opacity:.8}
+#lightbox .lbn{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 18px);left:16px;right:16px;text-align:center;color:#fff;font-size:15px;font-weight:600;opacity:.9}
+[data-zoom],[data-zimg]{cursor:zoom-in}
 .info [data-close].btn{display:none}
 @media (max-width:520px){.list{grid-template-columns:1fr} .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px} .stat{padding:11px 13px;min-width:0} .stat b{font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .stat span{font-size:12px} .toolbar select{flex:1 1 calc(50% - 4px);min-width:0;font-size:14px;padding:9px 10px} header .sync{font-size:0;gap:0} header .sync svg{font-size:16px} header h1{font-size:26px} .statrow{grid-template-columns:100px 1fr 40px}}
 .catitem .ds{font-size:13px;line-height:1.4;color:var(--muted);margin-top:4px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -911,7 +912,7 @@ function renderFilters(){
   $('#fPair').innerHTML='<option value="">Passt zu …</option>'+Object.keys(pc).sort((a,b)=>a.localeCompare(b,'de')).map(x=>`<option value="${esc(x)}" ${state.pair===x?'selected':''}>${esc(x)} (${pc[x]})</option>`).join('');
   $('#fCountry').innerHTML='<option value="">Alle Länder</option>'+cs.map(c=>`<option value="${esc(c)}" ${state.country===c?'selected':''}>${countryFlag(c)} ${esc(countryName(c))}</option>`).join('');
 }
-const OPEN_GROUPS=new Set();
+const OPEN_GROUPS=new Set(); let LAST_GROUPS=new Map();
 function groupVint(v){ try{ if(v!==undefined) localStorage.setItem('wk_group',v?'1':'0'); return localStorage.getItem('wk_group')!=='0'; }catch(e){ return true; } }
 function groupCard(k,arr,open){
   const w=arr[0]; const t=TYPE[w.type]||{c:'#999'}; const q=arr.reduce((s,x)=>s+(+x.quantity||0),0);
@@ -920,7 +921,7 @@ function groupCard(k,arr,open){
   const origin=[countryFlag(w.country)+' '+(w.appellation||countryName(w.country)||''), w.region].filter(x=>x&&x.trim()).join(' · ');
   return `<div class="wine vg ${open?'open':''} ${q>0?'':'empty'}" data-g="${esc(k)}">
     <span class="stripe" style="background:${t.c}"></span>
-    <div class="thumb">${ph?`<img src="${ph[0]}" alt="" loading="lazy">`:ic('bottle')}<span class="stack">${arr.length}×</span></div>
+    <div class="thumb">${ph?`<img src="${ph[0]}" alt="Foto ansehen" loading="lazy" data-zgroup="1">`:ic('bottle')}<span class="stack">${arr.length}×</span></div>
     <div class="body">
       <div class="name" style="padding-right:42px">${esc(w.name)}</div>
       <div class="sub">${esc([`${arr.length} Jahrgänge: ${vs.join(', ')}`,w.producer||w.dealer].filter(Boolean).join(' · '))}</div>
@@ -961,12 +962,12 @@ function renderList(){
   const aw=AKT?scoped().filter(w=>aktFor(w)):[]; $('#aktHint').innerHTML=aw.length?`<button class="akthint" id="aktBtn">${ic('star')}<span>${aw.length===1?`«${esc(aw[0].name)}» ist gerade in Aktion`:`${aw.length} deiner Weine sind gerade in Aktion`}</span><b>${state.aktOnly?'Alle zeigen':'Anzeigen'}</b></button>`:'';
   if($('#aktBtn')) $('#aktBtn').onclick=()=>{ state.aktOnly=!state.aktOnly; renderList(); };
   const grp=groupVint(); $('#groupVint').checked=grp; const keyOf=w=>String(w.name||'').toLowerCase().replace(/[^a-z0-9]/g,'')+'|'+String(w.producer||'').toLowerCase().replace(/[^a-z0-9]/g,'')+'|'+cellarOf(w);
-  const gm=new Map(); list.forEach(w=>{ const k=grp?keyOf(w):w.id; if(!gm.has(k)) gm.set(k,[]); gm.get(k).push(w); });
+  const gm=new Map(); list.forEach(w=>{ const k=grp?keyOf(w):w.id; if(!gm.has(k)) gm.set(k,[]); gm.get(k).push(w); }); LAST_GROUPS=gm;
   const html=[...gm.entries()].map(([k,arr])=>{ if(arr.length<2) return wineCard(arr[0]); arr.sort((a,b)=>(num(b.vintage)||0)-(num(a.vintage)||0)); const open=OPEN_GROUPS.has(k);
     return groupCard(k,arr,open)+(open?`<div class="vkids">${arr.map(wineCard).join('')}</div>`:''); }).join('');
   $('#list').innerHTML=list.length?html:`<div class="empty-state">${wines.length?'Keine Weine für diese Auswahl.':'Noch keine Weine erfasst. Tippe auf «+» oder importiere eine Liste.'}</div>`;
-  $$('#list .wine.vg').forEach(el=>el.onclick=()=>{ const k=el.dataset.g; OPEN_GROUPS.has(k)?OPEN_GROUPS.delete(k):OPEN_GROUPS.add(k); renderList(); });
-  $$('#list .wine:not(.vg)').forEach(el=>el.onclick=e=>{ const z=e.target.closest('[data-zoom]'); if(z){ e.stopPropagation(); const w=wines.find(x=>x.id===z.dataset.zoom); if(w) showPhotos(w.photos,0); return; } openDetail(el.dataset.id); });
+  $$('#list .wine.vg').forEach(el=>el.onclick=e=>{ const k=el.dataset.g; if(e.target.closest('[data-zgroup]')){ e.stopPropagation(); const arr=LAST_GROUPS.get(k)||[]; const ph=arr.flatMap(w=>w.photos||[]); if(ph.length) showPhotos(ph,0,arr[0].name); return; } OPEN_GROUPS.has(k)?OPEN_GROUPS.delete(k):OPEN_GROUPS.add(k); renderList(); });
+  $$('#list .wine:not(.vg)').forEach(el=>el.onclick=e=>{ const z=e.target.closest('[data-zoom]'); if(z){ e.stopPropagation(); const w=wines.find(x=>x.id===z.dataset.zoom); if(w) showPhotos(w.photos,0,w.name+(w.vintage?' '+w.vintage:'')); return; } openDetail(el.dataset.id); });
 }
 
 
@@ -1215,8 +1216,9 @@ async function applyPatch2(force){
 }
 /* ---------- Foto-Ansicht ---------- */
 let LB={list:[],i:0};
-function showPhotos(list,i){ LB={list,i}; drawLB(); if(!$('#lightbox').open) $('#lightbox').showModal(); }
-function drawLB(){ $('#lightbox img').src=LB.list[LB.i]; $('#lightbox .lbn').textContent=LB.list.length>1?`${LB.i+1} / ${LB.list.length}  ·  tippen für nächstes`:''; }
+function zoomCat(e,x){ const z=e.target.closest('[data-zimg]'); if(!z||!x) return false; e.stopPropagation(); showPhotos([z.getAttribute('src')],0,x.name+(x.vintage?' '+x.vintage:'')); return true; }
+function showPhotos(list,i,cap){ LB={list,i,cap:cap||''}; drawLB(); if(!$('#lightbox').open) $('#lightbox').showModal(); }
+function drawLB(){ $('#lightbox img').src=LB.list[LB.i]; $('#lightbox .lbn').textContent=[LB.cap,LB.list.length>1?`${LB.i+1} / ${LB.list.length}  ·  tippen für nächstes`:''].filter(Boolean).join('  ·  '); }
 $('#lightbox').addEventListener('click',e=>{ if(e.target.closest('.lbx')||e.target===$('#lightbox')||LB.list.length<2){ $('#lightbox').close(); return; } LB.i=(LB.i+1)%LB.list.length; drawLB(); });
 (()=>{ let x0=null; const lb=$('#lightbox'); lb.addEventListener('touchstart',e=>{ x0=e.touches[0].clientX; },{passive:true}); lb.addEventListener('touchend',e=>{ if(x0==null) return; const dx=e.changedTouches[0].clientX-x0; x0=null; if(Math.abs(dx)>50&&LB.list.length>1){ LB.i=(LB.i+(dx<0?1:LB.list.length-1))%LB.list.length; drawLB(); e.preventDefault(); } }); })();
 
@@ -1266,9 +1268,9 @@ function renderDir(){
   const own=new Set(wines.map(w=>String(w.name).toLowerCase().replace(/[^a-z0-9]/g,'')));
   $('#vInfo').textContent=c.length?`${list.length} Weine${list.length>state.vmax?`, die ersten ${state.vmax} angezeigt`:''}. Tippe auf einen Wein, um ihn in deinen Keller zu übernehmen.`:'Das Verzeichnis ist hier nicht verfügbar.';
   $('#vList').innerHTML=list.slice(0,state.vmax).map((x,i)=>{ const img=x.img; const mine=own.has(String(x.name).toLowerCase().replace(/[^a-z0-9]/g,''));
-    return `<div class="catitem" data-i="${i}">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:'<span class="ph">'+ic('bottle')+'</span>'}<div><div class="t">${esc(x.name)}${x.vintage?' '+esc(x.vintage):''}</div><div class="s">${esc([SRC_LABEL[x.source]||x.source,(TYPE[x.type]||{}).l,x.appellation||x.region,countryName(x.country),fmtVol(x.volume)].filter(Boolean).join(' · '))}</div><div class="s" style="color:var(--ink);font-weight:600;margin-top:2px">${(()=>{ const a=aktFor(x); return a?`<span style="color:var(--bad)">CHF ${(+a.price).toFixed(2)}</span> <s class="muted" style="font-weight:400">${a.regularPrice?(+a.regularPrice).toFixed(2):''}</s> ${aktBadge(a,1)}`:(num(x.price)!==''&&x.price>0?esc(fmtMoney(x.price,x.currency)):''); })()}${mine?' <span class="badge ok">im Keller</span>':''}</div>${x.description?`<div class="ds">${esc(x.description)}</div>`:''}</div><span class="add btn small">${ic('plus')}</span></div>`; }).join('')+(list.length>state.vmax?'<button class="btn" id="vMore" style="width:100%">Weitere anzeigen</button>':'');
+    return `<div class="catitem" data-i="${i}">${img?`<img src="${esc(img)}" alt="Bild ansehen" loading="lazy" data-zimg="1">`:'<span class="ph">'+ic('bottle')+'</span>'}<div><div class="t">${esc(x.name)}${x.vintage?' '+esc(x.vintage):''}</div><div class="s">${esc([SRC_LABEL[x.source]||x.source,(TYPE[x.type]||{}).l,x.appellation||x.region,countryName(x.country),fmtVol(x.volume)].filter(Boolean).join(' · '))}</div><div class="s" style="color:var(--ink);font-weight:600;margin-top:2px">${(()=>{ const a=aktFor(x); return a?`<span style="color:var(--bad)">CHF ${(+a.price).toFixed(2)}</span> <s class="muted" style="font-weight:400">${a.regularPrice?(+a.regularPrice).toFixed(2):''}</s> ${aktBadge(a,1)}`:(num(x.price)!==''&&x.price>0?esc(fmtMoney(x.price,x.currency)):''); })()}${mine?' <span class="badge ok">im Keller</span>':''}</div>${x.description?`<div class="ds">${esc(x.description)}</div>`:''}</div><span class="add btn small">${ic('plus')}</span></div>`; }).join('')+(list.length>state.vmax?'<button class="btn" id="vMore" style="width:100%">Weitere anzeigen</button>':'');
   const shown=list.slice(0,state.vmax);
-  $$('#vList .catitem').forEach(el=>el.onclick=()=>{ openEdit(makeWine({}),true); pickCat(shown[+el.dataset.i]); });
+  $$('#vList .catitem').forEach(el=>el.onclick=e=>{ if(zoomCat(e,shown[+el.dataset.i])) return; openEdit(makeWine({}),true); pickCat(shown[+el.dataset.i]); });
   if($('#vMore')) $('#vMore').onclick=()=>{ state.vmax+=100; renderDir(); };
 }
 
@@ -1821,8 +1823,8 @@ function catSearch(q){
 }
 function renderCat(){
   const q=$('#catQ').value; const hits=catSearch(q);
-  $('#catRes').innerHTML=hits.map((x,i)=>{ const img=(x.photos&&x.photos[0])||x.img; return `<div class="catitem" data-i="${i}">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:'<span class="ph">'+ic('bottle')+'</span>'}<div><div class="t">${esc(x.name)}${x.vintage?' '+esc(x.vintage):''}</div><div class="s">${esc([x._own?'Mein Keller':(SRC_LABEL[x.source]||x.source),(TYPE[x.type]||{}).l,x.appellation||x.region,countryName(x.country),fmtVol(x.volume),num(x.price)!==''&&x.price>0?fmtMoney(x.price,x.currency):''].filter(Boolean).join(' · '))}</div></div></div>`; }).join('')||(q.trim()?'<p class="hint">Nichts gefunden. Erfasse den Wein einfach unten.</p>':'');
-  $$('#catRes .catitem').forEach(el=>el.onclick=()=>pickCat(hits[+el.dataset.i]));
+  $('#catRes').innerHTML=hits.map((x,i)=>{ const img=(x.photos&&x.photos[0])||x.img; return `<div class="catitem" data-i="${i}">${img?`<img src="${esc(img)}" alt="Bild ansehen" loading="lazy" data-zimg="1">`:'<span class="ph">'+ic('bottle')+'</span>'}<div><div class="t">${esc(x.name)}${x.vintage?' '+esc(x.vintage):''}</div><div class="s">${esc([x._own?'Mein Keller':(SRC_LABEL[x.source]||x.source),(TYPE[x.type]||{}).l,x.appellation||x.region,countryName(x.country),fmtVol(x.volume),num(x.price)!==''&&x.price>0?fmtMoney(x.price,x.currency):''].filter(Boolean).join(' · '))}</div></div></div>`; }).join('')||(q.trim()?'<p class="hint">Nichts gefunden. Erfasse den Wein einfach unten.</p>':'');
+  $$('#catRes .catitem').forEach(el=>el.onclick=e=>{ if(zoomCat(e,hits[+el.dataset.i])) return; pickCat(hits[+el.dataset.i]); });
 }
 function pickCat(x){
   const f=$('#editForm');
