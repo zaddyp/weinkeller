@@ -764,11 +764,12 @@ async function loadAktionen(){
 function aktFor(x){
   if(!AKT) return null; const m=String(x.srcUrl||'').match(/~p(\d+)/); if(m&&AKT.byId.has('dn-'+m[1])) return AKT.byId.get('dn-'+m[1]);
   if(AKT.byId.has(x.id)) return AKT.byId.get(x.id);
+  if(x.catId&&AKT.byId.has(x.catId)) return AKT.byId.get(x.catId);
   if(/denner/i.test((x.dealer||'')+(x.source||''))||x._cat){ const n=normName(x.name); if(n.length>5&&AKT.byName.has(n)) return AKT.byName.get(n); }
   return null;
 }
 function aktBadge(a,short){ return a?`<span class="badge akt">${ic('star')}Aktion${a.discount?` −${a.discount} %`:''}${short?'':` · CHF ${(+a.price).toFixed(2)}`}</span>`:''; }
-function aktText(a){ return `Denner-Aktion${a.discount?` −${a.discount} %`:''}: CHF ${(+a.price).toFixed(2)} pro Flasche${a.regularPrice?` statt ${(+a.regularPrice).toFixed(2)}`:''}${a.validTo?`, gültig bis ${fmtDate(a.validTo)}`:a.channel==='online'?', im Denner-Weinshop':''}${a.channel==='stores'?' (in den Filialen)':''}.`; }
+function aktText(a){ return `${SRC_LABEL[a.source]||a.source||'Denner'}-Aktion${a.discount?` −${a.discount} %`:''}: CHF ${(+a.price).toFixed(2)} pro Flasche${a.regularPrice?` statt ${(+a.regularPrice).toFixed(2)}`:''}${a.validTo?`, gültig bis ${fmtDate(a.validTo)}`:a.channel==='online'?`, im ${SRC_LABEL[a.source]||a.source||'Denner'}-Onlineshop`:''}${a.channel==='stores'?' (in den Filialen)':''}.`; }
 function drunkBottles(w){ return (w.tastings||[]).filter(t=>!t.noDeduct).reduce((s,t)=>s+(+t.bottles||1),0); }
 function purchasesOf(w){
   if(Array.isArray(w.purchases)&&w.purchases.length) return w.purchases;
@@ -971,7 +972,7 @@ function wineCard(w){
   </div>`;
 }
 function renderList(){
-  renderFilters(); renderStats();
+  renderFilters(); renderStats(); if(CATALOG) computeMatches();
   const list=filtered();
   const t=totals(list);
   $('#resultInfo').textContent=`${list.length} Weine · ${t.bottles} Flaschen`;
@@ -1143,7 +1144,7 @@ function renderProfile(){
   renderTitle(); applyTheme(); const em=eurMode(); $$('#eurSeg button').forEach(b=>b.classList.toggle('on',b.dataset.eur===em)); $('#pfEur').disabled=em==='auto'&&!!eurAuto(); $('#pfEurLbl').textContent=em==='auto'?'Aktueller Kurs':'Eigener Kurs'; if(document.activeElement!==$('#pfEur')) $('#pfEur').value=eurRate().toFixed(4).replace(/0$/,''); $('#pfEurInfo').textContent=em==='auto'?`${eurSource()}. Wird bei Internetzugang automatisch aktualisiert.`:'Der Tageskurs wird nicht verwendet.';
   renderAppIcon();
   $$('#aktSeg button').forEach(b=>{ b.classList.toggle('on',(b.dataset.akt==='1')===aktOn()); b.onclick=async()=>{ aktOn(b.dataset.akt==='1'); if(aktOn()) await loadAktionen(); else { AKT=null; state.aktOnly=false; } renderAll(); }; });
-  $('#aktInfo').textContent=!aktOn()?'Aktionen werden nicht geladen.':AKT_INFO?`${AKT_INFO.count} Wein-Aktionen, Stand ${new Date(AKT_INFO.updated).toLocaleString('de-CH',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}. Die Liste wird täglich automatisch aktualisiert; vom Handy wird dabei nichts gesendet.`:'Noch keine Aktionen geladen (nur mit Internet).';
+  $('#aktInfo').textContent=!aktOn()?'Aktionen werden nicht geladen.':AKT_INFO?`${AKT_INFO.count} Wein-Aktionen, Stand ${new Date(AKT_INFO.updated).toLocaleString('de-CH',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}. Die Liste wird jeden Montag um 08:00 automatisch aktualisiert (Denner, Mövenpick, Lidl, Riem & Daepp); vom Handy wird dabei nichts gesendet.`:'Noch keine Aktionen geladen (nur mit Internet).';
   $('#cellarList').innerHTML=PROFILE.cellars.map(c=>{ const ws=wines.filter(w=>cellarOf(w)===c.id&&w.quantity>0); const b=ws.reduce((a,w)=>a+(+w.quantity||0),0);
     return swipeRow(`<div class="cel" data-ced="${c.id}" style="cursor:pointer"><span class="cic">${ic(c.icon||'bottle')}</span><span class="cn"><b>${esc(c.name)}</b><span>${[c.place,`${ws.length} ${ws.length===1?'Wein':'Weine'} · ${b} ${b===1?'Flasche':'Flaschen'}`].filter(Boolean).map(esc).join(' · ')}</span></span>${ic('pencil')}${PROFILE.cellars.length>1?`<button class="btn small danger swbtn" data-cdel="${c.id}" aria-label="Löschen">${ic('trash')}</button>`:''}</div>`,c.id,PROFILE.cellars.length>1); }).join('');
   $$('[data-ced]').forEach(b=>b.onclick=e=>{ if(e.target.closest('[data-cdel]')) return; editCellar(cellarById(b.dataset.ced)); });
@@ -1172,10 +1173,10 @@ async function loadCatExtra(){ try{ const v=await DB.getMeta('catalogExtra'); CA
 let CAT_HIDDEN=[];
 async function loadCatHidden(){ try{ const v=await DB.getMeta('catalogHidden'); CAT_HIDDEN=Array.isArray(v)?v:[]; }catch(e){ CAT_HIDDEN=[]; } }
 function renderSources(){
-  if(!CATALOG){ $('#srcList').innerHTML='<p class="hint">Verzeichnis wird geladen …</p>'; loadCatalog().then(()=>renderSources()); return; }
+  if(!CATALOG||!CAT_META){ $('#srcList').innerHTML='<p class="hint">Verzeichnis wird geladen …</p>'; Promise.all([loadCatalog(),loadCatMeta()]).then(()=>{ CAT_META=CAT_META||{}; renderSources(); }); return; }
   const by={}; CATALOG.forEach(x=>by[x.source]=(by[x.source]||0)+1);
   const extraSrc=new Set(CAT_EXTRA.map(x=>x.source));
-  $('#srcList').innerHTML=Object.entries(by).map(([k,n])=>swipeRow(`<div class="cel"><span class="cic">${ic(extraSrc.has(k)?'upload':'list')}</span><span class="cn"><b>${esc(SRC_LABEL[k]||k)}</b><span>${n} Weine · ${extraSrc.has(k)?'eingelesen':'fest in der App'}</span></span><button class="btn small danger swbtn" data-sdel="${esc(k)}" aria-label="Entfernen">${ic('trash')}</button></div>`,k)).join('')
+  $('#srcList').innerHTML=Object.entries(by).map(([k,n])=>swipeRow(`<div class="cel"><span class="cic">${ic(extraSrc.has(k)?'upload':'list')}</span><span class="cn"><b>${esc(SRC_LABEL[k]||k)}</b><span>${n} Weine · ${extraSrc.has(k)?'eingelesen':(catStand(k)||'fest in der App')}</span></span><button class="btn small danger swbtn" data-sdel="${esc(k)}" aria-label="Entfernen">${ic('trash')}</button></div>`,k)).join('')
     +(CAT_HIDDEN.length?`<p class="hint" style="margin:10px 0 0">Ausgeblendet: ${CAT_HIDDEN.map(esc).join(', ')} <button class="btn small" id="srcRestore">${ic('restore')}Wieder anzeigen</button></p>`:'')
     +(!Object.keys(by).length&&!CAT_HIDDEN.length?'<p class="hint">Kein Verzeichnis vorhanden.</p>':'');
   const del=async k=>{ const extra=extraSrc.has(k);
@@ -1735,6 +1736,8 @@ async function doImport(mode){
   await DB.putMany(toSave);
   $(pendingTarget).innerHTML=`<p class="hint">${ic('check')} ${added} Weine hinzugefügt${updated?`, ${updated} aktualisiert`:''}.</p>`; pendingImport=null;
   renderAll(); toast('Import abgeschlossen');
+  try{ await loadCatalog(); computeMatches(); const ids=new Set(toSave.map(w=>w.id)); const m=MATCHES.filter(([w])=>ids.has(w.id)).length;
+    if(m&&await ask(`${m===1?'1 importierter Wein passt':`${m} importierte Weine passen`} vermutlich zu einem Wein im Verzeichnis. Jetzt prüfen und die offiziellen Angaben übernehmen? Preis und Jahrgang bleiben.`,'Jetzt prüfen')) await reviewMatches(ids); }catch(e){}
 }
 
 /* ---------- KI (Claude): Rechnungen, Webseiten, Fotos, Infos ergänzen ---------- */
@@ -1878,13 +1881,16 @@ function matchDialog(w,x){ return new Promise(res=>{ const d=$('#dlgMatch');
     +`<p class="hint" style="margin:10px 0 0">Bei «Ja» übernimmt die App die offiziellen Angaben, die Beschreibung und das Bild. Dein Preis und Jahrgang bleiben.</p>`;
   hydrateIcons(d); const done=v=>{ d.close(); res(v); };
   $('#mYes').onclick=()=>done('yes'); $('#mNo').onclick=()=>done('no'); $('#mLater').onclick=()=>done('later'); d.oncancel=()=>res('later'); d.showModal(); }); }
-async function reviewMatches(){
-  await loadCatalog(); computeMatches(); let n=0;
-  while(MATCHES.length){ const [w,x]=MATCHES[0]; const r=await matchDialog(w,x); if(r==='later') break;
+async function reviewMatches(only){
+  await loadCatalog(); computeMatches(); let n=0; const next=()=>MATCHES.find(([w])=>!only||only.has(w.id));
+  for(let m=next();m;m=next()){ const [w,x]=m; const r=await matchDialog(w,x); if(r==='later') break;
     if(r==='yes'){ await applyCat(w,x); n++; } else w.catNo=[...(w.catNo||[]),x.id];
     await save(w); computeMatches(); }
   renderAll(); if(n) toast(n===1?'1 Wein zugeordnet':`${n} Weine zugeordnet`);
 }
+let CAT_META=null;
+async function loadCatMeta(){ if(CAT_META) return CAT_META; try{ const r=await fetch('catalog_meta.json',{cache:'no-cache'}); if(r.ok) CAT_META=(await r.json()).sources||{}; }catch(e){} return CAT_META||{}; }
+function catStand(k){ const m=CAT_META&&CAT_META[k]; if(!m||!m.updated) return ''; const d=new Date(m.updated); const ds=isNaN(d)?m.updated:d.toLocaleDateString('de-CH',{day:'2-digit',month:'2-digit',year:'numeric'}); return `letztmals aktualisiert am ${ds}${m.auto?'':' (manuell)'}${m.ok===false?' · letzte Abfrage fehlgeschlagen, alte Daten bleiben':''}`; }
 async function loadCatalog(){ if(CATALOG) return CATALOG; const base=await loadCatalogBase(); await loadCatExtra(); await loadCatHidden(); CATALOG=base.concat(CAT_EXTRA).filter(x=>!CAT_HIDDEN.includes(x.source)); return CATALOG; }
 async function loadCatalogBase(){ let CATALOG=null, imgs=null; try{ const m=await DB.getMeta('catalog'); if(Array.isArray(m)&&m.length) imgs=m; }catch(e){} try{ const r=await fetch('catalog.json'); if(!r.ok) throw 0; CATALOG=await r.json(); }catch(e){ CATALOG=imgs||[]; }
   if(imgs&&CATALOG!==imgs){ const mi=new Map(imgs.map(x=>[x.id,x.img])); CATALOG.forEach(x=>{ const im=mi.get(x.id); if(im&&String(im).startsWith('data:')) x.img=im; }); }

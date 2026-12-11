@@ -1,0 +1,44 @@
+{
+ "sources": {
+  "Denner": {
+   "updated": "2026-12-11T14:53:24Z",
+   "count": 570,
+   "ok": true,
+   "auto": true
+  },
+  "Mövenpick Wein": {
+   "updated": "2026-12-11T14:56:07Z",
+   "count": 2257,
+   "ok": true,
+   "auto": true
+  },
+  "Lidl": {
+   "updated": "2026-12-11",
+   "count": 23,
+   "ok": false,
+   "auto": true,
+   "error": "giving up on https://www.lidl.ch/q/api/category/wein-bier-spirituosen/h10096268?locale=de_CH&assortment=CH&version=2.1.0&offset=0&fetchsize=1000"
+  },
+  "Riem & Daepp": {
+   "updated": "2026-12-11T14:58:21Z",
+   "count": 185,
+   "ok": true,
+   "auto": true
+  },
+  "Aldi": {
+   "updated": "2026-12-11",
+   "count": 83,
+   "auto": false
+  },
+  "Cascina Principe": {
+   "updated": "2026-12-11",
+   "count": 14,
+   "auto": false
+  },
+  "Cascina Cerutti": {
+   "updated": "2026-12-11",
+   "count": 7,
+   "auto": false
+  }
+ }
+}

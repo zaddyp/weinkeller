@@ -1,0 +1,41 @@
+name: Verzeichnisse und Aktionen aktualisieren
+on:
+  schedule:
+    # Montag 08:00 Schweizer Zeit: 07:00 UTC im Winter, 06:00 UTC im Sommer.
+    # Beide Zeiten laufen an, der Schritt "Zeit prüfen" lässt nur 08:00 Zürich durch.
+    - cron: '0 6 * * 1'
+    - cron: '0 7 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: verzeichnisse
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Zeit prüfen
+        id: gate
+        run: |
+          H=$(TZ=Europe/Zurich date +%H)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$H" != "08" ]; then echo "run=no" >> $GITHUB_OUTPUT; else echo "run=yes" >> $GITHUB_OUTPUT; fi
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.run == 'yes'
+      - name: Pillow installieren
+        if: steps.gate.outputs.run == 'yes'
+        run: pip install --quiet pillow
+      - name: Denner-Aktionen und Sortiment
+        if: steps.gate.outputs.run == 'yes'
+        run: python3 tools/denner_aktionen.py aktionen.json || echo "Denner fehlgeschlagen, alte Daten bleiben"
+      - name: Verzeichnisse aktualisieren (Denner, Mövenpick, Lidl, Riem & Daepp)
+        if: steps.gate.outputs.run == 'yes'
+        run: python3 tools/update_catalog.py .
+      - name: Speichern, falls geändert
+        if: steps.gate.outputs.run == 'yes'
+        run: |
+          git add -A catalog.json catalog_meta.json aktionen.json cat
+          if git diff --cached --quiet; then echo "keine Änderung"; exit 0; fi
+          git config user.name "weinkeller-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Verzeichnisse und Aktionen aktualisiert"
+          git push
