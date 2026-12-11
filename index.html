@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<title>Zaddy's Weinkeller</title>
+<title>Weinkeller</title>
 <style>
 :root{
   --hdr:rgba(243,241,237,.82); --nav:rgba(250,249,247,.86); --segon:#fff; --tagbg:#eef3f2; --tagfg:#1f4d4a; --pairbg:#f5eee4; --pairfg:#7a5a2e;
@@ -224,6 +224,39 @@ table.preview th,table.preview td{border-bottom:.5px solid var(--line);padding:5
 .info [data-close].btn{display:none}
 @media (max-width:520px){.list{grid-template-columns:1fr} .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px} .stat{padding:11px 13px;min-width:0} .stat b{font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .stat span{font-size:12px} .toolbar select{flex:1 1 calc(50% - 4px);min-width:0;font-size:14px;padding:9px 10px} header .sync{font-size:0;gap:0} header .sync svg{font-size:16px} header h1{font-size:26px} .statrow{grid-template-columns:100px 1fr 40px}}
 .catitem .ds{font-size:13px;line-height:1.4;color:var(--muted);margin-top:4px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
+.stat.alert{background:color-mix(in srgb,var(--bad) 13%,var(--card));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--bad) 45%,transparent)}
+.stat.alert b{color:var(--bad)}
+.stat.alert span{color:color-mix(in srgb,var(--bad) 80%,var(--ink))}
+.card-list .sw{border:0;border-radius:var(--r);margin-bottom:8px;box-shadow:var(--shadow)}
+.card-list .sw .item{margin-bottom:0;box-shadow:none;border-radius:0}
+.item .hrow{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.buy{background:var(--card);border-radius:var(--r);padding:12px 14px;margin-bottom:10px;box-shadow:var(--shadow)}
+.buy .bh{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.buy .bh b{font-size:16px}
+.buy .bs{color:var(--muted);font-size:13px;margin:2px 0 6px}
+.buy .bl{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:baseline;padding:7px 0;border-top:.5px solid var(--line);font-size:14px;cursor:pointer}
+.buy .bl .q{font-weight:700;min-width:28px}
+.buy .bl .pr{color:var(--muted);font-size:13px;white-space:nowrap}
+.buysum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.purch{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:8px 0;border-top:.5px solid var(--line);font-size:14px}
+.purch:first-child{border-top:0}
+.purch .pd{font-weight:600}
+.purch small{color:var(--muted);display:block;font-weight:400}
+.appico{display:flex;gap:14px;align-items:center;margin:4px 0 10px}
+.appico img{width:64px;height:64px;border-radius:15px;box-shadow:var(--shadow)}
+.swatches{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+.swatches button{width:34px;height:34px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}
+.swatches button.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--card) inset}
+.eurinfo{font-size:12.5px;color:var(--muted);margin-top:4px}
+.buysum .stat b{font-size:18px;white-space:normal}
+.buy .bh{flex-wrap:wrap}
+.vkids{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:8px;margin:-2px 0 4px 10px;padding-left:10px;border-left:2px solid var(--line)}
+.wine.vg .vgl{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:600}
+.wine.vg .vgl svg{width:14px;height:14px;transition:transform .2s;transform:rotate(180deg)}
+.wine.vg.open .vgl svg{transform:rotate(-90deg)}
+.wine.vg .thumb{position:relative}
+.wine.vg .stack{position:absolute;right:3px;bottom:3px;background:var(--card);border-radius:8px;font-size:11px;font-weight:700;padding:1px 5px;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -245,6 +278,7 @@ table.preview th,table.preview td{border-bottom:.5px solid var(--line);padding:5
       <select id="fCountry"><option value="">Alle Länder</option></select>
       <select id="fStatus">
         <option value="">Jede Trinkreife</option>
+        <option value="due">Jetzt fällig und überfällig</option>
         <option value="ready">Trinkreif</option>
         <option value="last">Jetzt trinken (letztes Jahr)</option>
         <option value="over">Über dem Zeitfenster</option>
@@ -266,7 +300,7 @@ table.preview th,table.preview td{border-bottom:.5px solid var(--line);padding:5
     </div>
     <div class="chips" id="typeChips"></div>
     <div class="row" style="margin:-2px 0 10px">
-      <label class="hint"><input type="checkbox" id="showEmpty"> Ausgetrunkene Weine anzeigen</label>
+      <label class="hint"><input type="checkbox" id="showEmpty"> Ausgetrunkene Weine anzeigen</label> <label class="hint" style="margin-left:14px"><input type="checkbox" id="groupVint"> Jahrgänge zusammenfassen</label>
       <span class="hint" id="resultInfo" style="margin-left:auto"></span>
     </div>
     <div class="list" id="list"></div>
@@ -274,7 +308,7 @@ table.preview th,table.preview td{border-bottom:.5px solid var(--line);padding:5
 
   <!-- VERLAUF -->
   <section class="view" id="view-history">
-    <div class="seg" id="hSeg"><button data-hseg="hist" class="on"><i data-i="glass"></i>Getrunken</button><button data-hseg="stats"><i data-i="chart"></i>Statistik</button></div>
+    <div class="seg" id="hSeg"><button data-hseg="hist" class="on"><i data-i="glass"></i>Getrunken</button><button data-hseg="buy"><i data-i="cart"></i>Einkäufe</button><button data-hseg="stats"><i data-i="chart"></i>Statistik</button></div>
     <div id="segStats" hidden>
     <div class="section"><h3>Flaschen nach Art</h3><div id="stType"></div></div>
     <div class="section"><h3>Flaschen nach Land</h3><div id="stCountry"></div></div>
@@ -282,6 +316,11 @@ table.preview th,table.preview td{border-bottom:.5px solid var(--line);padding:5
     <div class="section"><h3>Top Traubensorten</h3><div id="stGrape"></div></div>
     <div class="section"><h3>Händler / Bezugsquellen</h3><div id="stDealer"></div></div>
   </div>
+    <div id="segBuy" hidden>
+      <div class="toolbar"><input type="search" id="bq" placeholder="Einkäufe durchsuchen: Wein, Händler …"><select id="bYear"><option value="">Alle Jahre</option></select></div>
+      <div id="buySum" class="buysum"></div>
+      <div id="buyList"></div>
+    </div>
     <div id="segHist">
     <div class="toolbar">
       <input type="search" id="hq" placeholder="Verlauf durchsuchen: Wein, Person, Anlass …">
@@ -325,10 +364,24 @@ table.preview th,table.preview td{border-bottom:.5px solid var(--line);padding:5
       <div id="cellarList"></div>
       <button class="btn" id="btnAddCellar" style="margin-top:8px"><i data-i="plus"></i>Keller hinzufügen</button>
     </div>
+    <div class="section" id="appSection">
+      <h3>App auf dem Home-Bildschirm</h3>
+      <div class="appico"><img id="appPrev" alt="App-Symbol"><div><b id="appPrevName"></b><div class="hint" style="margin:2px 0 0">So erscheint die App, wenn du sie neu zum Home-Bildschirm hinzufügst.</div></div></div>
+      <label class="f">Name der App<input id="appName" placeholder="wie der Kellername" maxlength="30"></label>
+      <div class="f lab" style="margin-top:10px">Farbe<div class="swatches" id="appCol"></div></div>
+      <div class="f lab">Symbol<div class="seg" id="appSym" style="margin:4px 0 0"><button data-sym="glass">Glas</button><button data-sym="bottle">Flasche</button><button data-sym="grape">Traube</button><button data-sym="text">Initialen</button></div></div>
+      <details style="margin-top:12px"><summary class="hint" style="cursor:pointer">So änderst du Name und Symbol auf dem iPhone</summary>
+        <p class="hint">iOS übernimmt Name und Symbol nur beim Hinzufügen zum Home-Bildschirm. Eine bereits installierte App ändert sich nicht von selbst. Wichtig: Jede App auf dem Home-Bildschirm hat ihren eigenen Speicher, darum zuerst sichern.</p>
+        <ol class="hint" style="padding-left:18px;margin:0"><li>Unter Profil eine Sicherung erstellen (z. B. in iCloud Drive).</li><li>Die Adresse in Safari öffnen, Name und Symbol hier einstellen, dann Teilen → «Zum Home-Bildschirm». Den Namen kannst du dort auch frei überschreiben.</li><li>In der neuen App «Sicherung wiederherstellen» wählen.</li><li>Die alte App vom Home-Bildschirm entfernen.</li></ol>
+        <p class="hint">Andere Personen öffnen einfach die Adresse in Safari, geben ihrem Keller einen Namen und fügen die App dann hinzu. Sie sehen nur ihre eigenen Weine.</p>
+      </details>
+    </div>
     <div class="section">
       <h3>Einstellungen</h3>
       <div class="f lab">Darstellung<div class="seg" id="thSeg" style="margin:4px 0 0"><button data-th="auto">Wie Gerät</button><button data-th="light">Hell</button><button data-th="dark">Dunkel</button></div></div>
-      <div class="grid" style="margin-top:12px"><label class="f">EUR-Kurs (1 EUR in CHF)<input id="pfEur" type="number" step="0.001" min="0.5" max="2" inputmode="decimal"></label></div>
+      <div class="f lab" style="margin-top:12px">EUR-Kurs (1 EUR in CHF)<div class="seg" id="eurSeg" style="margin:4px 0 0"><button data-eur="auto">Tageskurs</button><button data-eur="manual">Manuell</button></div></div>
+      <div class="grid" style="margin-top:8px"><label class="f"><span id="pfEurLbl">Kurs</span><input id="pfEur" type="number" step="0.001" min="0.5" max="2" inputmode="decimal"></label></div>
+      <div class="eurinfo" id="pfEurInfo"></div>
     </div>
     <div class="section">
       <h3>Weinverzeichnis</h3>
@@ -438,7 +491,7 @@ table.preview th,table.preview td{border-bottom:.5px solid var(--line);padding:5
           <label class="f">Preis pro Flasche<input name="price" type="number" step="0.01" min="0"></label>
           <label class="f">Währung<select name="currency"><option>CHF</option><option>EUR</option><option>USD</option></select></label>
           <label class="f">Händler / Bezugsquelle<input name="dealer" list="dl-dealer"></label>
-          <label class="f">Kaufdatum<input name="purchaseDate" type="date"></label>
+          <label class="f" id="pdLabel">Kaufdatum<input name="purchaseDate" type="date"></label>
           <label class="f">Geschenk von<input name="giftFrom" list="dl-gift"></label>
           <label class="f">Lagerort im Keller<input name="location" list="dl-location" placeholder="z. B. Regal A, Fach 3"></label>
         </div>
@@ -546,7 +599,7 @@ const num = v => (v===''||v==null||isNaN(+v)) ? '' : +v;
 const fmtMoney = (v,cur)=> v===''||v==null ? '–' : `${cur||''} ${(+v).toLocaleString('de-CH',{minimumFractionDigits:2,maximumFractionDigits:2})}`.trim();
 const fmtVol = v => v ? (+v).toLocaleString('de-CH',{maximumFractionDigits:3})+' l' : '';
 const fmtDate = d => d ? new Date(d+'T12:00:00').toLocaleDateString('de-CH',{day:'2-digit',month:'2-digit',year:'numeric'}) : '';
-const today = ()=> new Date().toISOString().slice(0,10);
+const today = ()=>{ const d=new Date(); return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10); };
 const countryName = c => COUNTRIES[c]?COUNTRIES[c][0]:c;
 const countryFlag = c => '';
 const normCountry = c => { if(!c) return ''; const u=String(c).trim().toUpperCase(); return COUNTRIES[u]?u:(COUNTRY_ALIASES[u]||String(c).trim()); };
@@ -585,6 +638,7 @@ const ICONS={
  cloud:'<path d="M7 18.5a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.4 1A4 4 0 0 1 17.5 18.5z"/>',
  sync:'<path d="M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3"/><path d="M18 3v3.7h-3.7M6 21v-3.7h3.7"/>',
  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+ cart:'<path d="M3 4h2.2l2.3 11h10.2l2-8H6.6"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="16.5" cy="19.5" r="1.4"/>',
  grape:'<circle cx="9" cy="10" r="2.3"/><circle cx="14" cy="10" r="2.3"/><circle cx="11.5" cy="14" r="2.3"/><circle cx="16.5" cy="14" r="2.3" opacity=".0"/><circle cx="6.8" cy="14" r="2.3" opacity=".0"/><circle cx="11.5" cy="18.3" r="2.3"/><path d="M11.5 7.6V3.5M11.5 5c1.8-1.8 4-1.8 5.5-1"/>',
  map:'<path d="M9 4.5 3.5 6.5v13L9 17.5l6 2 5.5-2v-13L15 6.5z"/><path d="M9 4.5v13M15 6.5v13"/>',
  drop:'<path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11z"/>',
@@ -627,6 +681,15 @@ function parseWindow(text){
   if(/bis|until|jusqu|entro/i.test(t)) return {drinkTo:ys[0]};
   return {drinkFrom:ys[0]};
 }
+function drunkBottles(w){ return (w.tastings||[]).filter(t=>!t.noDeduct).reduce((s,t)=>s+(+t.bottles||1),0); }
+function purchasesOf(w){
+  if(Array.isArray(w.purchases)&&w.purchases.length) return w.purchases;
+  const q=(+w.quantity||0)+drunkBottles(w); if(!q) return [];
+  return [{id:'legacy',date:w.purchaseDate||'',qty:q,price:w.price,currency:w.currency||'CHF',dealer:w.dealer||(w.giftFrom?'Geschenk von '+w.giftFrom:''),legacy:true}];
+}
+function addPurchase(w,p){ const list=purchasesOf(w).map(x=>({...x})); list.push({id:uid(),...p}); w.purchases=list; w.quantity=(+w.quantity||0)+(+p.qty||0);
+  const dated=list.filter(x=>x.date).map(x=>x.date).sort(); if(dated.length) w.purchaseDate=dated[dated.length-1]; }
+const normWine=w=>String(w.name||'').toLowerCase().replace(/[^a-z0-9]/g,'')+'|'+String(w.vintage||'');
 function drinkStatus(w){
   const f=num(w.drinkFrom), t=num(w.drinkTo);
   if(f===''&&t==='') return {k:'unknown',l:'Trinkreife offen',c:''};
@@ -708,7 +771,8 @@ function filtered(){
     if(!state.showEmpty && !(w.quantity>0)) return false;
     if(state.type && w.type!==state.type) return false;
     if(state.country && w.country!==state.country) return false;
-    if(state.status && drinkStatus(w).k!==state.status) return false;
+    if(state.status==='due'){ if(!['last','over'].includes(drinkStatus(w).k)) return false; }
+    else if(state.status && drinkStatus(w).k!==state.status) return false;
     if(state.pair && !(w.pairing||[]).includes(state.pair)) return false;
     if(q){ const hay=[w.name,w.producer,w.dealer,w.grape,w.appellation,w.region,countryName(w.country),w.vintage,w.notes,w.location,w.giftFrom,(TYPE[w.type]||{}).l,w.description,w.body,...(w.aromas||[]),...(w.pairing||[]),...w.tastings.flatMap(t=>[t.note,t.occasion,...(t.people||[])])].join(' ').toLowerCase();
       if(!q.split(/\s+/).every(p=>hay.includes(p))) return false; }
@@ -733,7 +797,17 @@ function totals(list){
   list.forEach(w=>{ const q=+w.quantity||0; bottles+=q; liters+=q*(+w.volume||0); if(num(w.price)!=='') val[w.currency||'CHF']=(val[w.currency||'CHF']||0)+q*w.price; });
   return {bottles,liters,val};
 }
-function eurRate(v){ try{ if(v!==undefined) localStorage.setItem('wk_eur',String(v)); const r=parseFloat(localStorage.getItem('wk_eur')); return r>0?r:0.93; }catch(e){ return 0.93; } }
+function eurManual(v){ try{ if(v!==undefined) localStorage.setItem('wk_eur',String(v)); const r=parseFloat(localStorage.getItem('wk_eur')); return r>0?r:0.93; }catch(e){ return 0.93; } }
+function eurMode(v){ try{ if(v) localStorage.setItem('wk_eur_mode',v); return localStorage.getItem('wk_eur_mode')||'auto'; }catch(e){ return 'auto'; } }
+function eurAuto(){ try{ const a=JSON.parse(localStorage.getItem('wk_eur_auto')||'null'); return a&&a.r>0?a:null; }catch(e){ return null; } }
+function eurRate(){ const a=eurAuto(); return eurMode()==='auto'&&a?a.r:eurManual(); }
+function eurSource(){ const a=eurAuto(); if(eurMode()==='auto') return a?`EZB-Tageskurs vom ${fmtDate(a.d)}`:'Tageskurs noch nicht geladen, darum gilt der manuelle Kurs'; return 'manuell festgelegt'; }
+async function fetchEur(force){
+  if(eurMode()!=='auto'||navigator.onLine===false) return; const a=eurAuto(); if(!force&&a&&Date.now()-a.t<4*36e5) return;
+  const urls=['https://api.frankfurter.dev/v1/latest?base=EUR&symbols=CHF','https://api.frankfurter.app/latest?from=EUR&to=CHF'];
+  for(const u of urls){ try{ const r=await fetch(u,{cache:'no-store'}); if(!r.ok) continue; const j=await r.json(); const v=j&&j.rates&&+j.rates.CHF; if(v>0){ const old=eurRate(); localStorage.setItem('wk_eur_auto',JSON.stringify({r:v,d:j.date||today(),t:Date.now()})); if(Math.abs(old-v)>1e-6) renderAll(); else if(state.view==='data') renderProfile(); return true; } }catch(e){} }
+}
+window.addEventListener('online',()=>fetchEur(true)); document.addEventListener('visibilitychange',()=>{ if(!document.hidden) fetchEur(); });
 function valueSummary(list){
   const per={}; list.forEach(w=>{ const q=+w.quantity||0; const c=w.currency||'CHF'; per[c]=per[c]||{b:0,v:0,n:0}; per[c].b+=q; per[c].n++; if(num(w.price)!=='') per[c].v+=q*w.price; });
   const rate=eurRate(); let chf=0, other=[]; Object.entries(per).forEach(([c,x])=>{ if(c==='CHF') chf+=x.v; else if(c==='EUR') chf+=x.v*rate; else other.push(c); });
@@ -741,19 +815,19 @@ function valueSummary(list){
 }
 function renderStats(){
   const inStock=scoped().filter(w=>w.quantity>0); const t=totals(inStock); const vs=valueSummary(inStock);
-  const ready=inStock.filter(w=>['ready','last','over'].includes(drinkStatus(w).k)).reduce((s,w)=>s+w.quantity,0);
-  const urgent=inStock.filter(w=>['last','over'].includes(drinkStatus(w).k)).length;
+  const due=inStock.filter(w=>['last','over'].includes(drinkStatus(w).k)).reduce((s,w)=>s+w.quantity,0);
+  const over=inStock.filter(w=>drinkStatus(w).k==='over').reduce((s,w)=>s+w.quantity,0);
   $('#stats').innerHTML=`<div class="stat"><b>${inStock.length}</b><span>Weine</span></div>
     <div class="stat"><b>${t.bottles}</b><span>Flaschen · ${t.liters.toLocaleString('de-CH',{maximumFractionDigits:1})} l</span></div>
     <div class="stat tap" data-val><b>${esc(fmtMoney(Math.round(vs.chf),'CHF').replace('.00',''))}</b><span class="more">Gesamtwert ›</span></div>
-    <div class="stat tap" data-status="ready"><b>${ready}</b><span>Fl. trinkreif${urgent?` · <em data-urgent>${urgent} bald</em>`:''}</span></div>`;
+    <div class="stat tap ${due?'alert':''}" data-status="due"><b>${due}</b><span>${due?`Fl. jetzt trinken${over?` · ${over} überfällig`:''}`:'Nichts fällig'}</span></div>`;
   $('#stats [data-val]').onclick=()=>showValue(inStock);
-  $('#stats [data-status]').onclick=e=>{ if(e.target.closest('[data-urgent]')){ state.status=''; state.sort='drink'; $('#sort').value='drink'; } else state.status='ready'; $('#fStatus').value=state.status; renderList(); };
+  $('#stats [data-status]').onclick=()=>{ state.status=state.status==='due'?'':'due'; state.sort='drink'; $('#sort').value='drink'; $('#fStatus').value=state.status; renderList(); };
 }
 function showValue(list){
   const vs=valueSummary(list); const rows=Object.entries(vs.per).sort((a,b)=>a[0]==='CHF'?-1:1).map(([c,x])=>`<div class="statrow" style="grid-template-columns:1fr auto"><span>${x.b} Flaschen (${x.n} Weine) in ${c}</span><b>${esc(fmtMoney(x.v,c))}</b></div>`).join('');
   infoDialog('Gesamtwert',`${rows}<div class="statrow" style="grid-template-columns:1fr auto;border-top:.5px solid var(--line);padding-top:8px;margin-top:8px"><span><b>Total in CHF</b></span><b>${esc(fmtMoney(vs.chf,'CHF'))}</b></div>
-    <p class="hint">EUR-Kurs ${vs.rate.toFixed(3)} (1 EUR = ${vs.rate.toFixed(3)} CHF). Den Kurs kannst du unter Profil → Einstellungen anpassen.${vs.other.length?` ${vs.other.join(', ')} ist im Total nicht enthalten.`:''} Grundlage ist der erfasste Kaufpreis pro Flasche.</p>`);
+    <p class="hint">EUR-Kurs ${vs.rate.toFixed(4)} (1 EUR = ${vs.rate.toFixed(4)} CHF, ${eurSource()}). Einstellbar unter Profil → Einstellungen.${vs.other.length?` ${vs.other.join(', ')} ist im Total nicht enthalten.`:''} Grundlage ist der erfasste Kaufpreis pro Flasche.</p>`);
 }
 function infoDialog(title,html){ const d=$('#dlgForm'); $('#fmTitle').textContent=title; $('#fmBody').innerHTML=html; $('#fmOk').textContent='OK'; $('#fmForm').classList.add('info'); const f=$('#fmForm'); f.onsubmit=e=>{ e.preventDefault(); d.close(); }; d.onclose=()=>$('#fmForm').classList.remove('info'); d.showModal(); }
 function renderFilters(){
@@ -765,6 +839,24 @@ function renderFilters(){
   const pc={}; scoped().filter(w=>state.showEmpty||w.quantity>0).forEach(w=>(w.pairing||[]).forEach(x=>pc[x]=(pc[x]||0)+1));
   $('#fPair').innerHTML='<option value="">Passt zu …</option>'+Object.keys(pc).sort((a,b)=>a.localeCompare(b,'de')).map(x=>`<option value="${esc(x)}" ${state.pair===x?'selected':''}>${esc(x)} (${pc[x]})</option>`).join('');
   $('#fCountry').innerHTML='<option value="">Alle Länder</option>'+cs.map(c=>`<option value="${esc(c)}" ${state.country===c?'selected':''}>${countryFlag(c)} ${esc(countryName(c))}</option>`).join('');
+}
+const OPEN_GROUPS=new Set();
+function groupVint(v){ try{ if(v!==undefined) localStorage.setItem('wk_group',v?'1':'0'); return localStorage.getItem('wk_group')!=='0'; }catch(e){ return true; } }
+function groupCard(k,arr,open){
+  const w=arr[0]; const t=TYPE[w.type]||{c:'#999'}; const q=arr.reduce((s,x)=>s+(+x.quantity||0),0);
+  const st=arr.map(drinkStatus).filter(x=>x.k!=='unknown').sort((a,b)=>STATUS_ORDER[a.k]-STATUS_ORDER[b.k])[0];
+  const vs=arr.map(x=>x.vintage||'o. Jg.'); const ph=(arr.find(x=>x.photos&&x.photos[0])||{}).photos;
+  const origin=[countryFlag(w.country)+' '+(w.appellation||countryName(w.country)||''), w.region].filter(x=>x&&x.trim()).join(' · ');
+  return `<div class="wine vg ${open?'open':''} ${q>0?'':'empty'}" data-g="${esc(k)}">
+    <span class="stripe" style="background:${t.c}"></span>
+    <div class="thumb">${ph?`<img src="${ph[0]}" alt="" loading="lazy">`:ic('bottle')}<span class="stack">${arr.length}×</span></div>
+    <div class="body">
+      <div class="name" style="padding-right:42px">${esc(w.name)}</div>
+      <div class="sub">${esc([`${arr.length} Jahrgänge: ${vs.join(', ')}`,w.producer||w.dealer].filter(Boolean).join(' · '))}</div>
+      <div class="sub">${esc(origin)}</div>
+      <div class="meta">${st?`<span class="badge ${st.c}">${esc(st.l)}</span>`:''}<span class="vgl">${ic('chevron')}${open?'Jahrgänge ausblenden':'Jahrgänge anzeigen'}</span></div>
+    </div>
+    <span class="qty">${q}</span></div>`;
 }
 function wineCard(w){
   const t=TYPE[w.type]||{c:'#999',e:'',l:w.type}; const s=drinkStatus(w);
@@ -795,8 +887,13 @@ function renderList(){
   const list=filtered();
   const t=totals(list);
   $('#resultInfo').textContent=`${list.length} Weine · ${t.bottles} Flaschen`;
-  $('#list').innerHTML=list.length?list.map(wineCard).join(''):`<div class="empty-state">${wines.length?'Keine Weine für diese Auswahl.':'Noch keine Weine erfasst. Tippe auf «+» oder importiere eine Liste.'}</div>`;
-  $$('#list .wine').forEach(el=>el.onclick=e=>{ const z=e.target.closest('[data-zoom]'); if(z){ e.stopPropagation(); const w=wines.find(x=>x.id===z.dataset.zoom); if(w) showPhotos(w.photos,0); return; } openDetail(el.dataset.id); });
+  const grp=groupVint(); $('#groupVint').checked=grp; const keyOf=w=>String(w.name||'').toLowerCase().replace(/[^a-z0-9]/g,'')+'|'+String(w.producer||'').toLowerCase().replace(/[^a-z0-9]/g,'')+'|'+cellarOf(w);
+  const gm=new Map(); list.forEach(w=>{ const k=grp?keyOf(w):w.id; if(!gm.has(k)) gm.set(k,[]); gm.get(k).push(w); });
+  const html=[...gm.entries()].map(([k,arr])=>{ if(arr.length<2) return wineCard(arr[0]); arr.sort((a,b)=>(num(b.vintage)||0)-(num(a.vintage)||0)); const open=OPEN_GROUPS.has(k);
+    return groupCard(k,arr,open)+(open?`<div class="vkids">${arr.map(wineCard).join('')}</div>`:''); }).join('');
+  $('#list').innerHTML=list.length?html:`<div class="empty-state">${wines.length?'Keine Weine für diese Auswahl.':'Noch keine Weine erfasst. Tippe auf «+» oder importiere eine Liste.'}</div>`;
+  $$('#list .wine.vg').forEach(el=>el.onclick=()=>{ const k=el.dataset.g; OPEN_GROUPS.has(k)?OPEN_GROUPS.delete(k):OPEN_GROUPS.add(k); renderList(); });
+  $$('#list .wine:not(.vg)').forEach(el=>el.onclick=e=>{ const z=e.target.closest('[data-zoom]'); if(z){ e.stopPropagation(); const w=wines.find(x=>x.id===z.dataset.zoom); if(w) showPhotos(w.photos,0); return; } openDetail(el.dataset.id); });
 }
 
 
@@ -808,9 +905,47 @@ function cellarById(id){ return PROFILE.cellars.find(c=>c.id===id)||PROFILE.cell
 function scoped(){ return PROFILE.active==='all'||PROFILE.cellars.length<2?wines:wines.filter(w=>cellarOf(w)===PROFILE.active); }
 async function loadProfile(){ try{ const p=await DB.getMeta('profile'); if(p&&Array.isArray(p.cellars)&&p.cellars.length){ PROFILE={...PROFILE,...p}; if(PROFILE.name){ const n=PROFILE.name.trim(); if(n&&['Weinkeller','Mein Weinkeller'].includes(PROFILE.cellars[0].name)) PROFILE.cellars[0].name=(/s$/i.test(n)?n+"'":n+"'s")+' Weinkeller'; delete PROFILE.name; await DB.setMeta('profile',JSON.parse(JSON.stringify(PROFILE))); } } }catch(e){} if(PROFILE.active!=='all'&&!PROFILE.cellars.some(c=>c.id===PROFILE.active)) PROFILE.active='all'; renderTitle(); }
 async function saveProfile(){ await DB.setMeta('profile',JSON.parse(JSON.stringify(PROFILE))); renderTitle(); }
+const APP_COLORS=[['#5b1428','Bordeaux'],['#1f4d4a','Petrol'],['#8a6a2f','Messing'],['#2b2b33','Anthrazit'],['#b5546b','Rosé'],['#3d5a2a','Rebgrün'],['#264a7a','Blau']];
+function appCfg(v){ try{ if(v) localStorage.setItem('wk_app',JSON.stringify(v)); return JSON.parse(localStorage.getItem('wk_app')||'{}')||{}; }catch(e){ return {}; } }
+function appName(){ const c=appCfg(); if(c.name) return c.name; const cur=(PROFILE.active&&PROFILE.active!=='all'&&cellarById(PROFILE.active))||PROFILE.cellars[0]; return (cur&&cur.name)||'Weinkeller'; }
+function appSvg(sym,col,name){
+  const cream='#f6efe3', S=180; let g='';
+  if(sym==='bottle') g=`<path d="M78 22h24v40c0 6 16 16 16 34v62a8 8 0 0 1-8 8H70a8 8 0 0 1-8-8V96c0-18 16-28 16-34z" fill="${cream}"/><rect x="62" y="104" width="56" height="34" fill="${col}" opacity=".85"/><rect x="76" y="16" width="28" height="10" rx="3" fill="${cream}"/>`;
+  else if(sym==='grape') g=[[72,62],[108,62],[54,92],[90,92],[126,92],[72,122],[108,122],[90,150]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="17" fill="${cream}"/>`).join('')+`<path d="M90 46V22M90 32c12-12 26-12 38-6" stroke="${cream}" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+  else if(sym==='text'){ const ini=String(name||'W').replace(/['’]s\b/g,'').split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0].toUpperCase()).join('')||'W'; g=`<text x="90" y="${ini.length>1?112:118}" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="${ini.length>1?78:96}" fill="${cream}">${esc(ini)}</text><path d="M50 136h80" stroke="${cream}" stroke-width="4" opacity=".7"/>`; }
+  else g=`<path d="M40 44h100c0 0 4 26-2 42-8 22-28 32-48 32s-40-10-48-32c-6-16-2-42-2-42z" fill="none" stroke="${cream}" stroke-width="7"/><path d="M45 74h90c-3 10-7 16-11 20-8 10-20 16-34 16s-26-6-34-16c-4-4-8-10-11-20z" fill="${cream}" opacity=".55"/><path d="M90 118v32M64 154h52" stroke="${cream}" stroke-width="7" stroke-linecap="round"/>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${S}" height="${S}" viewBox="0 0 180 180"><rect width="180" height="180" fill="${col}"/>${g}</svg>`;
+}
+const _iconCache={};
+function appIconPng(size){ const c=appCfg(), col=c.color||APP_COLORS[0][0], sym=c.sym||'glass', nm=appName(); const key=[size,col,sym,sym==='text'?nm:''].join('|');
+  if(_iconCache[key]) return Promise.resolve(_iconCache[key]);
+  return new Promise(res=>{ const img=new Image(); img.onload=()=>{ const cv=document.createElement('canvas'); cv.width=cv.height=size; const x=cv.getContext('2d'); x.drawImage(img,0,0,size,size); try{ _iconCache[key]=cv.toDataURL('image/png'); }catch(e){ _iconCache[key]=img.src; } res(_iconCache[key]); }; img.onerror=()=>res(''); img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(appSvg(sym,col,nm)); }); }
+let _appKey='';
+async function applyAppIdentity(){
+  const nm=appName(); document.title=nm; const c=appCfg(); const custom=!!(c.color||c.sym);
+  const key=nm+'|'+(c.color||'')+'|'+(c.sym||''); if(key===_appKey) return; _appKey=key;
+  let m=document.querySelector('meta[name="apple-mobile-web-app-title"]'); if(!m){ m=document.createElement('meta'); m.name='apple-mobile-web-app-title'; document.head.appendChild(m); } m.content=nm;
+  if(!PWA) return;
+  let i180='icons/icon-180.png', i192='icons/icon-192.png', i512='icons/icon-512.png';
+  if(custom){ i180=await appIconPng(180); i192=await appIconPng(192); i512=await appIconPng(512); }
+  let l=document.querySelector('link[rel="apple-touch-icon"]'); if(!l){ l=document.createElement('link'); l.rel='apple-touch-icon'; document.head.appendChild(l); } l.href=i180;
+  const base=location.href.split('#')[0].split('?')[0].replace(/index\.html$/,'');
+  const abs=u=>u.startsWith('data:')?u:base+u;
+  const man={name:nm,short_name:nm.length>14?nm.replace(/['’]s\b/,'').split(/\s+/).pop():nm,lang:'de-CH',start_url:base,scope:base,display:'standalone',background_color:'#f3f1ed',theme_color:'#f3f1ed',icons:[{src:abs(i192),sizes:'192x192',type:'image/png'},{src:abs(i512),sizes:'512x512',type:'image/png'}]};
+  const ml=document.querySelector('link[rel="manifest"]'); if(ml){ try{ if(ml._blob) URL.revokeObjectURL(ml._blob); ml._blob=URL.createObjectURL(new Blob([JSON.stringify(man)],{type:'application/manifest+json'})); ml.href=ml._blob; }catch(e){} }
+}
+function renderAppIcon(){
+  const c=appCfg(); const nm=$('#appName'); if(document.activeElement!==nm) nm.value=c.name||''; nm.placeholder=`wie der Kellername (${(()=>{ const cur=(PROFILE.active&&PROFILE.active!=='all'&&cellarById(PROFILE.active))||PROFILE.cellars[0]; return cur?cur.name:'Weinkeller'; })()})`;
+  const col=c.color||APP_COLORS[0][0], sym=c.sym||'glass';
+  $('#appCol').innerHTML=APP_COLORS.map(([h,l])=>`<button type="button" style="background:${h}" class="${h===col?'on':''}" data-col="${h}" aria-label="${l}" title="${l}"></button>`).join('');
+  $$('#appCol button').forEach(b=>b.onclick=()=>{ appCfg({...appCfg(),color:b.dataset.col}); renderAppIcon(); applyAppIdentity(); });
+  $$('#appSym button').forEach(b=>{ b.classList.toggle('on',b.dataset.sym===sym); b.onclick=()=>{ appCfg({...appCfg(),sym:b.dataset.sym}); renderAppIcon(); applyAppIdentity(); }; });
+  $('#appPrevName').textContent=appName(); appIconPng(128).then(u=>{ $('#appPrev').src=u; });
+}
+$('#appName').onchange=e=>{ appCfg({...appCfg(),name:e.target.value.trim()}); renderAppIcon(); applyAppIdentity(); toast('App-Name gespeichert'); };
 function renderTitle(){
   const multi=PROFILE.cellars.length>1; const cur=PROFILE.active==='all'&&multi?null:(PROFILE.active==='all'?PROFILE.cellars[0]:cellarById(PROFILE.active));
-  $('#hCellar').textContent=cur?cur.name:'Alle Keller';
+  $('#hCellar').textContent=cur?cur.name:'Alle Keller'; applyAppIdentity();
   const sub=cur?(cur.place||''):`${PROFILE.cellars.length} Keller`; $('#hOwner').textContent=sub; $('#hOwner').style.display=sub?'':'none';
   $('.hchev').style.display=multi?'':'none';
   document.title=cur?cur.name:'Alle Keller';
@@ -818,6 +953,20 @@ function renderTitle(){
 function formDialog(title,html,okLabel='Speichern'){ return new Promise(res=>{ const d=$('#dlgForm'); $('#fmTitle').textContent=title; $('#fmBody').innerHTML=html; $('#fmOk').textContent=okLabel; hydrateIcons(d);
   const f=$('#fmForm'); let done=false; f.onsubmit=e=>{ e.preventDefault(); done=true; const data=Object.fromEntries(new FormData(f).entries()); d.close(); res(data); };
   d.onclose=()=>{ if(!done) res(null); }; d.showModal(); setTimeout(()=>{ const i=$('#fmBody input:not([type=radio])'); if(i) i.focus(); },60); }); }
+async function purchaseDialog(w,pid){
+  const list=purchasesOf(w); const p=pid?list.find(x=>x.id===pid):null; const isNew=!p;
+  const d=await formDialog(isNew?'Nachkaufen':'Einkauf bearbeiten',`<p style="margin-top:0">${esc(w.name)}${w.vintage?' '+esc(w.vintage):''}${isNew?`, aktuell ${w.quantity} Fl. im Keller`:''}</p><div class="grid">
+    <label class="f">Kaufdatum<input name="date" type="date" value="${esc(p?p.date:today())}"></label>
+    <label class="f">Anzahl Flaschen<input name="qty" type="number" min="1" step="1" inputmode="numeric" value="${p?p.qty:1}" required></label>
+    <label class="f">Preis pro Flasche<input name="price" type="number" step="0.01" min="0" inputmode="decimal" value="${esc(p?p.price??'':w.price??'')}"></label>
+    <label class="f">Währung<select name="currency">${['CHF','EUR','USD'].map(c=>`<option ${(p?p.currency:w.currency)===c?'selected':''}>${c}</option>`).join('')}</select></label>
+    <label class="f wide">Händler / Bezugsquelle<input name="dealer" list="dl-dealer" value="${esc(p?p.dealer||'':w.dealer||'')}"></label></div>`,isNew?'Hinzufügen':'Speichern');
+  if(!d) return; const q=Math.max(1,parseInt(d.qty)||1); const np={date:d.date||'',qty:q,price:num(d.price),currency:d.currency,dealer:d.dealer.trim()};
+  if(isNew){ addPurchase(w,np); if(num(w.price)===''&&np.price!==''){ w.price=np.price; w.currency=np.currency; } }
+  else { const all=list.map(x=>({...x})); const i=all.findIndex(x=>x.id===pid); const diff=q-(+all[i].qty||0); all[i]={...all[i],...np}; if(all[i].legacy&&np.date) delete all[i].legacy; w.purchases=all; w.quantity=Math.max(0,(+w.quantity||0)+diff);
+    const dated=all.filter(x=>x.date).map(x=>x.date).sort(); w.purchaseDate=dated.length?dated[dated.length-1]:''; }
+  await save(w); renderAll(); openDetail(w.id); toast(isNew?`${q} ${q===1?'Flasche':'Flaschen'} hinzugefügt`:'Einkauf gespeichert');
+}
 async function editCellar(c){
   const isNew=!c; c=c||{id:'c'+uid(),name:'',icon:'home',place:''};
   const r=await formDialog(isNew?'Neuer Keller':'Keller bearbeiten',`<div class="grid"><label class="f wide">Name<input name="name" required value="${esc(c.name)}" placeholder="z. B. Ferienhaus Engadin"></label><label class="f wide">Ort (optional)<input name="place" value="${esc(c.place||'')}" placeholder="z. B. Keller UG, Regal links"></label></div>
@@ -846,7 +995,8 @@ function bindSwipes(root,onDel){
   $$('[data-swdel]',root).forEach(b=>b.onclick=e=>{ e.stopPropagation(); onDel(b.dataset.swdel); });
 }
 function renderProfile(){
-  renderTitle(); applyTheme(); if(document.activeElement!==$('#pfEur')) $('#pfEur').value=eurRate().toFixed(3);
+  renderTitle(); applyTheme(); const em=eurMode(); $$('#eurSeg button').forEach(b=>b.classList.toggle('on',b.dataset.eur===em)); $('#pfEur').disabled=em==='auto'&&!!eurAuto(); $('#pfEurLbl').textContent=em==='auto'?'Aktueller Kurs':'Eigener Kurs'; if(document.activeElement!==$('#pfEur')) $('#pfEur').value=eurRate().toFixed(4).replace(/0$/,''); $('#pfEurInfo').textContent=em==='auto'?`${eurSource()}. Wird bei Internetzugang automatisch aktualisiert.`:'Der Tageskurs wird nicht verwendet.';
+  renderAppIcon();
   $('#cellarList').innerHTML=PROFILE.cellars.map(c=>{ const ws=wines.filter(w=>cellarOf(w)===c.id&&w.quantity>0); const b=ws.reduce((a,w)=>a+(+w.quantity||0),0);
     return swipeRow(`<div class="cel" data-ced="${c.id}" style="cursor:pointer"><span class="cic">${ic(c.icon||'bottle')}</span><span class="cn"><b>${esc(c.name)}</b><span>${[c.place,`${ws.length} ${ws.length===1?'Wein':'Weine'} · ${b} ${b===1?'Flasche':'Flaschen'}`].filter(Boolean).map(esc).join(' · ')}</span></span>${ic('pencil')}${PROFILE.cellars.length>1?`<button class="btn small danger swbtn" data-cdel="${c.id}" aria-label="Löschen">${ic('trash')}</button>`:''}</div>`,c.id,PROFILE.cellars.length>1); }).join('');
   $$('[data-ced]').forEach(b=>b.onclick=e=>{ if(e.target.closest('[data-cdel]')) return; editCellar(cellarById(b.dataset.ced)); });
@@ -855,7 +1005,8 @@ function renderProfile(){
   renderSources();
 }
 $$('#thSeg button').forEach(b=>b.onclick=()=>{ themePref(b.dataset.th); applyTheme(); });
-$('#pfEur').onchange=e=>{ const v=parseFloat(String(e.target.value).replace(',','.')); if(v>0){ eurRate(v); toast('Kurs gespeichert'); renderAll(); } };
+$('#pfEur').onchange=e=>{ const v=parseFloat(String(e.target.value).replace(',','.')); if(v>0){ eurManual(v); eurMode('manual'); toast('Kurs gespeichert'); renderAll(); } };
+$$('#eurSeg button').forEach(b=>b.onclick=async()=>{ eurMode(b.dataset.eur); if(b.dataset.eur==='manual') eurManual(eurRate()); renderAll(); if(b.dataset.eur==='auto'){ const ok=await fetchEur(true); if(!ok&&!eurAuto()) toast('Tageskurs gerade nicht erreichbar'); } });
 function openCellarPick(){
   if(PROFILE.cellars.length<2){ switchView('data'); return; }
   const row=(id,name,icon,sub)=>`<div class="cel ${PROFILE.active===id?'on':''}" data-pick="${id}" style="cursor:pointer"><span class="cic">${ic(icon)}</span><span class="cn"><b>${esc(name)}</b><span>${esc(sub)}</span></span>${PROFILE.active===id?ic('check'):''}</div>`;
@@ -1014,7 +1165,7 @@ function renderAge(){
 }
 function setSeg(v){ state.seg=v; $$('#view-know .seg button').forEach(b=>b.classList.toggle('on',b.dataset.seg===v)); $('#segKnow').hidden=v!=='know'; $('#segDir').hidden=v!=='dir'; $('#segAge').hidden=v!=='age'; if(v==='dir') loadCatalog().then(renderDir); else if(v==='age') renderAge(); else renderKnow(); }
 $$('#view-know .seg button').forEach(b=>b.onclick=()=>setSeg(b.dataset.seg));
-function setHSeg(v){ state.hseg=v; $$('#hSeg button').forEach(b=>b.classList.toggle('on',b.dataset.hseg===v)); $('#segHist').hidden=v!=='hist'; $('#segStats').hidden=v!=='stats'; if(v==='stats') renderStatsView(); else renderHistory(); }
+function setHSeg(v){ state.hseg=v; $$('#hSeg button').forEach(b=>b.classList.toggle('on',b.dataset.hseg===v)); $('#segHist').hidden=v!=='hist'; $('#segStats').hidden=v!=='stats'; $('#segBuy').hidden=v!=='buy'; if(v==='buy') return renderBuys(); if(v==='stats') renderStatsView(); else renderHistory(); }
 $$('#hSeg button').forEach(b=>b.onclick=()=>setHSeg(b.dataset.hseg));
 $('#vq').oninput=e=>{ state.vq=e.target.value; state.vmax=60; renderDir(); };
 $('#vType').onchange=e=>{ state.vtype=e.target.value; renderDir(); };
@@ -1042,6 +1193,7 @@ function openDetail(id){
         <button class="btn primary" id="dDrink" ${w.quantity>0?'':'disabled'}>${ic('glass')}Flasche getrunken</button>
         <button class="btn" id="dNote">${ic('note')}Notiz</button>
         <button class="btn" id="dEdit">${ic('pencil')}Bearbeiten</button>
+        <button class="btn" id="dBuy">${ic('cart')}Nachkaufen</button>
         <button class="btn" id="dDup">${ic('copy')}Duplizieren</button>
         ${SAMPLE?`<button class="btn" id="dEnrich">${ic('spark')}Infos ergänzen</button>`:''}
       </div>
@@ -1057,12 +1209,14 @@ function openDetail(id){
       ${kv('Land',w.country?countryFlag(w.country)+' '+countryName(w.country):'')}${kv('Region / Ort',w.region)}
       ${kv('Flaschengrösse',fmtVol(w.volume))}${kv('Alkohol',w.alcohol!==''?w.alcohol+' %':'')}
       ${kv('Preis pro Flasche',num(w.price)!==''?fmtMoney(w.price,w.currency):'')}${kv('Bestandeswert',num(w.price)!==''&&w.quantity?fmtMoney(w.price*w.quantity,w.currency):'')}
-      ${kv('Händler / Bezugsquelle',w.dealer)}${kv('Kaufdatum',fmtDate(w.purchaseDate))}${kv('Geschenk von',w.giftFrom)}${kv('Lagerort',w.location)}
+      ${kv('Händler / Bezugsquelle',w.dealer)}${Array.isArray(w.purchases)&&w.purchases.length?'':kv('Kaufdatum',fmtDate(w.purchaseDate))}${kv('Geschenk von',w.giftFrom)}${kv('Lagerort',w.location)}
       ${kv('Trinkfenster',[w.drinkFrom,w.drinkTo].some(x=>x!=='')?`${w.drinkFrom||'…'} – ${w.drinkTo||'…'}`:'')}${kv('Ausbau',w.ausbau)}${kv('Höhepunkt',w.peak)}${kv('Notiz Trinkreife',w.drinkWindowText)}${PROFILE.cellars.length>1?kv('Keller',cellarById(cellarOf(w)).name):''}
     </div>
     ${w.storage?`<div style="margin-top:10px"><small class="muted">Lagerung</small><div>${esc(w.storage)}</div></div>`:''}
     ${w.notes?`<div style="margin-top:10px"><small class="muted">Bemerkungen</small><div style="white-space:pre-wrap">${esc(w.notes)}</div></div>`:''}
     </div>
+    <div class="section"><h3>Einkäufe</h3>${purchasesOf(w).length?[...purchasesOf(w)].sort((a,b)=>String(b.date||'').localeCompare(a.date||'')).map(p=>`<div class="purch"><span><span class="pd">${p.date?fmtDate(p.date):'Kaufdatum unbekannt'}</span><small>${esc([p.dealer,num(p.price)!==''&&p.price>0?'à '+fmtMoney(p.price,p.currency):''].filter(Boolean).join(' · '))||'&nbsp;'}</small></span><b>${p.qty} Fl.</b><span class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn small" data-ped="${p.id}" aria-label="Bearbeiten">${ic('pencil')}</button>${p.legacy?'':`<button class="btn small" data-pdel="${p.id}" aria-label="Löschen">${ic('x')}</button>`}</span></div>`).join(''):'<span class="hint">Noch keine Einkäufe erfasst.</span>'}
+      <p class="hint" style="margin:8px 0 0">Mit «Nachkaufen» erfasst du weitere Flaschen desselben Weins mit eigenem Datum und Preis.</p></div>
     <div class="section"><h3>Getrunken / Verkostungen (${w.tastings.length})</h3>
       ${w.tastings.length?[...w.tastings].sort((a,b)=>String(b.date).localeCompare(a.date)).map(tt=>`
         <div class="tasting"><div class="row" style="justify-content:space-between"><span class="when">${fmtDate(tt.date)}${tt.bottles>1?` · ${tt.bottles} Fl.`:''}${tt.noDeduct?' · <span class="muted">Notiz</span>':''}</span>
@@ -1083,14 +1237,17 @@ function openDetail(id){
   $('#dNote').onclick=()=>openDrink(w,true);
   if($('#dEnrich')) $('#dEnrich').onclick=()=>aiEnrich(w);
   $('#dEdit').onclick=()=>{ $('#dlgDetail').close(); openEdit(w); };
+  $('#dBuy').onclick=()=>purchaseDialog(w);
+  $$('[data-ped]',b).forEach(x=>x.onclick=()=>purchaseDialog(w,x.dataset.ped));
+  $$('[data-pdel]',b).forEach(x=>x.onclick=async()=>{ const p=(w.purchases||[]).find(q=>q.id===x.dataset.pdel); if(!p||!await ask(`Einkauf vom ${p.date?fmtDate(p.date):'unbekannten Datum'} löschen? Der Bestand wird um ${p.qty} ${+p.qty===1?'Flasche':'Flaschen'} reduziert.`,'Löschen')) return;
+    w.purchases=w.purchases.filter(q=>q!==p); w.quantity=Math.max(0,(+w.quantity||0)-(+p.qty||0)); await save(w); renderAll(); openDetail(w.id); });
   $('#dDup').onclick=()=>{ const c=makeWine({...structuredClone(w),id:uid(),tastings:[],quantity:1,createdAt:new Date().toISOString()}); c.vintage=''; $('#dlgDetail').close(); openEdit(c,true); };
   if($('#dCut')) $('#dCut').onchange=e=>cutPref(e.target.checked);
   if($('#dCam')){ $('#dCam').onclick=()=>$('#photoCam').click(); $('#dUpload').onclick=()=>$('#photoFile').click(); }
   $$('[data-del]',b).forEach(x=>x.onclick=async()=>{ if(!await ask('Foto entfernen?')) return; const [gone]=w.photos.splice(+x.dataset.del,1); await save(w); DB.dropPhoto(gone); renderAll(); openDetail(w.id); });
   $$('.photo img',b).forEach(x=>x.onclick=()=>showPhotos(w.photos,+x.dataset.i));
   if($('.hero img',b)) $('.hero img',b).onclick=()=>showPhotos(w.photos,0);
-  $$('[data-tdel]',b).forEach(x=>x.onclick=async()=>{ const tt=w.tastings.find(t=>t.id===x.dataset.tdel); if(!tt||!await ask('Eintrag löschen?'+(tt.noDeduct?'':' Die Flasche(n) werden dem Bestand wieder gutgeschrieben.'))) return;
-    if(!tt.noDeduct) w.quantity+=(+tt.bottles||1); w.tastings=w.tastings.filter(t=>t!==tt); await save(w); renderAll(); openDetail(w.id); });
+  $$('[data-tdel]',b).forEach(x=>x.onclick=async()=>{ const tt=w.tastings.find(t=>t.id===x.dataset.tdel); if(tt&&await delTasting(w,tt)){ renderAll(); openDetail(w.id); } });
   if(!$('#dlgDetail').open) $('#dlgDetail').showModal();
 }
 
@@ -1129,6 +1286,8 @@ function openEdit(w,isNew=false){
   $('#catSection').hidden=!isNew; $('#catQ').value=''; $('#catRes').innerHTML=''; $('#catInfo').textContent='';
   if(isNew) loadCatalog().then(c=>{ $('#catSection').hidden=!(c.length||wines.length); $('#catInfo').textContent=c.length?`${c.length} Weine im Verzeichnis (Riem & Daepp, Cascina Principe - Vacca, Denner) plus deine eigenen.`:'Suche in deinen bisherigen Weinen.'; });
   $('#btnDelete').style.display=isNew?'none':'';
+  const hasP=!isNew&&Array.isArray(w.purchases)&&w.purchases.length; $('#pdLabel').style.display=hasP?'none':''; if(isNew) f.purchaseDate.value=today();
+  f.quantity.readOnly=false;
   $('#dlgEdit').showModal(); setTimeout(()=>f.name.focus(),50);
 }
 $('#editForm').onsubmit=async e=>{
@@ -1141,7 +1300,18 @@ $('#editForm').onsubmit=async e=>{
   if(w.vintage!=='') w.vintageNote='';
   if(w.drinkFrom===''&&w.drinkTo===''&&w.drinkWindowText) Object.assign(w,parseWindow(w.drinkWindowText));
   if(!w.name){ toast('Bitte einen Namen eingeben.'); return; }
-  await save(w); if(!wines.some(x=>x.id===w.id)) wines.push(w);
+  const isNewWine=!wines.some(x=>x.id===w.id);
+  if(isNewWine){
+    const pd=w.purchaseDate||today(); w.purchaseDate=pd; const p={date:pd,qty:w.quantity,price:w.price,currency:w.currency,dealer:w.dealer||(w.giftFrom?'Geschenk von '+w.giftFrom:'')};
+    const ex=wines.find(x=>normWine(x)===normWine(w)&&cellarOf(x)===w.cellar);
+    if(ex&&w.quantity>0&&await ask(`«${ex.name}${ex.vintage?' '+ex.vintage:''}» ist schon in deinem Keller (${ex.quantity} Fl.). Die ${w.quantity} ${w.quantity===1?'Flasche':'Flaschen'} als neuen Einkauf vom ${fmtDate(pd)} dazuzählen?`,'Dazuzählen')){
+      addPurchase(ex,p); if(num(ex.price)===''&&num(w.price)!==''){ ex.price=w.price; ex.currency=w.currency; } if(!ex.dealer&&w.dealer) ex.dealer=w.dealer;
+      if(!ex.photos.length&&w.photos.length) ex.photos=w.photos;
+      await save(ex); $('#dlgEdit').close(); renderAll(); openDetail(ex.id); toast(`Jetzt ${ex.quantity} Flaschen`); return;
+    }
+    w.purchases=w.quantity>0?[{id:uid(),...p}]:[];
+  }
+  await save(w); if(isNewWine) wines.push(w);
   $('#dlgEdit').close(); renderAll(); openDetail(w.id); toast('Gespeichert');
 };
 $('#btnDelete').onclick=async()=>{ if(!editing||!await ask(`„${editing.name}“ wirklich löschen? Fotos und Verkostungen gehen verloren.`)) return;
@@ -1177,14 +1347,44 @@ function renderHistory(){
   const q=$('#hq').value.trim().toLowerCase();
   const items=wines.flatMap(w=>w.tastings.map(t=>({w,t}))).filter(({w,t})=>(!cur||(t.people||[]).includes(cur))&&(!q||[w.name,w.producer,t.note,t.occasion,...(t.people||[])].join(' ').toLowerCase().includes(q)))
     .sort((a,b)=>String(b.t.date).localeCompare(a.t.date));
-  $('#historyList').innerHTML=items.length?items.map(({w,t})=>`<div class="item" data-id="${w.id}" style="cursor:pointer">
-    <div class="row" style="justify-content:space-between"><b>${esc(w.name)}${w.vintage?' '+w.vintage:''}</b><span class="muted">${fmtDate(t.date)}</span></div>
+  $('#historyList').innerHTML=items.length?items.map(({w,t})=>swipeRow(`<div class="item" data-id="${w.id}" style="cursor:pointer">
+    <div class="hrow"><b>${esc(w.name)}${w.vintage?' '+w.vintage:''}</b><span class="row" style="gap:6px;flex-wrap:nowrap"><span class="muted">${fmtDate(t.date)}</span><button class="btn small danger swbtn" data-hdel="${w.id}|${t.id}" aria-label="Löschen">${ic('trash')}</button></span></div>
     <div class="row" style="gap:12px;margin-top:4px">${t.rating?`<span class="stars">${stars(t.rating)}</span>`:''}${t.people&&t.people.length?`<span class="ico">${ic('users')}${esc(t.people.join(', '))}</span>`:''}${t.occasion?`<span class="muted ico">${ic('pin')}${esc(t.occasion)}</span>`:''}${t.bottles>1?`<span class="badge">${t.bottles} Fl.</span>`:''}${t.noDeduct?'<span class="badge">Notiz</span>':''}</div>
-    ${t.note?`<div style="margin-top:4px;white-space:pre-wrap">${esc(t.note)}</div>`:''}</div>`).join('')
+    ${t.note?`<div style="margin-top:4px;white-space:pre-wrap">${esc(t.note)}</div>`:''}</div>`,w.id+'|'+t.id)).join('')
     :'<div class="empty-state">Noch nichts getrunken. Öffne einen Wein und tippe auf «Flasche getrunken».</div>';
   $$('#historyList .item').forEach(el=>el.onclick=()=>openDetail(el.dataset.id));
+  const del=async key=>{ const [wid,tid]=key.split('|'); const w=wines.find(x=>x.id===wid); const tt=w&&w.tastings.find(t=>t.id===tid); if(tt&&await delTasting(w,tt)) renderAll(); };
+  bindSwipes($('#historyList'),del); $$('#historyList [data-hdel]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); del(b.dataset.hdel); });
+}
+async function delTasting(w,tt){
+  const n=+tt.bottles||1;
+  if(!await ask(`Eintrag «${w.name}» vom ${fmtDate(tt.date)} löschen?`+(tt.noDeduct?'':` ${n===1?'Die Flasche wird':`Die ${n} Flaschen werden`} wieder in den Keller zurückgelegt.`),'Löschen')) return false;
+  if(!tt.noDeduct) w.quantity=(+w.quantity||0)+n; w.tastings=w.tastings.filter(t=>t!==tt); await save(w); toast('Eintrag gelöscht'); return true;
 }
 $('#hq').oninput=renderHistory; $('#hPerson').onchange=renderHistory;
+
+/* ---------- Einkäufe ---------- */
+function renderBuys(){
+  const q=$('#bq').value.trim().toLowerCase(); const ysel=$('#bYear'); const cy=ysel.value;
+  const rows=scoped().flatMap(w=>purchasesOf(w).map(p=>({w,p})));
+  const years=[...new Set(rows.map(r=>String(r.p.date||'').slice(0,4)).filter(Boolean))].sort().reverse();
+  ysel.innerHTML='<option value="">Alle Jahre</option>'+years.map(y=>`<option ${y===cy?'selected':''}>${y}</option>`).join('');
+  const f=rows.filter(({w,p})=>(!cy||String(p.date||'').startsWith(cy))&&(!q||[w.name,w.producer,w.vintage,p.dealer].join(' ').toLowerCase().includes(q)));
+  const g=new Map(); f.forEach(r=>{ const k=r.p.date?r.p.date+'|'+(r.p.dealer||''):'|'; if(!g.has(k)) g.set(k,{date:r.p.date||'',dealer:r.p.dealer||'',rows:[]}); g.get(k).rows.push(r); });
+  const groups=[...g.values()].sort((a,b)=>(a.date?0:1)-(b.date?0:1)||String(b.date).localeCompare(a.date)||a.dealer.localeCompare(b.dealer,'de'));
+  const money=rs=>{ const m={}; rs.forEach(({p})=>{ if(num(p.price)!==''&&p.price>0){ const c=p.currency||'CHF'; m[c]=(m[c]||0)+p.price*(+p.qty||0); } }); return m; };
+  const mtxt=m=>Object.entries(m).sort((a,b)=>a[0]==='CHF'?-1:1).map(([c,v])=>fmtMoney(v,c)).join(' + ');
+  const chfOf=m=>(m.CHF||0)+(m.EUR||0)*eurRate();
+  const tb=f.reduce((s,r)=>s+(+r.p.qty||0),0), tm=money(f), nd=groups.filter(x=>x.date).length;
+  $('#buySum').innerHTML=`<div class="stat"><b>${nd}</b><span>Einkäufe${groups.length>nd?' mit Datum':''}</span></div><div class="stat"><b>${tb}</b><span>Flaschen</span></div><div class="stat"><b>${esc(fmtMoney(Math.round(chfOf(tm)),'CHF').replace('.00',''))}</b><span>Total${tm.EUR?' (EUR umgerechnet)':''}</span></div>`;
+  $('#buyList').innerHTML=groups.length?groups.map(gr=>{ const b=gr.rows.reduce((s,r)=>s+(+r.p.qty||0),0), m=money(gr.rows);
+    return `<div class="buy"><div class="bh"><b>${gr.date?fmtDate(gr.date):'Ohne Kaufdatum'}</b><b>${esc(mtxt(m)||'–')}</b></div><div class="bs">${esc([gr.dealer||(gr.date?'Händler nicht erfasst':''),`${b} ${b===1?'Flasche':'Flaschen'}`,`${gr.rows.length} ${gr.rows.length===1?'Wein':'Weine'}`].filter(Boolean).join(' · '))}${gr.date?'':'<br>Startbestand: Weine, die ohne Kaufdatum erfasst wurden. Du kannst das Datum im Wein unter «Einkäufe» nachtragen.'}</div>
+      ${gr.rows.sort((a,c)=>a.w.name.localeCompare(c.w.name,'de')).map(({w,p})=>`<div class="bl" data-id="${w.id}"><span class="q">${p.qty}×</span><span>${esc(w.name)}${w.vintage?' '+esc(w.vintage):''}</span><span class="pr">${num(p.price)!==''&&p.price>0?'à '+esc(fmtMoney(p.price,p.currency)):''}</span></div>`).join('')}</div>`; }).join('')
+    :'<div class="empty-state">Noch keine Einkäufe erfasst. Beim Hinzufügen eines Weins wird das Kaufdatum gespeichert, weitere Flaschen erfasst du im Wein mit «Nachkaufen».</div>';
+  $$('#buyList .bl').forEach(el=>el.onclick=()=>openDetail(el.dataset.id));
+}
+$('#groupVint').onchange=e=>{ groupVint(e.target.checked); renderList(); };
+$('#bq').oninput=renderBuys; $('#bYear').onchange=renderBuys;
 
 /* ---------- Statistik ---------- */
 function bars(el,entries){
@@ -1218,7 +1418,7 @@ function exportList(){
 const stamp=()=>today();
 async function exportXlsx(){
   const list=exportList(); if(!list.length) return toast('Keine Weine zum Exportieren.');
-  const aoa=[["Zaddy's Weinkeller – Bestand per "+fmtDate(today())],[],EXPORT_COLS.map(c=>c[0]),...list.map(w=>EXPORT_COLS.map(c=>c[1](w)??''))];
+  const aoa=[[appName()+" – Bestand per "+fmtDate(today())],[],EXPORT_COLS.map(c=>c[0]),...list.map(w=>EXPORT_COLS.map(c=>c[1](w)??''))];
   const ws=XLSX.utils.aoa_to_sheet(aoa);
   const first=4,last=3+list.length, L=XLSX.utils.encode_col;
   const ci=n=>EXPORT_COLS.findIndex(c=>c[0]===n);
@@ -1366,7 +1566,7 @@ async function doImport(mode){
   const byKey=new Map(wines.map(w=>[wineKey(w),w]));
   const toSave=[];
   for(const w of pendingImport){ const ex=byKey.get(wineKey(w));
-    if(ex){ if(mode==='addqty'){ ex.quantity=(+ex.quantity||0)+(+w.quantity||0); ['purchaseDate','price','dealer'].forEach(k=>{ if(w[k]!==''&&w[k]!=null) ex[k]=w[k]; }); toSave.push(ex); updated++; } else if(mode==='update'){ const keep={id:ex.id,photos:ex.photos,tastings:ex.tastings,createdAt:ex.createdAt,rating:ex.rating||w.rating,location:ex.location||w.location,purchaseDate:ex.purchaseDate||w.purchaseDate}; Object.assign(ex,w,keep); ex.updatedAt=new Date().toISOString(); toSave.push(ex); updated++; } continue; }
+    if(ex){ if(mode==='addqty'){ addPurchase(ex,{date:w.purchaseDate||today(),qty:+w.quantity||0,price:w.price,currency:w.currency,dealer:w.dealer||''}); ['purchaseDate','price','dealer'].forEach(k=>{ if(w[k]!==''&&w[k]!=null) ex[k]=w[k]; }); toSave.push(ex); updated++; } else if(mode==='update'){ const keep={id:ex.id,photos:ex.photos,tastings:ex.tastings,createdAt:ex.createdAt,rating:ex.rating||w.rating,location:ex.location||w.location,purchaseDate:ex.purchaseDate||w.purchaseDate}; Object.assign(ex,w,keep); ex.updatedAt=new Date().toISOString(); toSave.push(ex); updated++; } continue; }
     wines.push(w); byKey.set(wineKey(w),w); toSave.push(w); added++; }
   await DB.putMany(toSave);
   $(pendingTarget).innerHTML=`<p class="hint">${ic('check')} ${added} Weine hinzugefügt${updated?`, ${updated} aktualisiert`:''}.</p>`; pendingImport=null;
@@ -1532,7 +1732,7 @@ function renderDatalists(){
 function switchView(v){ state.view=v; $$('.view').forEach(s=>s.classList.toggle('on',s.id==='view-'+v)); $$('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.view===v));
   $('#fab').style.display=v==='cellar'?'':'none'; renderAll(); window.scrollTo(0,0); }
 $$('nav.tabs button').forEach(b=>b.onclick=()=>switchView(b.dataset.view));
-function renderAll(){ renderDatalists(); renderTitle(); if(state.view==='data') renderProfile(); if(state.view==='cellar') renderList(); if(state.view==='history'){ if(state.hseg==='stats') renderStatsView(); else renderHistory(); } if(state.view==='know'){ if(state.seg==='dir') loadCatalog().then(renderDir); else if(state.seg==='age') renderAge(); else renderKnow(); } if(state.view==='data') renderBackupInfo(); }
+function renderAll(){ renderDatalists(); renderTitle(); if(state.view==='data') renderProfile(); if(state.view==='cellar') renderList(); if(state.view==='history'){ if(state.hseg==='stats') renderStatsView(); else if(state.hseg==='buy') renderBuys(); else renderHistory(); } if(state.view==='know'){ if(state.seg==='dir') loadCatalog().then(renderDir); else if(state.seg==='age') renderAge(); else renderKnow(); } if(state.view==='data') renderBackupInfo(); }
 $('#q').oninput=e=>{state.q=e.target.value; renderList();};
 $('#kq').oninput=e=>{state.kq=e.target.value; renderKnow();};
 $('#fCountry').onchange=e=>{state.country=e.target.value; renderList();};
@@ -1559,7 +1759,7 @@ async function startLocal(note){
   wines=(await DB.all()).map(w=>makeWine(w));
   if(!wines.length && SEED.length && !(await DB.getMeta('seeded'))){ wines=SEED.map(s=>makeWine(s)); await DB.putMany(wines); await DB.setMeta('seeded',true); setTimeout(()=>toast(`Deine Liste mit ${wines.length} Weinen wurde geladen.`),300); }
   if(navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(()=>{});
-  await loadProfile(); await applyPatch();
+  await loadProfile(); await applyPatch(); fetchEur();
   if(PWA){ CUTOUT_OK=true; setSync(ic('phone')+' Auf diesem Gerät','Deine Daten liegen nur auf diesem Gerät. Erstelle regelmässig eine Sicherung (Import/Export).'); }
   else setSync(ic('phone')+' Nur dieses Gerät','Daten liegen nur in diesem Browser. Für den Abgleich zwischen Geräten die Online-Version in claude.ai nutzen.');
   if(note) $('#banner').innerHTML=`<div class="banner">${note}</div>`;
