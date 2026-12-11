@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#f3f1ed">
 <script>(function(){try{var t=localStorage.getItem('wk_theme')||'auto';var d=t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';}catch(e){}})();</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; manifest-src 'self' blob: data:; connect-src 'self' data: blob: https://api.frankfurter.dev https://api.frankfurter.app; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Weinkeller">
@@ -266,6 +267,17 @@ table.preview th,table.preview td{border-bottom:.5px solid var(--line);padding:5
 #appSection ol li{margin-bottom:6px}
 #appSection ol .btn.small{margin-left:4px;vertical-align:middle}
 #appLink{word-break:break-all}
+.checks{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;margin:0 2px 4px}
+.checks label{display:inline-flex;align-items:center;gap:8px;margin:0;font-size:13.5px;color:var(--muted);cursor:pointer;white-space:nowrap}
+.checks input{margin:0;width:18px;height:18px;flex:none;accent-color:var(--accent,var(--ink))}
+details.fold>summary{list-style:none;display:flex;align-items:center;gap:12px;cursor:pointer;margin:-2px 0}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary img{width:44px;height:44px;border-radius:10px;box-shadow:var(--shadow);flex:none}
+details.fold>summary span{flex:1;display:flex;flex-direction:column;min-width:0}
+details.fold>summary small{color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+details.fold>summary svg{width:18px;height:18px;color:var(--muted);transform:rotate(180deg);transition:transform .2s}
+details.fold[open]>summary svg{transform:rotate(-90deg)}
+details.fold[open]>summary{margin-bottom:12px}
 </style>
 </head>
 <body>
@@ -308,10 +320,11 @@ table.preview th,table.preview td{border-bottom:.5px solid var(--line);padding:5
       </select>
     </div>
     <div class="chips" id="typeChips"></div>
-    <div class="row" style="margin:-2px 0 10px">
-      <label class="hint"><input type="checkbox" id="showEmpty"> Ausgetrunkene Weine anzeigen</label> <label class="hint" style="margin-left:14px"><input type="checkbox" id="groupVint"> Jahrgänge zusammenfassen</label>
-      <span class="hint" id="resultInfo" style="margin-left:auto"></span>
+    <div class="checks">
+      <label><input type="checkbox" id="showEmpty"><span>Ausgetrunkene anzeigen</span></label>
+      <label><input type="checkbox" id="groupVint"><span>Jahrgänge zusammenfassen</span></label>
     </div>
+    <div class="hint" id="resultInfo" style="text-align:right;margin:0 2px 8px"></div>
     <div class="list" id="list"></div>
   </section>
 
@@ -374,7 +387,7 @@ table.preview th,table.preview td{border-bottom:.5px solid var(--line);padding:5
       <button class="btn" id="btnAddCellar" style="margin-top:8px"><i data-i="plus"></i>Keller hinzufügen</button>
     </div>
     <div class="section" id="appSection">
-      <h3>App auf dem Home-Bildschirm</h3>
+      <details class="fold" id="appFold"><summary><img id="appMini" alt=""><span><b>App-Name und Symbol</b><small id="appMiniName"></small></span><i data-i="chevron"></i></summary>
       <div class="appico"><img id="appPrev" alt="App-Symbol"><div><b id="appPrevName"></b><div class="hint" style="margin:2px 0 0">So erscheint die App, wenn du sie neu zum Home-Bildschirm hinzufügst.</div></div></div>
       <label class="f">Name der App<input id="appName" placeholder="wie der Kellername" maxlength="30"></label>
       <div class="f lab" style="margin-top:12px">Hintergrund<div class="swatches" id="appCol"></div></div>
@@ -394,6 +407,7 @@ table.preview th,table.preview td{border-bottom:.5px solid var(--line);padding:5
           <li>Prüfen, ob alle Weine da sind, und erst dann die alte App vom Home-Bildschirm entfernen.</li>
         </ol>
         <p class="hint">Andere Personen öffnen einfach die gleiche Adresse in Safari, geben ihrem Keller einen Namen, wählen ein Symbol und fügen die App hinzu. Sie sehen nur ihre eigenen Weine.</p>
+      </details>
       </details>
     </div>
     <div class="section">
@@ -1005,7 +1019,7 @@ function renderAppIcon(){
   $('#appLabRow').style.display=o.lab==='none'?'none':''; $('#appLabTxt').closest('label').style.display=o.lab==='custom'?'':'none';
   if(document.activeElement!==$('#appLabTxt')) $('#appLabTxt').value=o.labTxt; $('#appFont').value=o.font;
   const u=appUrl(); $('#appLink').href=u; $('#appLink').textContent=u.replace(/^https?:\/\//,'');
-  $('#appPrevName').textContent=appName(); appIconPng(180).then(u=>{ $('#appPrev').src=u; });
+  $('#appPrevName').textContent=appName(); $('#appMiniName').textContent=appName(); appIconPng(180).then(u=>{ $('#appPrev').src=u; $('#appMini').src=u; });
 }
 $('#appName').onchange=e=>{ setApp('name',e.target.value.trim()); toast('App-Name gespeichert'); };
 $('#appLabTxt').oninput=e=>{ appCfg({...appCfg(),labTxt:e.target.value}); appIconPng(180).then(u=>{ $('#appPrev').src=u; }); };
