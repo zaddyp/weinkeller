@@ -1,5 +1,5 @@
 // Offline-Cache für Mein Weinkeller. Bei jeder neuen Version VERSION erhöhen.
-const VERSION='wk-14';
+const VERSION='wk-15';
 const CORE=['./','index.html','manifest.webmanifest','catalog.json','icons/icon-180.png','icons/icon-192.png','icons/icon-512.png',
   'lib/xlsx.full.min.js','lib/jspdf.umd.min.js','lib/jspdf.plugin.autotable.min.js'];
 self.addEventListener('install',e=>{ e.waitUntil(caches.open(VERSION).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())); });
