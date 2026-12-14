@@ -126,4 +126,4 @@ Dieser Abschnitt gilt, wenn das Verzeichnis aus einem GitHub-Issue (Vorlage «Ne
    - Eintrag in `catalog_meta.json` unter `sources` mit `"auto": false`, `count`, `updated`, `ok`.
    - `SRC_LABEL` in der App muss nicht geändert werden: Fehlt dort ein Eintrag, zeigt die App den Namen aus `source`.
 4. **Prüfen**: JSON gültig, keine doppelten ids, Preise/Jahrgänge plausibel, Schweizer Schreibweise («ss»).
-5. **Pull Request** auf einem neuen Branch öffnen (`gh pr create`), mit «Refs #<Nr>» in der Beschreibung, Anzahl Weine und Quelle. Der Besitzer prüft und merged; das Merge ist die endgültige Freigabe. Danach im Issue kommentieren, dass der Pull Request bereitsteht.
+5. **Kein commit, kein push.** Nur `catalog.json`, `catalog_meta.json` und `cat/` ändern und eine kurze Zusammenfassung nach `/tmp/zusammenfassung.md` schreiben. Der Workflow prüft die Dateien, committet auf `main`, kommentiert und schliesst das Issue.

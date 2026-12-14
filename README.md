@@ -10,19 +10,16 @@ Das Freistellen von Flaschenfotos nutzt [@imgly/background-removal](https://gith
 
 ## Neues Weinverzeichnis anfragen
 
-In der App: Profil → Weinverzeichnis → «Neues Verzeichnis anfragen». Die App sendet nichts selbst. Die Person wählt:
-
-- **Über GitHub senden** öffnet ein vorausgefülltes Issue (Vorlage `.github/ISSUE_TEMPLATE/verzeichnis-anfrage.yml`). Dafür braucht sie ein kostenloses GitHub-Konto.
-- **Als Text teilen** teilt den Text (Teilen-Menü) oder kopiert ihn in die Zwischenablage, damit er per Nachricht an den Betreiber geht.
+In der App: Profil → Weinverzeichnis → «Neues Verzeichnis anfragen». Die Person gibt Verzeichnis (Name, Website/Adresse, Bemerkung) sowie Vor-/Nachname und E-Mail an. **Per E-Mail senden** öffnet ihr Mailprogramm mit einer fertigen Mail an die Weinkeller-Adresse (`CONTACT.mail` in der App). Name und E-Mail gehen nur an den Betreiber; App und GitHub speichern sie nicht. Ohne eingetragene Adresse wird der Text geteilt oder kopiert.
 
 Ablauf (`.github/workflows/verzeichnis-anfrage.yml`):
 
-1. Neues Issue mit Label `verzeichnis-anfrage`: Prüfung (GitHub-Konto mindestens 7 Tage alt, höchstens 3 offene Anfragen pro Person, Website oder Adresse vorhanden, Duplikat-Prüfung gegen `catalog.json`). Bei Erfolg Kommentar und Label `wartet-auf-freigabe`, sonst Kommentar und Issue schliessen. Bei Duplikat-Verdacht zusätzlich Label `duplikat-verdacht`.
-2. Der Besitzer setzt das Label `freigegeben` (nur dessen Label löst die Erstellung aus). Dann erstellt `anthropics/claude-code-action@v1` nach `docs/verzeichnis-erstellen.md` das Verzeichnis (`catalog.json`, `cat/`, `catalog_meta.json` mit `auto: false`) und öffnet einen Pull Request.
-3. Der Besitzer prüft und merged den Pull Request. Das ist die endgültige Freigabe.
+1. Die Mail enthält einen Link «Prüfung starten». Der Besitzer tippt ihn an und eröffnet damit ein vorausgefülltes Issue (nur Verzeichnisangaben, keine Personendaten).
+2. Automatische Prüfung (Pflichtfelder, Duplikate) und danach eine günstige **Vorprüfung mit Claude Haiku** (Zugang, robots.txt, Bot-Schutz, Anzahl Weine, Aufwand, Kostenschätzung) als Kommentar. Das Label `pruefen` startet sie erneut.
+3. Der Besitzer setzt das Label `freigegeben`. Claude Sonnet erstellt das Verzeichnis nach `docs/verzeichnis-erstellen.md`. Der Workflow prüft die Dateien (nur `catalog.json`, `catalog_meta.json`, `cat/`, gültiges JSON), committet auf `main`, kommentiert und schliesst das Issue. GitHub benachrichtigt den Besitzer per Mail.
+4. Der Besitzer antwortet der anfragenden Person auf ihre ursprüngliche Mail.
 
 Einrichtung:
 
-- Labels anlegen: `verzeichnis-anfrage`, `wartet-auf-freigabe`, `freigegeben`, `duplikat-verdacht`.
-- Secret (Settings → Secrets and variables → Actions) `ANTHROPIC_API_KEY` oder `CLAUDE_CODE_OAUTH_TOKEN` (z. B. mit `claude setup-token`). Ohne Secret kommentiert der Workflow «Automatische Erstellung nicht eingerichtet» und der Besitzer erstellt das Verzeichnis manuell.
-- Settings → Actions → General → Workflow permissions: «Read and write permissions» und «Allow GitHub Actions to create and approve pull requests» aktivieren.
+- Secret (Settings → Secrets and variables → Actions) `CLAUDE_CODE_OAUTH_TOKEN` (Claude-Abo, mit `claude setup-token`) oder `ANTHROPIC_API_KEY` (Claude Console, Prepaid-Guthaben). Ohne Secret kommentiert der Workflow, dass die Automatik nicht eingerichtet ist.
+- Settings → Actions → General → Workflow permissions: «Read and write permissions».
