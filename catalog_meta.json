@@ -15,9 +15,7 @@
   "Lidl": {
    "updated": "2026-12-11",
    "count": 23,
-   "ok": false,
-   "auto": true,
-   "error": "giving up on https://www.lidl.ch/q/api/category/wein-bier-spirituosen/h10096268?locale=de_CH&assortment=CH&version=2.1.0&offset=0&fetchsize=1000"
+   "auto": false
   },
   "Riem & Daepp": {
    "updated": "2026-12-14T09:47:51Z",

@@ -55,8 +55,9 @@ COMPLETE_RATIO = 0.70
 STATIC_DEFAULT_UPDATED = "2026-12-11"
 MAX_NEW_PAGES = 700           # cap of new product pages per source and run
 MAX_VERIFY = 400              # max. product pages to check before removing Mövenpick entries
-AUTO_SOURCES = ["Denner", "Mövenpick Wein", "Lidl", "Riem & Daepp"]
-STATIC_SOURCES = ["Aldi", "Cascina Principe", "Cascina Cerutti"]
+# Lidl: API antwortet aus GitHub Actions mit HTTP 401 (Bot-Schutz) -> seit 2.1.0 manuell gepflegt.
+AUTO_SOURCES = ["Denner", "Mövenpick Wein", "Riem & Daepp"]
+STATIC_SOURCES = ["Lidl", "Aldi", "Cascina Principe", "Cascina Cerutti"]
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -1071,7 +1072,7 @@ def aktionen_only(root):
     items = [dict(x, source='Denner') for x in (raw.get('items') or []) if x.get('source') in (None, '', 'Denner')]
     others = [x for x in (head.get('items') or []) if x.get('source') not in (None, '', 'Denner')
               and x.get('id') in final_ids and (not x.get('validTo') or x['validTo'] >= today)]
-    new = dict(raw, items=items + others, source='Denner, Mövenpick, Lidl, Riem & Daepp')
+    new = dict(raw, items=items + others, source='Denner, Mövenpick, Riem & Daepp')
     if head and without(head, 'updated') == without(new, 'updated'):
         new['updated'] = head.get('updated', new.get('updated'))
     text = dump_pretty(new)
@@ -1197,7 +1198,7 @@ def main(argv):
         promo_items += items
     new_ak = {
         'updated': now_iso(),
-        'source': 'Denner, Mövenpick, Lidl, Riem & Daepp',
+        'source': 'Denner, Mövenpick, Riem & Daepp',
         'items': promo_items,
         'prices': aktionen_raw.get('prices') or {},
         'range': aktionen_raw.get('range') or [],
