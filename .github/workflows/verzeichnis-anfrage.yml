@@ -188,6 +188,10 @@ jobs:
         if: env.HAS_KEY == 'true'
         run: |
           set -e
+          # Die Claude-Action widerruft ihr App-Token am Ende; für den Push wieder das Workflow-Token verwenden.
+          git config --local --unset-all http.https://github.com/.extraheader || true
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          git status --short | head -50
           bad=$(git status --porcelain | awk '{print $2}' | grep -v -E '^(catalog\.json|catalog_meta\.json|cat/)' || true)
           if [ -n "$bad" ]; then git checkout -- . ; git clean -fdq -- . ; gh issue comment "$ISSUE" --body "Abgebrochen: unerwartete Dateien wurden verändert. Bitte im Chat weitergeben."; exit 1; fi
           if git diff --quiet -- catalog.json; then
