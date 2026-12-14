@@ -1,14 +1,14 @@
 {
  "sources": {
   "Denner": {
-   "updated": "2026-12-11T14:53:24Z",
-   "count": 570,
+   "updated": "2026-12-14T09:41:07Z",
+   "count": 564,
    "ok": true,
    "auto": true
   },
   "Mövenpick Wein": {
-   "updated": "2026-12-11T14:56:07Z",
-   "count": 2257,
+   "updated": "2026-12-14T09:45:37Z",
+   "count": 2258,
    "ok": true,
    "auto": true
   },
@@ -20,7 +20,7 @@
    "error": "giving up on https://www.lidl.ch/q/api/category/wein-bier-spirituosen/h10096268?locale=de_CH&assortment=CH&version=2.1.0&offset=0&fetchsize=1000"
   },
   "Riem & Daepp": {
-   "updated": "2026-12-11T14:58:21Z",
+   "updated": "2026-12-14T09:47:51Z",
    "count": 185,
    "ok": true,
    "auto": true

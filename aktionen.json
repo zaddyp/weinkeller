@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T14:58:21Z",
+ "updated": "2026-12-14T09:47:54Z",
  "source": "Denner, Mövenpick, Lidl, Riem & Daepp",
  "items": [
   {
@@ -64,19 +64,6 @@
    "validTo": "2026-12-16",
    "volume": 0.75,
    "url": "https://www.denner.ch/de/weinshop/epicuro-rosato-puglia-igp~p1027246",
-   "channel": "both",
-   "source": "Denner"
-  },
-  {
-   "id": "dn-1027262",
-   "name": "Edizione Cinque Autoctoni Vino da Tavola",
-   "price": 15.95,
-   "regularPrice": 27.95,
-   "discount": 42,
-   "validFrom": "2026-12-10",
-   "validTo": "2026-12-13",
-   "volume": 0.75,
-   "url": "https://www.denner.ch/de/weinshop/edizione-cinque-autoctoni-vino-da-tavola~p1027262",
    "channel": "both",
    "source": "Denner"
   },
@@ -207,7 +194,7 @@
    "validTo": "2026-12-16",
    "volume": 0.7,
    "url": "https://www.denner.ch/de/weinshop/l-abeille-aigle-aoc-chablais~p1026508",
-   "channel": "both",
+   "channel": "stores",
    "source": "Denner"
   },
   {
@@ -624,6 +611,19 @@
    "validTo": "",
    "volume": 0.75,
    "url": "https://www.moevenpick-wein.com/de/2010-clos-du-marquis-st-julien-aoc.html",
+   "channel": "online"
+  },
+  {
+   "id": "mp-0884619",
+   "source": "Mövenpick Wein",
+   "name": "2019 Bicento Irpinia Campi Taurasini DOP",
+   "price": 25.0,
+   "regularPrice": 39.8,
+   "discount": 37,
+   "validFrom": "",
+   "validTo": "",
+   "volume": 0.75,
+   "url": "https://www.moevenpick-wein.com/de/2019-bicento-irpinia-campi-taurasini-dop-nativ.html",
    "channel": "online"
   },
   {
@@ -2408,19 +2408,6 @@
    "channel": "online"
   },
   {
-   "id": "mp-0773920",
-   "source": "Mövenpick Wein",
-   "name": "2020 Macán Rioja DOCa Bodegas",
-   "price": 69.9,
-   "regularPrice": 89.0,
-   "discount": 21,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2020-macan-rioja-doca-bodegas-benjamin-de-rothschild-vega-sicilia.html",
-   "channel": "online"
-  },
-  {
    "id": "mp-0328321",
    "source": "Mövenpick Wein",
    "name": "2021 Castelgiocondo Brunello di Montalcino DOCG Tenuta di Castelgiocondo",
@@ -3149,19 +3136,6 @@
    "channel": "online"
   },
   {
-   "id": "mp-0863021",
-   "source": "Mövenpick Wein",
-   "name": "2021 Sondraia Bolgheri Superiore DOC Marilisa Allegrini",
-   "price": 54.4,
-   "regularPrice": 68.0,
-   "discount": 20,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2021-sondraia-bolgheri-superiore-doc-marilisa-allegrini-poggio-al-tesoro.html",
-   "channel": "online"
-  },
-  {
    "id": "mp-0694821",
    "source": "Mövenpick Wein",
    "name": "2021 Torre Albéniz Reserva Ribera del Duero DO Bodegas Peñalba Lopez (Biodynamisch)",
@@ -3211,6 +3185,19 @@
    "validTo": "",
    "volume": 0.75,
    "url": "https://www.moevenpick-wein.com/de/2022-cabernet-sauvignon-california-hess-select-winery.html",
+   "channel": "online"
+  },
+  {
+   "id": "mp-0591322",
+   "source": "Mövenpick Wein",
+   "name": "2022 Cabreo Il Borgo 40 Vendemmie Rosso Toscana IGT Tenute del Cabreo",
+   "price": 36.8,
+   "regularPrice": 46.0,
+   "discount": 20,
+   "validFrom": "",
+   "validTo": "",
+   "volume": 0.75,
+   "url": "https://www.moevenpick-wein.com/de/2022-cabreo-il-borgo-40-vendemmie-rosso-toscana-igt-tenute-del-cabreo-tenute-ambrogio-giovanni-folonari.html",
    "channel": "online"
   },
   {
@@ -3562,19 +3549,6 @@
    "validTo": "",
    "volume": 0.75,
    "url": "https://www.moevenpick-wein.com/de/2024-big-john-white-burgenland-scheiblhofer-the-wine.html",
-   "channel": "online"
-  },
-  {
-   "id": "mp-1057524",
-   "source": "Mövenpick Wein",
-   "name": "2024 Campo al Mare Bolgheri DOC Tenuta Campo al Mare",
-   "price": 19.9,
-   "regularPrice": 25.0,
-   "discount": 20,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2024-campo-al-mare-bolgheri-doc-tenuta-campo-al-mare-tenute-ambrogio-giovanni-folonari.html",
    "channel": "online"
   },
   {
@@ -4956,19 +4930,6 @@
    "channel": "online"
   },
   {
-   "id": "mp-0372718",
-   "source": "Mövenpick Wein",
-   "name": "2018 Château Cambon la Pelouse Cru Bourgeois Haut-Médoc AOC",
-   "price": 19.8,
-   "regularPrice": 22.5,
-   "discount": 12,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2018-chateau-cambon-la-pelouse-cru-bourgeois-haut-medoc-aoc.html",
-   "channel": "online"
-  },
-  {
    "id": "mp-0862020",
    "source": "Mövenpick Wein",
    "name": "2020 Amarone Valpolicella Classico DOCG",
@@ -5135,6 +5096,19 @@
    "validTo": "",
    "volume": 0.75,
    "url": "https://www.moevenpick-wein.com/de/2021-champagne-brut-1er-cru-special-club-hebrart.html",
+   "channel": "online"
+  },
+  {
+   "id": "mp-1294521",
+   "source": "Mövenpick Wein",
+   "name": "2021 Franciacorta DOCG Satèn Brut",
+   "price": 48.9,
+   "regularPrice": 55.0,
+   "discount": 11,
+   "validFrom": "",
+   "validTo": "",
+   "volume": 0.75,
+   "url": "https://www.moevenpick-wein.com/de/2021-franciacorta-docg-saten-brut-bellavista.html",
    "channel": "online"
   },
   {
@@ -5502,19 +5476,6 @@
    "channel": "online"
   },
   {
-   "id": "mp-0635521",
-   "source": "Mövenpick Wein",
-   "name": "2021 Giusto di Notri Rosso Toscana IGT Azienda Agricola Tua Rita",
-   "price": 69.0,
-   "regularPrice": 75.0,
-   "discount": 8,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2021-giusto-di-notri-rosso-toscana-igt-azienda-agricola-tua-rita.html",
-   "channel": "online"
-  },
-  {
    "id": "mp-1416221",
    "source": "Mövenpick Wein",
    "name": "2021 Viña Alberdi Reserva Rioja DOCa Bodegas La Rioja Alta",
@@ -5564,19 +5525,6 @@
    "validTo": "",
    "volume": 0.75,
    "url": "https://www.moevenpick-wein.com/de/2018-chateau-valandraud-1er-grand-cru-classe-b-st-emilion-aoc.html",
-   "channel": "online"
-  },
-  {
-   "id": "mp-0556721",
-   "source": "Mövenpick Wein",
-   "name": "2021 Guado al Tasso Bolgheri DOC Superiore Marchesi Antinori",
-   "price": 125.0,
-   "regularPrice": 135.0,
-   "discount": 7,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2021-guado-al-tasso-bolgheri-doc-superiore-marchesi-antinori.html",
    "channel": "online"
   },
   {
@@ -5851,7 +5799,6 @@
   "dn-1026498": 9.95,
   "dn-1026502": 13.95,
   "dn-1026507": 16.65,
-  "dn-1026508": 12.95,
   "dn-1026510": 22.4,
   "dn-1026514": 14.95,
   "dn-1026524": 15.95,
@@ -5899,7 +5846,6 @@
   "dn-1026707": 9.95,
   "dn-1026709": 4.3,
   "dn-1026710": 9.5,
-  "dn-1026712": 2.95,
   "dn-1026713": 3.15,
   "dn-1026714": 3.5,
   "dn-1026715": 3.95,
@@ -5908,7 +5854,6 @@
   "dn-1026719": 5.3,
   "dn-1026723": 5.25,
   "dn-1026738": 5.5,
-  "dn-1026742": 12.5,
   "dn-1026743": 9.95,
   "dn-1026744": 3.6,
   "dn-1026746": 21.5,
@@ -5959,7 +5904,6 @@
   "dn-1026927": 7.95,
   "dn-1026929": 9.95,
   "dn-1026931": 12.95,
-  "dn-1026932": 3.55,
   "dn-1026934": 4.95,
   "dn-1026935": 25.95,
   "dn-1026941": 7.9,
@@ -6036,7 +5980,6 @@
   "dn-1027257": 19.8,
   "dn-1027258": 2.3,
   "dn-1027259": 5.95,
-  "dn-1027262": 27.95,
   "dn-1027263": 2.45,
   "dn-1027267": 15.95,
   "dn-1027268": 4.55,
@@ -6092,7 +6035,6 @@
   "dn-1028063": 3.8,
   "dn-1028064": 6.95,
   "dn-1028066": 11.95,
-  "dn-1028075": 15.95,
   "dn-1028077": 13.75,
   "dn-1028080": 9.95,
   "dn-1028094": 14.95,
@@ -6285,7 +6227,6 @@
   "dn-1035262": 35.95,
   "dn-1035263": 27.95,
   "dn-1035264": 25.95,
-  "dn-1035265": 29.45,
   "dn-1035267": 39.95,
   "dn-1035268": 36.45,
   "dn-1035269": 34.95,
@@ -6362,7 +6303,6 @@
   "dn-1103401": 25.95,
   "dn-1103404": 29.95,
   "dn-1103405": 54.95,
-  "dn-1103406": 61.95,
   "dn-1103409": 22.95,
   "dn-1103411": 31.95,
   "dn-1103416": 29.95,
@@ -6386,6 +6326,7 @@
   "dn-1116336": 49.9,
   "dn-1118197": 19.95,
   "dn-1121290": 17.95,
+  "dn-1121726": 14.45,
   "dn-1122950": 15.95,
   "dn-1123198": 12.95,
   "dn-1123437": 18.9,
@@ -6817,16 +6758,6 @@
    "url": "https://www.denner.ch/de/weinshop/bio-chateau-gruaud-larose-saint-julien-aoc~p1035242"
   },
   {
-   "id": "dn-1031861",
-   "name": "Bio Château Haut-Bages Libéral Pauillac AOC",
-   "type": "rosso",
-   "country": "Frankreich",
-   "region": "Bordeaux",
-   "volume": 0.75,
-   "price": 42.95,
-   "url": "https://www.denner.ch/de/weinshop/bio-chateau-haut-bages-liberal-pauillac-aoc~p1031861"
-  },
-  {
    "id": "dn-1103416",
    "name": "Bio Château Haut-Bages Libéral Pauillac AOC",
    "type": "rosso",
@@ -6835,6 +6766,16 @@
    "volume": 0.75,
    "price": 29.95,
    "url": "https://www.denner.ch/de/weinshop/bio-chateau-haut-bages-liberal-pauillac-aoc~p1103416"
+  },
+  {
+   "id": "dn-1031861",
+   "name": "Bio Château Haut-Bages Libéral Pauillac AOC",
+   "type": "rosso",
+   "country": "Frankreich",
+   "region": "Bordeaux",
+   "volume": 0.75,
+   "price": 42.95,
+   "url": "https://www.denner.ch/de/weinshop/bio-chateau-haut-bages-liberal-pauillac-aoc~p1031861"
   },
   {
    "id": "dn-1035286",
@@ -6897,16 +6838,6 @@
    "url": "https://www.denner.ch/de/weinshop/bio-chateau-palmer-margaux-aoc~p1031830"
   },
   {
-   "id": "dn-1030068",
-   "name": "Bio Château Pontet-Canet Pauillac AOC",
-   "type": "rosso",
-   "country": "Frankreich",
-   "region": "Bordeaux",
-   "volume": 0.75,
-   "price": 96.95,
-   "url": "https://www.denner.ch/de/weinshop/bio-chateau-pontet-canet-pauillac-aoc~p1030068"
-  },
-  {
    "id": "dn-1031858",
    "name": "Bio Château Pontet-Canet Pauillac AOC",
    "type": "rosso",
@@ -6927,14 +6858,14 @@
    "url": "https://www.denner.ch/de/weinshop/bio-chateau-pontet-canet-pauillac-aoc~p1035283"
   },
   {
-   "id": "dn-1031875",
-   "name": "Bio Château Péby Faugères Saint-Emilion Grand Cru classé AOC",
+   "id": "dn-1030068",
+   "name": "Bio Château Pontet-Canet Pauillac AOC",
    "type": "rosso",
    "country": "Frankreich",
    "region": "Bordeaux",
    "volume": 0.75,
-   "price": 147.95,
-   "url": "https://www.denner.ch/de/weinshop/bio-chateau-peby-faugeres-saint-emilion-grand-cru-classe-aoc~p1031875"
+   "price": 96.95,
+   "url": "https://www.denner.ch/de/weinshop/bio-chateau-pontet-canet-pauillac-aoc~p1030068"
   },
   {
    "id": "dn-1035298",
@@ -6945,6 +6876,16 @@
    "volume": 0.75,
    "price": 110.0,
    "url": "https://www.denner.ch/de/weinshop/bio-chateau-peby-faugeres-saint-emilion-grand-cru-classe-aoc~p1035298"
+  },
+  {
+   "id": "dn-1031875",
+   "name": "Bio Château Péby Faugères Saint-Emilion Grand Cru classé AOC",
+   "type": "rosso",
+   "country": "Frankreich",
+   "region": "Bordeaux",
+   "volume": 0.75,
+   "price": 147.95,
+   "url": "https://www.denner.ch/de/weinshop/bio-chateau-peby-faugeres-saint-emilion-grand-cru-classe-aoc~p1031875"
   },
   {
    "id": "dn-1035233",
@@ -6987,16 +6928,6 @@
    "url": "https://www.denner.ch/de/weinshop/bio-chateau-smith-haut-lafitte-rouge-pessac-leognan-aoc~p1029985"
   },
   {
-   "id": "dn-1035260",
-   "name": "Bio Château Smith Haut-Lafitte Rouge Pessac-Léognan AOC",
-   "type": "rosso",
-   "country": "Frankreich",
-   "region": "Bordeaux",
-   "volume": 0.75,
-   "price": 113.95,
-   "url": "https://www.denner.ch/de/weinshop/bio-chateau-smith-haut-lafitte-rouge-pessac-leognan-aoc~p1035260"
-  },
-  {
    "id": "dn-1031836",
    "name": "Bio Château Smith Haut-Lafitte Rouge Pessac-Léognan AOC",
    "type": "rosso",
@@ -7005,6 +6936,16 @@
    "volume": 0.75,
    "price": 142.95,
    "url": "https://www.denner.ch/de/weinshop/bio-chateau-smith-haut-lafitte-rouge-pessac-leognan-aoc~p1031836"
+  },
+  {
+   "id": "dn-1035260",
+   "name": "Bio Château Smith Haut-Lafitte Rouge Pessac-Léognan AOC",
+   "type": "rosso",
+   "country": "Frankreich",
+   "region": "Bordeaux",
+   "volume": 0.75,
+   "price": 113.95,
+   "url": "https://www.denner.ch/de/weinshop/bio-chateau-smith-haut-lafitte-rouge-pessac-leognan-aoc~p1035260"
   },
   {
    "id": "dn-1031837",
@@ -7045,16 +6986,6 @@
    "volume": 0.75,
    "price": 26.95,
    "url": "https://www.denner.ch/de/weinshop/bio-clos-de-l-oratoire-saint-emilion-grand-cru-classe-aoc~p1103390"
-  },
-  {
-   "id": "dn-1026932",
-   "name": "Bio Coccinella Sangiovese-Merlot Marche IGP",
-   "type": "rosso",
-   "country": "Italien",
-   "region": "die Marken",
-   "volume": 0.75,
-   "price": 3.55,
-   "url": "https://www.denner.ch/de/weinshop/bio-coccinella-sangiovese-merlot-marche-igp~p1026932"
   },
   {
    "id": "dn-1028044",
@@ -7767,16 +7698,6 @@
    "url": "https://www.denner.ch/de/weinshop/chateau-cantenac-brown-margaux-aoc~p1029954"
   },
   {
-   "id": "dn-1035248",
-   "name": "Château Cantenac Brown Margaux AOC",
-   "type": "rosso",
-   "country": "Frankreich",
-   "region": "Bordeaux",
-   "volume": 0.75,
-   "price": 43.95,
-   "url": "https://www.denner.ch/de/weinshop/chateau-cantenac-brown-margaux-aoc~p1035248"
-  },
-  {
    "id": "dn-1031823",
    "name": "Château Cantenac Brown Margaux AOC",
    "type": "rosso",
@@ -7785,6 +7706,16 @@
    "volume": 0.75,
    "price": 51.95,
    "url": "https://www.denner.ch/de/weinshop/chateau-cantenac-brown-margaux-aoc~p1031823"
+  },
+  {
+   "id": "dn-1035248",
+   "name": "Château Cantenac Brown Margaux AOC",
+   "type": "rosso",
+   "country": "Frankreich",
+   "region": "Bordeaux",
+   "volume": 0.75,
+   "price": 43.95,
+   "url": "https://www.denner.ch/de/weinshop/chateau-cantenac-brown-margaux-aoc~p1035248"
   },
   {
    "id": "dn-1031860",
@@ -8137,6 +8068,16 @@
    "url": "https://www.denner.ch/de/weinshop/chateau-la-fleur-de-boueard-lalande-de-pomerol-aoc~p1035258"
   },
   {
+   "id": "dn-1103372",
+   "name": "Château La Louvière Pessac-Léognan AOC",
+   "type": "rosso",
+   "country": "Frankreich",
+   "region": "",
+   "volume": 0.75,
+   "price": 25.95,
+   "url": "https://www.denner.ch/de/weinshop/chateau-la-louviere-pessac-leognan-aoc~p1103372"
+  },
+  {
    "id": "dn-1031818",
    "name": "Château La Louvière Pessac-Léognan AOC",
    "type": "rosso",
@@ -8157,14 +8098,14 @@
    "url": "https://www.denner.ch/de/weinshop/chateau-la-louviere-pessac-leognan-aoc~p1035243"
   },
   {
-   "id": "dn-1103372",
-   "name": "Château La Louvière Pessac-Léognan AOC",
+   "id": "dn-1029999",
+   "name": "Château La Tour Carnet Haut-Médoc AOC",
    "type": "rosso",
    "country": "Frankreich",
-   "region": "",
+   "region": "Bordeaux",
    "volume": 0.75,
-   "price": 25.95,
-   "url": "https://www.denner.ch/de/weinshop/chateau-la-louviere-pessac-leognan-aoc~p1103372"
+   "price": 29.95,
+   "url": "https://www.denner.ch/de/weinshop/chateau-la-tour-carnet-haut-medoc-aoc~p1029999"
   },
   {
    "id": "dn-1031840",
@@ -8175,16 +8116,6 @@
    "volume": 0.75,
    "price": 29.95,
    "url": "https://www.denner.ch/de/weinshop/chateau-la-tour-carnet-haut-medoc-aoc~p1031840"
-  },
-  {
-   "id": "dn-1029999",
-   "name": "Château La Tour Carnet Haut-Médoc AOC",
-   "type": "rosso",
-   "country": "Frankreich",
-   "region": "Bordeaux",
-   "volume": 0.75,
-   "price": 29.95,
-   "url": "https://www.denner.ch/de/weinshop/chateau-la-tour-carnet-haut-medoc-aoc~p1029999"
   },
   {
    "id": "dn-1035264",
@@ -8457,16 +8388,6 @@
    "url": "https://www.denner.ch/de/weinshop/chateau-lynch-moussas-5eme-cru-classe-pauillac-aoc~p1103401"
   },
   {
-   "id": "dn-1103406",
-   "name": "Château Léoville Barton St.-Julien AOC",
-   "type": "rosso",
-   "country": "Frankreich",
-   "region": "",
-   "volume": 0.75,
-   "price": 61.95,
-   "url": "https://www.denner.ch/de/weinshop/chateau-leoville-barton-st.julien-aoc~p1103406"
-  },
-  {
    "id": "dn-1029918",
    "name": "Château Léoville Poyferré 2e Grand Cru Classé Saint-Julien AOC",
    "type": "rosso",
@@ -8497,16 +8418,6 @@
    "url": "https://www.denner.ch/de/weinshop/chateau-leoville-poyferre-saint-julien-aoc~p1031814"
   },
   {
-   "id": "dn-1031845",
-   "name": "Château Malartic Lagravière 3ème Cru Classé Pessac-Léognan AOC",
-   "type": "rosso",
-   "country": "Frankreich",
-   "region": "Bordeaux",
-   "volume": 0.75,
-   "price": 42.95,
-   "url": "https://www.denner.ch/de/weinshop/chateau-malartic-lagraviere-3eme-cru-classe-pessac-leognan-aoc~p1031845"
-  },
-  {
    "id": "dn-1035269",
    "name": "Château Malartic Lagravière 3ème Cru Classé Pessac-Léognan AOC",
    "type": "rosso",
@@ -8515,6 +8426,16 @@
    "volume": 0.75,
    "price": 34.95,
    "url": "https://www.denner.ch/de/weinshop/chateau-malartic-lagraviere-3eme-cru-classe-pessac-leognan-aoc~p1035269"
+  },
+  {
+   "id": "dn-1031845",
+   "name": "Château Malartic Lagravière 3ème Cru Classé Pessac-Léognan AOC",
+   "type": "rosso",
+   "country": "Frankreich",
+   "region": "Bordeaux",
+   "volume": 0.75,
+   "price": 42.95,
+   "url": "https://www.denner.ch/de/weinshop/chateau-malartic-lagraviere-3eme-cru-classe-pessac-leognan-aoc~p1031845"
   },
   {
    "id": "dn-1035246",
@@ -9007,16 +8928,6 @@
    "url": "https://www.denner.ch/de/weinshop/chateau-troplong-mondot-saint-emilion-aoc~p1035240"
   },
   {
-   "id": "dn-1031852",
-   "name": "Château Trotte Vieille 1er Grand Cru Classé Saint-Emilion AOC",
-   "type": "rosso",
-   "country": "Frankreich",
-   "region": "Bordeaux",
-   "volume": 0.75,
-   "price": 69.95,
-   "url": "https://www.denner.ch/de/weinshop/chateau-trotte-vieille-1er-grand-cru-classe-saint-emilion-aoc~p1031852"
-  },
-  {
    "id": "dn-1103405",
    "name": "Château Trotte Vieille 1er Grand Cru Classé Saint-Emilion AOC",
    "type": "rosso",
@@ -9025,6 +8936,16 @@
    "volume": 0.75,
    "price": 54.95,
    "url": "https://www.denner.ch/de/weinshop/chateau-trotte-vieille-1er-grand-cru-classe-saint-emilion-aoc~p1103405"
+  },
+  {
+   "id": "dn-1031852",
+   "name": "Château Trotte Vieille 1er Grand Cru Classé Saint-Emilion AOC",
+   "type": "rosso",
+   "country": "Frankreich",
+   "region": "Bordeaux",
+   "volume": 0.75,
+   "price": 69.95,
+   "url": "https://www.denner.ch/de/weinshop/chateau-trotte-vieille-1er-grand-cru-classe-saint-emilion-aoc~p1031852"
   },
   {
    "id": "dn-1030045",
@@ -9367,6 +9288,16 @@
    "url": "https://www.denner.ch/de/weinshop/diablo-dark-red~p1026653"
   },
   {
+   "id": "dn-1121726",
+   "name": "Dieter Meier Puro Malbec Cabernet",
+   "type": "rosso",
+   "country": "Argentinien",
+   "region": "Mendoza",
+   "volume": 0.75,
+   "price": 14.45,
+   "url": "https://www.denner.ch/de/weinshop/dieter-meier-puro-malbec-cabernet~p1121726"
+  },
+  {
    "id": "dn-1028283",
    "name": "Divine Hope Chenin Blanc Western Cape PET",
    "type": "bianco",
@@ -9487,16 +9418,6 @@
    "url": "https://www.denner.ch/de/weinshop/echo-de-lynch-bages-pauillac-aoc~p1031841"
   },
   {
-   "id": "dn-1035265",
-   "name": "Echo de Lynch Bages Pauillac AOC",
-   "type": "rosso",
-   "country": "Frankreich",
-   "region": "Bordeaux",
-   "volume": 0.75,
-   "price": 29.45,
-   "url": "https://www.denner.ch/de/weinshop/echo-de-lynch-bages-pauillac-aoc~p1035265"
-  },
-  {
    "id": "dn-1103394",
    "name": "Echo de Lynch Bages Pauillac AOC",
    "type": "rosso",
@@ -9505,16 +9426,6 @@
    "volume": 0.75,
    "price": 29.95,
    "url": "https://www.denner.ch/de/weinshop/echo-de-lynch-bages-pauillac-aoc~p1103394"
-  },
-  {
-   "id": "dn-1027262",
-   "name": "Edizione Cinque Autoctoni Vino da Tavola",
-   "type": "rosso",
-   "country": "Italien",
-   "region": "",
-   "volume": 0.75,
-   "price": 27.95,
-   "url": "https://www.denner.ch/de/weinshop/edizione-cinque-autoctoni-vino-da-tavola~p1027262"
   },
   {
    "id": "dn-1028120",
@@ -9725,16 +9636,6 @@
    "volume": 0.75,
    "price": 9.9,
    "url": "https://www.denner.ch/de/weinshop/finca-los-altos-gran-reserva-valdepenas-do~p1027032"
-  },
-  {
-   "id": "dn-1026712",
-   "name": "Fontalta Bianco Terre Siciliane IGT",
-   "type": "bianco",
-   "country": "Italien",
-   "region": "Sizilien",
-   "volume": 0.75,
-   "price": 2.95,
-   "url": "https://www.denner.ch/de/weinshop/fontalta-bianco-terre-siciliane-igt~p1026712"
   },
   {
    "id": "dn-1027309",
@@ -10567,16 +10468,6 @@
    "url": "https://www.denner.ch/de/weinshop/le-voilier-morges-aoc-la-cote~p1026497"
   },
   {
-   "id": "dn-1026742",
-   "name": "Legón Crianza Ribera del Duero DO",
-   "type": "rosso",
-   "country": "Spanien",
-   "region": "Ribera del Duero",
-   "volume": 0.75,
-   "price": 12.5,
-   "url": "https://www.denner.ch/de/weinshop/legon-crianza-ribera-del-duero-do~p1026742"
-  },
-  {
    "id": "dn-1027008",
    "name": "Leopardo Spumante Extra Dry",
    "type": "spumante",
@@ -10775,16 +10666,6 @@
    "volume": 0.75,
    "price": 13.95,
    "url": "https://www.denner.ch/de/weinshop/legende-d-automne-blanc-aoc-valais~p1103031"
-  },
-  {
-   "id": "dn-1026508",
-   "name": "L’abeille Aigle AOC Chablais",
-   "type": "bianco",
-   "country": "Schweiz",
-   "region": "Waadt",
-   "volume": 0.7,
-   "price": 12.95,
-   "url": "https://www.denner.ch/de/weinshop/l-abeille-aigle-aoc-chablais~p1026508"
   },
   {
    "id": "dn-1116158",
@@ -11955,16 +11836,6 @@
    "volume": 0.25,
    "price": 2.5,
    "url": "https://www.denner.ch/de/weinshop/tuttavia-spritz-peach-moscato~p1103148"
-  },
-  {
-   "id": "dn-1028075",
-   "name": "Uno Primitivo di Manduria DOC",
-   "type": "rosso",
-   "country": "Italien",
-   "region": "Apulien",
-   "volume": 0.75,
-   "price": 15.95,
-   "url": "https://www.denner.ch/de/weinshop/uno-primitivo-di-manduria-doc~p1028075"
   },
   {
    "id": "dn-1026412",
