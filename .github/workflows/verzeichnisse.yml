@@ -3,7 +3,7 @@ on:
   schedule:
     # Montag ab 08:00 Schweizer Zeit (07:00 UTC im Winter, 06:00 UTC im Sommer).
     # GitHub startet geplante Läufe oft verspätet. Darum mehrere Startzeiten; der Schritt
-    # "Zeit prüfen" lässt den ersten Lauf ab 08:00 Zürich durch und überspringt weitere am selben Tag.
+    # "Zeit prüfen" lässt den ersten Lauf ab 08:00 Zürich durch und überspringt alle weiteren, bis 5 Tage vergangen sind.
     - cron: '0 6 * * 1'
     - cron: '0 7 * * 1'
     - cron: '30 8 * * 1'
@@ -26,7 +26,9 @@ jobs:
           RUN=yes
           if [ "${{ github.event_name }}" = "schedule" ]; then
             if [ "$H" -lt 8 ]; then RUN=no; fi
-            if [ "$LAST" = "$TODAY" ]; then RUN=no; fi
+            # Nur ein Lauf pro Woche: übersprungen, wenn die letzte Aktualisierung weniger als 5 Tage her ist
+            # (GitHub startet geplante Läufe manchmal stark verspätet, z. B. erst am Dienstag).
+            if [ -n "$LAST" ] && [ $(( ( $(date -d "$TODAY" +%s) - $(date -d "$LAST" +%s) ) / 86400 )) -lt 5 ]; then RUN=no; fi
           fi
           echo "Zürich $H Uhr, letzte Aktualisierung $LAST -> $RUN"; echo "run=$RUN" >> $GITHUB_OUTPUT
       - name: Pillow installieren
