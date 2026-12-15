@@ -1,14 +1,20 @@
 {
  "sources": {
   "Denner": {
-   "updated": "2026-12-14T09:41:07Z",
-   "count": 564,
+   "updated": "2026-12-15T07:51:30Z",
+   "count": 568,
    "ok": true,
    "auto": true
   },
   "Mövenpick Wein": {
-   "updated": "2026-12-14T09:45:37Z",
-   "count": 2258,
+   "updated": "2026-12-15T07:55:53Z",
+   "count": 2261,
+   "ok": true,
+   "auto": true
+  },
+  "Riem & Daepp": {
+   "updated": "2026-12-15T07:56:03Z",
+   "count": 185,
    "ok": true,
    "auto": true
   },
@@ -16,12 +22,6 @@
    "updated": "2026-12-11",
    "count": 23,
    "auto": false
-  },
-  "Riem & Daepp": {
-   "updated": "2026-12-14T09:47:51Z",
-   "count": 185,
-   "ok": true,
-   "auto": true
   },
   "Aldi": {
    "updated": "2026-12-11",

@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-14T09:47:54Z",
- "source": "Denner, Mövenpick, Lidl, Riem & Daepp",
+ "updated": "2026-12-15T07:56:05Z",
+ "source": "Denner, Mövenpick, Riem & Daepp",
  "items": [
   {
    "id": "dn-1027315",
@@ -289,6 +289,19 @@
    "source": "Denner"
   },
   {
+   "id": "dn-1028210",
+   "name": "Nicolas Feuillatte Grande Réserve Brut Champagne AOC",
+   "price": 21.95,
+   "regularPrice": 31.95,
+   "discount": 31,
+   "validFrom": "",
+   "validTo": "",
+   "volume": 0.75,
+   "url": "https://www.denner.ch/de/weinshop/nicolas-feuillatte-grande-reserve-brut-champagne-aoc~p1028210",
+   "channel": "online",
+   "source": "Denner"
+  },
+  {
    "id": "dn-1028012",
    "name": "Château La Tour Goubing Cuvée Prestige Rouge Fleur de Clos AOC Valais",
    "price": 17.45,
@@ -497,32 +510,6 @@
    "channel": "online"
   },
   {
-   "id": "mp-0921725",
-   "source": "Mövenpick Wein",
-   "name": "2025 Vora Primitivo Salento IGP Masseria Pietrosa",
-   "price": 9.2,
-   "regularPrice": 18.5,
-   "discount": 50,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2025-vora-primitivo-salento-igp-masseria-pietrosa-cantine-san-marzano.html",
-   "channel": "online"
-  },
-  {
-   "id": "mp-0341819",
-   "source": "Mövenpick Wein",
-   "name": "2019 Baigorri de Garage Rioja DOCa",
-   "price": 29.8,
-   "regularPrice": 49.8,
-   "discount": 40,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2019-baigorri-de-garage-rioja-doca-bodegas-baigorri.html",
-   "channel": "online"
-  },
-  {
    "id": "mp-0626420",
    "source": "Mövenpick Wein",
    "name": "2020 Clos Dubreuil Grand Cru St-Emilion AOC",
@@ -559,45 +546,6 @@
    "validTo": "",
    "volume": 0.75,
    "url": "https://www.moevenpick-wein.com/de/2022-bianco-abruzzo-doc-villa-gemma-masciarelli.html",
-   "channel": "online"
-  },
-  {
-   "id": "mp-0869022",
-   "source": "Mövenpick Wein",
-   "name": "2022 Intrinsic Cabernet Sauvignon Columbia Valley Intrinsic Wine Co.",
-   "price": 26.8,
-   "regularPrice": 45.0,
-   "discount": 40,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2022-intrinsic-cabernet-sauvignon-columbia-valley-intrinsic-wine-co.html",
-   "channel": "online"
-  },
-  {
-   "id": "mp-0476623",
-   "source": "Mövenpick Wein",
-   "name": "2023 Château Plince Pomerol AOC",
-   "price": 39.0,
-   "regularPrice": 65.0,
-   "discount": 40,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2023-chateau-plince-pomerol-aoc.html",
-   "channel": "online"
-  },
-  {
-   "id": "mp-0898425",
-   "source": "Mövenpick Wein",
-   "name": "2025 Appassimento Ripa di Sotto Puglia IGP Cantine del Borgo Reale (Bio)",
-   "price": 15.4,
-   "regularPrice": 25.8,
-   "discount": 40,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2025-appassimento-ripa-di-sotto-puglia-igp-cantine-del-borgo-reale-bio.html",
    "channel": "online"
   },
   {
@@ -653,29 +601,16 @@
    "channel": "online"
   },
   {
-   "id": "mp-1119019",
+   "id": "mp-0815425",
    "source": "Mövenpick Wein",
-   "name": "2019 Via Cenit Colección Tierra del Vino de Zamora DO Viñas del Cenit",
-   "price": 14.8,
-   "regularPrice": 22.8,
-   "discount": 35,
+   "name": "2025 Rosso di Notte Sicilia DOC",
+   "price": 19.0,
+   "regularPrice": 29.8,
+   "discount": 36,
    "validFrom": "",
    "validTo": "",
    "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2019-via-cenit-coleccion-tierra-del-vino-de-zamora-do-vinas-del-cenit.html",
-   "channel": "online"
-  },
-  {
-   "id": "mp-0633722",
-   "source": "Mövenpick Wein",
-   "name": "2022 Don Sebastian DS Rioja DOCa Unión Viti-Vinícola",
-   "price": 29.0,
-   "regularPrice": 45.0,
-   "discount": 35,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2022-don-sebastian-ds-rioja-doca-union-viti-vinicola.html",
+   "url": "https://www.moevenpick-wein.com/de/2025-rosso-di-notte-sicilia-doc-provinco.html",
    "channel": "online"
   },
   {
@@ -718,32 +653,6 @@
    "channel": "online"
   },
   {
-   "id": "mp-0872124",
-   "source": "Mövenpick Wein",
-   "name": "2024 Terra Grande Toscana IGT Barbanera",
-   "price": 18.5,
-   "regularPrice": 28.5,
-   "discount": 35,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2024-terra-grande-toscana-igt-barbanera.html",
-   "channel": "online"
-  },
-  {
-   "id": "mp-0872125",
-   "source": "Mövenpick Wein",
-   "name": "2025 Terra Grande Toscana IGT Barbanera",
-   "price": 18.5,
-   "regularPrice": 28.5,
-   "discount": 35,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2025-terra-grande-toscana-igt-barbanera.html",
-   "channel": "online"
-  },
-  {
    "id": "mp-0764323",
    "source": "Mövenpick Wein",
    "name": "2023 L'If St-Emilion AOC",
@@ -767,19 +676,6 @@
    "validTo": "",
    "volume": 0.75,
    "url": "https://www.moevenpick-wein.com/de/2019-vino-nobile-di-montepulciano-docg-tenuta-calimaia-frescobaldi.html",
-   "channel": "online"
-  },
-  {
-   "id": "mp-1081720",
-   "source": "Mövenpick Wein",
-   "name": "2020 Selección de la Familia Reserva Rioja DOCa Bodegas Luis Cañas",
-   "price": 19.9,
-   "regularPrice": 29.8,
-   "discount": 33,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2020-seleccion-de-la-familia-reserva-rioja-doca-bodegas-luis-canas.html",
    "channel": "online"
   },
   {
@@ -835,32 +731,6 @@
    "channel": "online"
   },
   {
-   "id": "mp-0294123",
-   "source": "Mövenpick Wein",
-   "name": "2023 Meandro do Vale Meão Douro DOC F. Olazabal & Filhos",
-   "price": 16.9,
-   "regularPrice": 24.9,
-   "discount": 32,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2023-meandro-do-vale-meao-douro-doc-f-olazabal-filhos.html",
-   "channel": "online"
-  },
-  {
-   "id": "mp-1168120",
-   "source": "Mövenpick Wein",
-   "name": "2020 Bicento 53 Radici Nel Tempo Irpinia Campi Taurasini DOC",
-   "price": 28.9,
-   "regularPrice": 42.0,
-   "discount": 31,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2020-bicento-53-radici-nel-tempo-irpinia-campi-taurasini-doc-nativ.html",
-   "channel": "online"
-  },
-  {
    "id": "mp-1147721",
    "source": "Mövenpick Wein",
    "name": "2021 Trebbiano d´Abruzzo DOC Dovizia",
@@ -913,19 +783,6 @@
    "channel": "online"
   },
   {
-   "id": "mp-0887225",
-   "source": "Mövenpick Wein",
-   "name": "2025 Grüner Veltliner Reserve Himmel Niederösterreich DAC",
-   "price": 19.9,
-   "regularPrice": 29.0,
-   "discount": 31,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2025-gruner-veltliner-reserve-himmel-niederosterreich-dac-stift-gottweig.html",
-   "channel": "online"
-  },
-  {
    "id": "mp-1023212",
    "source": "Mövenpick Wein",
    "name": "2012 Castillo Ygay Gran Reserva Especial Rioja DOCa",
@@ -952,32 +809,6 @@
    "channel": "online"
   },
   {
-   "id": "mp-1394520",
-   "source": "Mövenpick Wein",
-   "name": "2020 Fuentesanta Ribera del Duero DO Bodegas Astrales",
-   "price": 26.5,
-   "regularPrice": 38.0,
-   "discount": 30,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2020-fuentesanta-ribera-del-duero-do-bodegas-astrales.html",
-   "channel": "online"
-  },
-  {
-   "id": "mp-0841220",
-   "source": "Mövenpick Wein",
-   "name": "2020 Goru 18 M Jumilla DOP",
-   "price": 25.0,
-   "regularPrice": 36.0,
-   "discount": 30,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2020-goru-18-m-jumilla-dop-ego-bodegas.html",
-   "channel": "online"
-  },
-  {
    "id": "mp-0311021",
    "source": "Mövenpick Wein",
    "name": "2021 Astrales Ribera del Duero DO Bodegas Astrales",
@@ -988,19 +819,6 @@
    "validTo": "",
    "volume": 0.75,
    "url": "https://www.moevenpick-wein.com/de/2021-astrales-ribera-del-duero-do-bodegas-astrales.html",
-   "channel": "online"
-  },
-  {
-   "id": "mp-0341521",
-   "source": "Mövenpick Wein",
-   "name": "2021 Baigorri Crianza Rioja DOCa",
-   "price": 15.9,
-   "regularPrice": 22.8,
-   "discount": 30,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2021-baigorri-crianza-rioja-doca-bodegas-baigorri.html",
    "channel": "online"
   },
   {
@@ -1225,19 +1043,6 @@
    "channel": "online"
   },
   {
-   "id": "mp-0782824",
-   "source": "Mövenpick Wein",
-   "name": "2024 Rosso Cuvée Ripa di Sotto Collezione Privata Vino d'Italia",
-   "price": 24.4,
-   "regularPrice": 35.0,
-   "discount": 30,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2024-rosso-cuvee-ripa-di-sotto-collezione-privata-vino-d-italia-cantine-del-borgo-reale.html",
-   "channel": "online"
-  },
-  {
    "id": "mp-0341125",
    "source": "Mövenpick Wein",
    "name": "2025 Pomino Bianco DOC Castello di Pomino",
@@ -1352,19 +1157,6 @@
    "validTo": "",
    "volume": 0.75,
    "url": "https://www.moevenpick-wein.com/de/2022-chateau-ducru-beaucaillou-2e-cru-classe-st-julien-aoc.html",
-   "channel": "online"
-  },
-  {
-   "id": "mp-0873522",
-   "source": "Mövenpick Wein",
-   "name": "2022 Garmón Ribera del Duero DO Garmón Continental",
-   "price": 39.8,
-   "regularPrice": 54.8,
-   "discount": 27,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2022-garmon-ribera-del-duero-do-garmon-continental.html",
    "channel": "online"
   },
   {
@@ -1485,19 +1277,6 @@
    "channel": "online"
   },
   {
-   "id": "mp-0782724",
-   "source": "Mövenpick Wein",
-   "name": "2024 Negroamaro Ripa di Sotto Collezione Privata Salento IGT",
-   "price": 12.9,
-   "regularPrice": 17.5,
-   "discount": 26,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2024-negroamaro-ripa-di-sotto-collezione-privata-salento-igt-provinco.html",
-   "channel": "online"
-  },
-  {
    "id": "mp-0697425",
    "source": "Mövenpick Wein",
    "name": "2025 Pinot Grigio Friuli DOC Conti Attems",
@@ -1589,19 +1368,6 @@
    "channel": "online"
   },
   {
-   "id": "mp-0121620",
-   "source": "Mövenpick Wein",
-   "name": "2020 Torremilanos Crianza Ribera del Duero DO Finca Torremilanos",
-   "price": 17.8,
-   "regularPrice": 23.8,
-   "discount": 25,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2020-torremilanos-crianza-ribera-del-duero-do-finca-torremilanos-bodegas-penalba-lopez-biodynamisch.html",
-   "channel": "online"
-  },
-  {
    "id": "mp-1009121",
    "source": "Mövenpick Wein",
    "name": "2021 Château Laroque Grand Cru Classé St-Emilion AOC",
@@ -1664,32 +1430,6 @@
    "validTo": "",
    "volume": 0.75,
    "url": "https://www.moevenpick-wein.com/de/2021-sauvignon-blanc-lake-sonoma-counties-starmont-vineyards.html",
-   "channel": "online"
-  },
-  {
-   "id": "mp-0291522",
-   "source": "Mövenpick Wein",
-   "name": "2022 Cabernet Sauvignon Allomi Napa Valley The Hess Collection Winery",
-   "price": 29.0,
-   "regularPrice": 39.0,
-   "discount": 25,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2022-cabernet-sauvignon-allomi-napa-valley-the-hess-collection-winery.html",
-   "channel": "online"
-  },
-  {
-   "id": "mp-1185422",
-   "source": "Mövenpick Wein",
-   "name": "2022 Cabernet Sauvignon Paso Robles",
-   "price": 26.0,
-   "regularPrice": 35.0,
-   "discount": 25,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2022-cabernet-sauvignon-paso-robles-daou-vineyards.html",
    "channel": "online"
   },
   {
@@ -1758,19 +1498,6 @@
    "channel": "online"
   },
   {
-   "id": "mp-1185622",
-   "source": "Mövenpick Wein",
-   "name": "2022 Pessimist Paso Robles",
-   "price": 26.0,
-   "regularPrice": 35.0,
-   "discount": 25,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2022-pessimist-paso-robles-daou-vineyards.html",
-   "channel": "online"
-  },
-  {
    "id": "mp-0441623",
    "source": "Mövenpick Wein",
    "name": "2023 Artigas Priorat DOCa Bodegas Mas Alta",
@@ -1781,19 +1508,6 @@
    "validTo": "",
    "volume": 0.75,
    "url": "https://www.moevenpick-wein.com/de/2023-artigas-priorat-doca-bodegas-mas-alta.html",
-   "channel": "online"
-  },
-  {
-   "id": "mp-0815023",
-   "source": "Mövenpick Wein",
-   "name": "2023 Block One Shiraz Cabernet Langhorne Creek Bremerton Wines",
-   "price": 26.0,
-   "regularPrice": 35.0,
-   "discount": 25,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2023-block-one-shiraz-cabernet-langhorne-creek-bremerton-wines.html",
    "channel": "online"
   },
   {
@@ -1849,19 +1563,6 @@
    "channel": "online"
   },
   {
-   "id": "mp-0484824",
-   "source": "Mövenpick Wein",
-   "name": "2024 Etoile du Sud Côtes du Roussillon Villages AOP Thunevin-Calvet",
-   "price": 14.8,
-   "regularPrice": 19.8,
-   "discount": 25,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2024-etoile-du-sud-cotes-du-roussillon-villages-aop-thunevin-calvet.html",
-   "channel": "online"
-  },
-  {
    "id": "mp-0949224",
    "source": "Mövenpick Wein",
    "name": "2024 Il Seggio Rosso Bolgheri DOC Marilisa Allegrini",
@@ -1885,45 +1586,6 @@
    "validTo": "",
    "volume": 0.75,
    "url": "https://www.moevenpick-wein.com/de/2025-chablis-vau-ligneau-1er-cru-aoc-domaine-alain-geoffroy.html",
-   "channel": "online"
-  },
-  {
-   "id": "mp-1112525",
-   "source": "Mövenpick Wein",
-   "name": "2025 Malbec Amalaya Valle Calchaquí",
-   "price": 11.5,
-   "regularPrice": 15.5,
-   "discount": 25,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2025-malbec-amalaya-valle-calchaqui-bodega-amalaya.html",
-   "channel": "online"
-  },
-  {
-   "id": "mp-1093525",
-   "source": "Mövenpick Wein",
-   "name": "2025 Pouilly-Fumé AOC Blanc Fumé",
-   "price": 26.8,
-   "regularPrice": 36.0,
-   "discount": 25,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2025-pouilly-fume-aoc-blanc-fume-henri-bourgeois.html",
-   "channel": "online"
-  },
-  {
-   "id": "mp-1302725",
-   "source": "Mövenpick Wein",
-   "name": "2025 Sancerre AOC Grande Réserve Argiles Calcaires Domaine Henri Bourgeois (Bio)",
-   "price": 26.0,
-   "regularPrice": 35.0,
-   "discount": 25,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2025-sancerre-aoc-grande-reserve-argiles-calcaires-domaine-henri-bourgeois-bio.html",
    "channel": "online"
   },
   {
@@ -2018,19 +1680,6 @@
    "channel": "online"
   },
   {
-   "id": "mp-0864221",
-   "source": "Mövenpick Wein",
-   "name": "2021 Othello Napa Valley Christian Moueix",
-   "price": 47.0,
-   "regularPrice": 62.0,
-   "discount": 24,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2021-othello-napa-valley-christian-moueix-othello-wine-cellars.html",
-   "channel": "online"
-  },
-  {
    "id": "mp-0472322",
    "source": "Mövenpick Wein",
    "name": "2022 Château Pape Clément Grand Cru Classé de Graves Pessac-Léognan AOC",
@@ -2070,45 +1719,6 @@
    "channel": "online"
   },
   {
-   "id": "mp-1279423",
-   "source": "Mövenpick Wein",
-   "name": "2023 Iconti Bianco del Ticino DOC",
-   "price": 24.6,
-   "regularPrice": 32.8,
-   "discount": 24,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2023-iconti-bianco-del-ticino-doc-tamborini.html",
-   "channel": "online"
-  },
-  {
-   "id": "mp-0864223",
-   "source": "Mövenpick Wein",
-   "name": "2023 Othello Napa Valley Christian Moueix",
-   "price": 47.0,
-   "regularPrice": 62.0,
-   "discount": 24,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2023-othello-napa-valley-christian-moueix-othello-wine-cellars.html",
-   "channel": "online"
-  },
-  {
-   "id": "mp-04821--",
-   "source": "Mövenpick Wein",
-   "name": "Alma Assemblage 2 Franciacorta DOCG Extra Brut",
-   "price": 29.9,
-   "regularPrice": 39.5,
-   "discount": 24,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/alma-assemblage-2-franciacorta-docg-extra-brut-bellavista.html",
-   "channel": "online"
-  },
-  {
    "id": "mp-1183918",
    "source": "Mövenpick Wein",
    "name": "2018 Viandante del Cielo Rosso Umbria IGT Società Agricola Viandante",
@@ -2119,19 +1729,6 @@
    "validTo": "",
    "volume": 0.75,
    "url": "https://www.moevenpick-wein.com/de/2018-viandante-del-cielo-rosso-umbria-igt-societa-agricola-viandante-skywalker-vineyards.html",
-   "channel": "online"
-  },
-  {
-   "id": "mp-0889021",
-   "source": "Mövenpick Wein",
-   "name": "2021 Can Catorra Negre Binissalem Mallorca DO Finca Biniagual",
-   "price": 19.8,
-   "regularPrice": 26.0,
-   "discount": 23,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2021-can-catorra-negre-binissalem-mallorca-do-finca-biniagual.html",
    "channel": "online"
   },
   {
@@ -2239,32 +1836,6 @@
    "channel": "online"
   },
   {
-   "id": "mp-0464720",
-   "source": "Mövenpick Wein",
-   "name": "2020 Château de Lussac Lussac-St-Emilion AOC",
-   "price": 23.0,
-   "regularPrice": 29.8,
-   "discount": 22,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2020-chateau-de-lussac-lussac-st-emilion-aoc.html",
-   "channel": "online"
-  },
-  {
-   "id": "mp-0859420",
-   "source": "Mövenpick Wein",
-   "name": "2020 Merlot AOC Zürich",
-   "price": 35.0,
-   "regularPrice": 45.0,
-   "discount": 22,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2020-merlot-aoc-zurich-staatskellerei-zurich.html",
-   "channel": "online"
-  },
-  {
    "id": "mp-0473021",
    "source": "Mövenpick Wein",
    "name": "2021 Château Grand-Puy-Lacoste 5e Cru Classé Pauillac AOC",
@@ -2314,19 +1885,6 @@
    "validTo": "",
    "volume": 0.75,
    "url": "https://www.moevenpick-wein.com/de/2022-chateau-de-pez-st-estephe-aoc.html",
-   "channel": "online"
-  },
-  {
-   "id": "mp-0859422",
-   "source": "Mövenpick Wein",
-   "name": "2022 Merlot AOC Zürich",
-   "price": 35.0,
-   "regularPrice": 45.0,
-   "discount": 22,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2022-merlot-aoc-zurich-staatskellerei-zurich.html",
    "channel": "online"
   },
   {
@@ -2444,19 +2002,6 @@
    "validTo": "",
    "volume": 0.75,
    "url": "https://www.moevenpick-wein.com/de/2021-chateau-pavie-1er-grand-cru-classe-a-st-emilion-aoc.html",
-   "channel": "online"
-  },
-  {
-   "id": "mp-0773921",
-   "source": "Mövenpick Wein",
-   "name": "2021 Macán Rioja DOCa Bodegas",
-   "price": 69.9,
-   "regularPrice": 89.0,
-   "discount": 21,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2021-macan-rioja-doca-bodegas-benjamin-de-rothschild-vega-sicilia.html",
    "channel": "online"
   },
   {
@@ -2655,32 +2200,6 @@
    "channel": "online"
   },
   {
-   "id": "mp-0996824",
-   "source": "Mövenpick Wein",
-   "name": "2024 Chardonnay Submission California 689 Cellars",
-   "price": 14.9,
-   "regularPrice": 18.9,
-   "discount": 21,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2024-chardonnay-submission-california-689-cellars.html",
-   "channel": "online"
-  },
-  {
-   "id": "mp-0700124",
-   "source": "Mövenpick Wein",
-   "name": "2024 Compleo Cuvée Noire Édition Couleur Vin de Pays Suisse",
-   "price": 18.0,
-   "regularPrice": 22.8,
-   "discount": 21,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2024-compleo-cuvee-noire-dition-couleur-vin-de-pays-suisse-staatskellerei-zurich.html",
-   "channel": "online"
-  },
-  {
    "id": "mp-1393624",
    "source": "Mövenpick Wein",
    "name": "2024 The Puppeteer Spes Côtes Catalanes IGP CSMB Wines",
@@ -2704,19 +2223,6 @@
    "validTo": "",
    "volume": 0.75,
    "url": "https://www.moevenpick-wein.com/de/2006-chateau-la-mission-haut-brion-cru-classe-pessac-leognan-aoc.html",
-   "channel": "online"
-  },
-  {
-   "id": "mp-0127909",
-   "source": "Mövenpick Wein",
-   "name": "2009 Château Langoa Barton 3e Cru Classé St-Julien AOC",
-   "price": 87.0,
-   "regularPrice": 109.0,
-   "discount": 20,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2009-chateau-langoa-barton-3e-cru-classe-st-julien-aoc.html",
    "channel": "online"
   },
   {
@@ -3175,19 +2681,6 @@
    "channel": "online"
   },
   {
-   "id": "mp-0553522",
-   "source": "Mövenpick Wein",
-   "name": "2022 Cabernet Sauvignon California Hess Select Winery",
-   "price": 15.8,
-   "regularPrice": 19.8,
-   "discount": 20,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2022-cabernet-sauvignon-california-hess-select-winery.html",
-   "channel": "online"
-  },
-  {
    "id": "mp-0591322",
    "source": "Mövenpick Wein",
    "name": "2022 Cabreo Il Borgo 40 Vendemmie Rosso Toscana IGT Tenute del Cabreo",
@@ -3513,19 +3006,6 @@
    "channel": "online"
   },
   {
-   "id": "mp-0981723",
-   "source": "Mövenpick Wein",
-   "name": "2023 The Wine Cuvée rot Burgenland Scheiblhofer - The Wine",
-   "price": 15.8,
-   "regularPrice": 19.8,
-   "discount": 20,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2023-the-wine-cuvee-rot-burgenland-scheiblhofer-the-wine.html",
-   "channel": "online"
-  },
-  {
    "id": "mp-1044924",
    "source": "Mövenpick Wein",
    "name": "2024 Angelo Primo Nero di Troia Puglia IGP",
@@ -3536,32 +3016,6 @@
    "validTo": "",
    "volume": 0.75,
    "url": "https://www.moevenpick-wein.com/de/2024-angelo-primo-nero-di-troia-puglia-igp-cantine-paradiso.html",
-   "channel": "online"
-  },
-  {
-   "id": "mp-0607124",
-   "source": "Mövenpick Wein",
-   "name": "2024 Big John White Burgenland Scheiblhofer - The Wine",
-   "price": 15.6,
-   "regularPrice": 19.5,
-   "discount": 20,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2024-big-john-white-burgenland-scheiblhofer-the-wine.html",
-   "channel": "online"
-  },
-  {
-   "id": "mp-0553424",
-   "source": "Mövenpick Wein",
-   "name": "2024 Chardonnay California Hess Select Winery",
-   "price": 14.8,
-   "regularPrice": 18.5,
-   "discount": 20,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2024-chardonnay-california-hess-select-winery.html",
    "channel": "online"
   },
   {
@@ -3669,19 +3123,6 @@
    "channel": "online"
   },
   {
-   "id": "mp-0909224",
-   "source": "Mövenpick Wein",
-   "name": "2024 Suadens Bianco Campania IGP",
-   "price": 19.5,
-   "regularPrice": 24.5,
-   "discount": 20,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2024-suadens-bianco-campania-igp-nativ.html",
-   "channel": "online"
-  },
-  {
    "id": "mp-0851524",
    "source": "Mövenpick Wein",
    "name": "2024 ÉO Blanc Vin de Pays Suisse",
@@ -3695,19 +3136,6 @@
    "channel": "online"
   },
   {
-   "id": "mp-0607125",
-   "source": "Mövenpick Wein",
-   "name": "2025 Big John White Burgenland Scheiblhofer - The Wine",
-   "price": 15.6,
-   "regularPrice": 19.5,
-   "discount": 20,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2025-big-john-white-burgenland-scheiblhofer-the-wine.html",
-   "channel": "online"
-  },
-  {
    "id": "mp-0860225",
    "source": "Mövenpick Wein",
    "name": "2025 Chardonnay Blas Muñoz VT Castilla Viñedos y Bodegas Muñoz",
@@ -3718,19 +3146,6 @@
    "validTo": "",
    "volume": 0.75,
    "url": "https://www.moevenpick-wein.com/de/2025-chardonnay-blas-munoz-vt-castilla-vinedos-y-bodegas-munoz.html",
-   "channel": "online"
-  },
-  {
-   "id": "mp-0700325",
-   "source": "Mövenpick Wein",
-   "name": "2025 Compleo Cuvée Blanc Vin de Pays Suisse",
-   "price": 15.8,
-   "regularPrice": 19.8,
-   "discount": 20,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2025-compleo-cuvee-blanc-vin-de-pays-suisse-staatskellerei-zurich.html",
    "channel": "online"
   },
   {
@@ -4072,32 +3487,6 @@
    "channel": "online"
   },
   {
-   "id": "mp-0159424",
-   "source": "Mövenpick Wein",
-   "name": "2024 Le Serre Nuove dell'Ornellaia Toscana IGT Tenuta dell'Ornellaia",
-   "price": 48.0,
-   "regularPrice": 59.0,
-   "discount": 18,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2024-le-serre-nuove-dell-ornellaia-toscana-igt-tenuta-dell-ornellaia.html",
-   "channel": "online"
-  },
-  {
-   "id": "mp-0225326",
-   "source": "Mövenpick Wein",
-   "name": "2026 Sauvignon Blanc Marlborough Cloudy Bay Vineyards",
-   "price": 24.5,
-   "regularPrice": 29.9,
-   "discount": 18,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2026-sauvignon-blanc-marlborough-cloudy-bay-vineyards.html",
-   "channel": "online"
-  },
-  {
    "id": "mp-0466820",
    "source": "Mövenpick Wein",
    "name": "2020 Domaine de Chevalier Cru Classé de Graves Pessac-Léognan AOC",
@@ -4160,19 +3549,6 @@
    "validTo": "",
    "volume": 0.75,
    "url": "https://www.moevenpick-wein.com/de/2022-chateau-haut-bailly-grand-cru-classe-pessac-leognan-aoc.html",
-   "channel": "online"
-  },
-  {
-   "id": "mp-1009122",
-   "source": "Mövenpick Wein",
-   "name": "2022 Château Laroque Grand Cru Classé St-Emilion AOC",
-   "price": 32.8,
-   "regularPrice": 39.8,
-   "discount": 17,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2022-chateau-laroque-grand-cru-classe-st-emilion-aoc.html",
    "channel": "online"
   },
   {
@@ -4891,6 +4267,19 @@
    "channel": "online"
   },
   {
+   "id": "mp-0193024",
+   "source": "Mövenpick Wein",
+   "name": "2024 Bianco Rovere Ticino DOC Gialdi Vini",
+   "price": 29.9,
+   "regularPrice": 34.5,
+   "discount": 13,
+   "validFrom": "",
+   "validTo": "",
+   "volume": 0.75,
+   "url": "https://www.moevenpick-wein.com/de/2024-bianco-rovere-ticino-doc-gialdi-vini.html",
+   "channel": "online"
+  },
+  {
    "id": "mp-1436825",
    "source": "Mövenpick Wein",
    "name": "2025 Astérides blanc Pays d'Oc IGP Domaine la Négly",
@@ -4979,32 +4368,6 @@
    "validTo": "",
    "volume": 0.75,
    "url": "https://www.moevenpick-wein.com/de/2021-chateau-angludet-margaux-aoc.html",
-   "channel": "online"
-  },
-  {
-   "id": "mp-0545922",
-   "source": "Mövenpick Wein",
-   "name": "2022 Cabernet Sauvignon Palermo Napa Valley Orin Swift Cellars",
-   "price": 69.0,
-   "regularPrice": 79.0,
-   "discount": 12,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2022-cabernet-sauvignon-palermo-napa-valley-orin-swift-cellars.html",
-   "channel": "online"
-  },
-  {
-   "id": "mp-1242622",
-   "source": "Mövenpick Wein",
-   "name": "2022 Lumano Merlot Ticino DOC",
-   "price": 23.5,
-   "regularPrice": 26.9,
-   "discount": 12,
-   "validFrom": "",
-   "validTo": "",
-   "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2022-lumano-merlot-ticino-doc-tamborini.html",
    "channel": "online"
   },
   {
@@ -5164,16 +4527,16 @@
    "channel": "online"
   },
   {
-   "id": "mp-0868823",
+   "id": "mp-04821--",
    "source": "Mövenpick Wein",
-   "name": "2023 Malbec Fortuna Terrae Adrianna Vineyard Mendoza",
-   "price": 79.0,
-   "regularPrice": 89.0,
+   "name": "Alma Assemblage 2 Franciacorta DOCG Extra Brut",
+   "price": 34.9,
+   "regularPrice": 39.5,
    "discount": 11,
    "validFrom": "",
    "validTo": "",
    "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2023-malbec-fortuna-terrae-adrianna-vineyard-mendoza-bodega-catena-zapata.html",
+   "url": "https://www.moevenpick-wein.com/de/alma-assemblage-2-franciacorta-docg-extra-brut-bellavista.html",
    "channel": "online"
   },
   {
@@ -5784,6 +5147,7 @@
   "dn-1026469": 6.5,
   "dn-1026471": 9.75,
   "dn-1026475": 9.6,
+  "dn-1026477": 10.95,
   "dn-1026478": 11.95,
   "dn-1026479": 3.7,
   "dn-1026481": 8.95,
@@ -5904,6 +5268,7 @@
   "dn-1026927": 7.95,
   "dn-1026929": 9.95,
   "dn-1026931": 12.95,
+  "dn-1026932": 3.55,
   "dn-1026934": 4.95,
   "dn-1026935": 25.95,
   "dn-1026941": 7.9,
@@ -5984,10 +5349,12 @@
   "dn-1027267": 15.95,
   "dn-1027268": 4.55,
   "dn-1027269": 12.5,
+  "dn-1027272": 34.95,
   "dn-1027273": 8.95,
   "dn-1027276": 4.55,
   "dn-1027279": 6.9,
   "dn-1027280": 3.95,
+  "dn-1027283": 3.5,
   "dn-1027285": 6.95,
   "dn-1027286": 2.95,
   "dn-1027287": 6.95,
@@ -6047,8 +5414,8 @@
   "dn-1028176": 39.95,
   "dn-1028194": 9.8,
   "dn-1028196": 19.5,
-  "dn-1028197": 42.95,
   "dn-1028208": 13.95,
+  "dn-1028210": 31.95,
   "dn-1028211": 34.95,
   "dn-1028227": 12.95,
   "dn-1028235": 7.95,
@@ -6986,6 +6353,16 @@
    "volume": 0.75,
    "price": 26.95,
    "url": "https://www.denner.ch/de/weinshop/bio-clos-de-l-oratoire-saint-emilion-grand-cru-classe-aoc~p1103390"
+  },
+  {
+   "id": "dn-1026932",
+   "name": "Bio Coccinella Sangiovese-Merlot Marche IGP",
+   "type": "rosso",
+   "country": "Italien",
+   "region": "die Marken",
+   "volume": 0.75,
+   "price": 3.55,
+   "url": "https://www.denner.ch/de/weinshop/bio-coccinella-sangiovese-merlot-marche-igp~p1026932"
   },
   {
    "id": "dn-1028044",
@@ -9659,7 +9036,7 @@
   },
   {
    "id": "dn-1031660",
-   "name": "Freixenet 0.0% Alkoholfrei",
+   "name": "Freixenet 0.0% alkoholfrei",
    "type": "spumante",
    "country": "Spanien",
    "region": "Penedès",
@@ -10289,13 +9666,13 @@
   },
   {
    "id": "dn-1130696",
-   "name": "Landhaus Paul Heideboden Reserve 75cl",
+   "name": "Landhaus Paul Heideboden Reserve",
    "type": "rosso",
    "country": "Österreich",
-   "region": "Burgenland",
+   "region": "",
    "volume": 0.75,
    "price": 14.95,
-   "url": "https://www.denner.ch/de/weinshop/landhaus-paul-heideboden-reserve-75cl~p1130696"
+   "url": "https://www.denner.ch/de/weinshop/landhaus-paul-heideboden-reserve~p1130696"
   },
   {
    "id": "dn-1105398",
@@ -10668,6 +10045,16 @@
    "url": "https://www.denner.ch/de/weinshop/legende-d-automne-blanc-aoc-valais~p1103031"
   },
   {
+   "id": "dn-1027272",
+   "name": "L’Oratoire des Papes Châteauneuf-du-Pape AOC",
+   "type": "rosso",
+   "country": "Frankreich",
+   "region": "Côtes du Rhône",
+   "volume": 0.75,
+   "price": 34.95,
+   "url": "https://www.denner.ch/de/weinshop/l-oratoire-des-papes-chateauneuf-du-pape-aoc~p1027272"
+  },
+  {
    "id": "dn-1116158",
    "name": "M Minuty Rosé Côtes de Provence AOP",
    "type": "rosato",
@@ -10988,14 +10375,14 @@
    "url": "https://www.denner.ch/de/weinshop/nicolas-feuillatte-cuvee-legendaire-brut-champagne-aoc~p1028211"
   },
   {
-   "id": "dn-1028197",
-   "name": "Nicolas Feuillatte Grande Réserve Rosé Brut Champagne AOC",
+   "id": "dn-1028210",
+   "name": "Nicolas Feuillatte Grande Réserve Brut Champagne AOC",
    "type": "spumante",
    "country": "Frankreich",
    "region": "Champagne",
    "volume": 0.75,
-   "price": 42.95,
-   "url": "https://www.denner.ch/de/weinshop/nicolas-feuillatte-grande-reserve-rose-brut-champagne-aoc~p1028197"
+   "price": 31.95,
+   "url": "https://www.denner.ch/de/weinshop/nicolas-feuillatte-grande-reserve-brut-champagne-aoc~p1028210"
   },
   {
    "id": "dn-1026873",
@@ -11938,6 +11325,16 @@
    "url": "https://www.denner.ch/de/weinshop/verger-du-soleil-sauvignon-blanc-pays-d-oc-igp~p1026695"
   },
   {
+   "id": "dn-1027283",
+   "name": "Verger du Soleil Syrah Rosé Pays d’Oc IGP",
+   "type": "rosato",
+   "country": "Frankreich",
+   "region": "Languedoc-Roussillon",
+   "volume": 0.75,
+   "price": 3.5,
+   "url": "https://www.denner.ch/de/weinshop/verger-du-soleil-syrah-rose-pays-d-oc-igp~p1027283"
+  },
+  {
    "id": "dn-1028311",
    "name": "Via Cenit Coleccion Tierra del Vino de Zamora DO",
    "type": "rosso",
@@ -11946,6 +11343,16 @@
    "volume": 0.75,
    "price": 21.8,
    "url": "https://www.denner.ch/de/weinshop/via-cenit-coleccion-tierra-del-vino-de-zamora-do~p1028311"
+  },
+  {
+   "id": "dn-1026477",
+   "name": "Vieux Murets Johannisberg du Valais AOC",
+   "type": "bianco",
+   "country": "Schweiz",
+   "region": "Wallis",
+   "volume": 0.7,
+   "price": 10.95,
+   "url": "https://www.denner.ch/de/weinshop/vieux-murets-johannisberg-du-valais-aoc~p1026477"
   },
   {
    "id": "dn-1028321",
