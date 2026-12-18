@@ -86,9 +86,11 @@ jobs:
 
             // 5. Eingangsbestätigung
             await say(isOwner
-              ? 'Anfrage erfasst. Die automatische Vorprüfung (Zugang, Umfang, Kostenschätzung) folgt in wenigen Minuten als Kommentar. Danach mit dem Label «freigegeben» die Erstellung starten oder das Issue schliessen.'
+              ? 'Anfrage erfasst. Die automatische Vorprüfung (Zugang, Umfang, Kostenschätzung) folgt in wenigen Minuten als Kommentar. Danach mit dem Label «freigegeben» die Erstellung starten. Ist es nicht umsetzbar: Label «nicht-moeglich» setzen (optional vorher einen Kommentar «Grund: …» schreiben), dann erscheint es in der App unter «Bereits angefragt, nicht umsetzbar».'
               : 'Danke, deine Anfrage ist eingegangen und wartet auf die Prüfung durch den Betreiber.');
             await github.rest.issues.addLabels({owner, repo, issue_number: n, labels: ['wartet-auf-freigabe']});
+            // Label für «nicht umsetzbar» bereitstellen (einmalig)
+            try { await github.rest.issues.createLabel({owner, repo, name: 'nicht-moeglich', color: 'b60205', description: 'Verzeichnis nicht umsetzbar, kommt auf die Liste in der App'}); } catch (e) {}
             core.setOutput('ok', isOwner ? 'yes' : 'no');
 
   vorpruefung:
@@ -129,7 +131,7 @@ jobs:
             **Aufwand:** klein/mittel/gross/nicht möglich,
             **Geschätzte Kosten der Erstellung:** klein ca. CHF 0.50–1, mittel ca. CHF 1–3, gross ca. CHF 3–6 (bei Abo-Token: keine Zusatzkosten, zählt aufs Nutzungskontingent),
             **Empfehlung:** freigeben oder nicht, mit einem Satz Begründung.
-            Schliesse mit: «Zum Erstellen das Label «freigegeben» setzen, sonst das Issue schliessen.»
+            Schliesse mit: «Zum Erstellen das Label «freigegeben» setzen. Ist es nicht umsetzbar, das Label «nicht-moeglich» setzen (optional mit Kommentar «Grund: …»).»
           claude_args: |
             --model haiku
             --max-turns 15
@@ -215,3 +217,37 @@ jobs:
           gh issue comment "$ISSUE" --body-file /tmp/body.md
           gh issue edit "$ISSUE" --remove-label freigegeben --add-label erledigt || true
           gh issue close "$ISSUE" --reason completed
+
+  ablehnen:
+    # Nicht umsetzbar: der Besitzer setzt das Label «nicht-moeglich».
+    # Die Anfrage kommt in anfragen.json (in der App: Profil -> Weinverzeichnis -> «Bereits angefragt, nicht umsetzbar»).
+    # Gespeichert wird nur der Name des Verzeichnisses, der Grund und das Datum, keine Angaben zur anfragenden Person.
+    if: github.event.action == 'labeled' && github.event.label.name == 'nicht-moeglich' && github.actor == github.repository_owner && contains(github.event.issue.labels.*.name, 'verzeichnis-anfrage')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Eintragen, kommentieren, schliessen
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const {owner, repo} = context.repo;
+            const issue = context.payload.issue; const n = issue.number;
+            const body = issue.body || '';
+            const field = label => { const m = body.match(new RegExp('###\\s+' + label + '\\s*\\n+([\\s\\S]*?)(?=\\n###\\s|$)')); const v = m ? m[1].trim() : ''; return v === '_No response_' ? '' : v; };
+            const name = (field('Name') || issue.title.replace(/^Verzeichnis anfragen:\s*/i, '')).slice(0, 80);
+            const comments = await github.paginate(github.rest.issues.listComments, {owner, repo, issue_number: n, per_page: 100});
+            const g = comments.filter(c => c.user.login === owner && /^\s*grund\s*:/i.test(c.body || '')).pop();
+            const grund = g ? g.body.replace(/^\s*grund\s*:\s*/i, '').trim().split('\n')[0].slice(0, 200) : 'Nicht automatisch einlesbar.';
+            const datum = new Date().toISOString().slice(0, 10);
+            const path = 'anfragen.json';
+            let sha, data = {abgelehnt: []};
+            try { const r = await github.rest.repos.getContent({owner, repo, path, ref: 'main'}); sha = r.data.sha; data = JSON.parse(Buffer.from(r.data.content, 'base64').toString('utf8')); } catch (e) { if (e.status !== 404) throw e; }
+            data.abgelehnt = (data.abgelehnt || []).filter(x => String(x.name).toLowerCase() !== name.toLowerCase());
+            data.abgelehnt.push({name, grund, datum});
+            data.abgelehnt.sort((a, b) => a.name.localeCompare(b.name, 'de'));
+            await github.rest.repos.createOrUpdateFileContents({owner, repo, path, branch: 'main', sha,
+              message: `Anfrage #${n} nicht umsetzbar: ${name}`,
+              content: Buffer.from(JSON.stringify(data, null, 1) + '\n').toString('base64')});
+            await github.rest.issues.createComment({owner, repo, issue_number: n, body: `Nicht umsetzbar. «${name}» steht jetzt in der App unter Profil → Weinverzeichnis → «Bereits angefragt, nicht umsetzbar» (Grund: ${grund}).`});
+            try { await github.rest.issues.removeLabel({owner, repo, issue_number: n, name: 'wartet-auf-freigabe'}); } catch (e) {}
+            await github.rest.issues.update({owner, repo, issue_number: n, state: 'closed', state_reason: 'not_planned'});

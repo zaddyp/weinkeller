@@ -17,6 +17,7 @@ Ablauf (`.github/workflows/verzeichnis-anfrage.yml`):
 1. Die Mail enthält einen Link «Prüfung starten». Der Besitzer tippt ihn an und eröffnet damit ein vorausgefülltes Issue (nur Verzeichnisangaben, keine Personendaten).
 2. Automatische Prüfung (Pflichtfelder, Duplikate) und danach eine günstige **Vorprüfung mit Claude Haiku** (Zugang, robots.txt, Bot-Schutz, Anzahl Weine, Aufwand, Kostenschätzung) als Kommentar. Das Label `pruefen` startet sie erneut.
 3. Der Besitzer setzt das Label `freigegeben`. Claude Sonnet erstellt das Verzeichnis nach `docs/verzeichnis-erstellen.md`. Der Workflow prüft die Dateien (nur `catalog.json`, `catalog_meta.json`, `cat/`, gültiges JSON), committet auf `main`, kommentiert und schliesst das Issue. GitHub benachrichtigt den Besitzer per Mail.
+   Nicht umsetzbar? Statt `freigegeben` das Label `nicht-moeglich` setzen (optional vorher Kommentar «Grund: …»). Der Workflow trägt Name, Grund und Datum in `anfragen.json` ein, kommentiert und schliesst das Issue. Die App zeigt die Liste unter Profil → Weinverzeichnis → «Bereits angefragt, nicht umsetzbar».
 4. Der Besitzer antwortet der anfragenden Person auf ihre ursprüngliche Mail.
 
 Einrichtung:
