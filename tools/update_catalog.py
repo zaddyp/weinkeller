@@ -20,7 +20,13 @@ Auto sources (each one independent, wrapped in try/except):
   * Lidl            - storefront search API (via curl, like lidl_fetch.py).
   * Riem & Daepp    - PrestaShop listing https://riemdaepp.ch/2-shop?page=N
                       (price + "regular-price" for promotions).
-Static sources (Aldi, Cascina Principe, Cascina Cerutti) are kept unchanged.
+  * Flaschenpost    - listing pages /wein?awarded=true and /wein?country=Schweiz (12 per
+                      page, full product data incl. the Swiss merchant in the RSC payload).
+  * Martel, Schuler - XML sitemap + JSON-LD of the product pages (new products; known
+                      products get their price refreshed in a 4-week rotation).
+Static sources (Lidl, Aldi, Cascina Principe, Cascina Cerutti, Valduero, Galaxus) are kept unchanged
+(Galaxus: tools/galaxus_import.py, data from the official Galaxus connector).
+The whole catalog is capped at MAX_TOTAL wines; new wines beyond it are skipped.
 
 Rules: existing entries keep all curated fields; only price (always the
 REGULAR price), currency and srcUrl are updated. New products are added,
@@ -54,10 +60,11 @@ RETRIES = 3
 COMPLETE_RATIO = 0.70
 STATIC_DEFAULT_UPDATED = "2026-12-11"
 MAX_NEW_PAGES = 700           # cap of new product pages per source and run
+MAX_TOTAL = 12000            # upper limit of wines in the whole catalog (target ~10'000, Galaxus extra)
 MAX_VERIFY = 400              # max. product pages to check before removing Mövenpick entries
 # Lidl: API antwortet aus GitHub Actions mit HTTP 401 (Bot-Schutz) -> seit 2.1.0 manuell gepflegt.
-AUTO_SOURCES = ["Denner", "Mövenpick Wein", "Riem & Daepp"]
-STATIC_SOURCES = ["Lidl", "Aldi", "Cascina Principe", "Cascina Cerutti"]
+AUTO_SOURCES = ["Denner", "Mövenpick Wein", "Riem & Daepp", "Flaschenpost", "Martel", "Schuler"]
+STATIC_SOURCES = ["Lidl", "Aldi", "Cascina Principe", "Cascina Cerutti", "Galaxus"]
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -908,8 +915,326 @@ def fetch_riemdaepp(ctx):
             'complete': complete, 'requests': http.requests}
 
 
+# ===================================================================== Flaschenpost
+# Marketplace of Swiss wine merchants (www.flaschenpost.ch, Next.js). The listing pages
+# /wein?<filter>&page=N are server-rendered (12 products per page) and carry the full
+# product data in the React-Server-Components payload (self.__next_f.push), including the
+# Swiss merchant that sells the wine (attributes.supplierName). No product pages needed.
+# robots.txt allows /wein (only checkout, cart, account, goto, cms/preview are disallowed).
+FP_BASE = "https://www.flaschenpost.ch"
+# Selection "gute Weine": all wines with critic scores/awards plus all Swiss wines.
+FP_QUERIES = ["wein?awarded=true", "wein?country=Schweiz"]
+FP_MAX_PAGES = 260            # per query (12 products per page)
+FP_TYPES = {'red': 'rosso', 'white': 'bianco', 'rose': 'rosato', 'rosé': 'rosato', 'sparkling': 'spumante',
+            'champagne': 'spumante', 'sweet': 'dolce', 'dessert': 'dolce', 'port': 'dolce', 'fortified': 'dolce'}
+FP_TYPES_DE = {'Rotwein': 'rosso', 'Weisswein': 'bianco', 'Roséwein': 'rosato', 'Schaumwein': 'spumante',
+               'Süsswein': 'dolce', 'Portwein': 'dolce'}
+
+
+def fp_products(page_html):
+    chunks = re.findall(r'self\.__next_f\.push\(\[1,"(.*?)"\]\)', page_html, re.S)
+    s = ''.join(json.loads('"' + c + '"') for c in chunks)
+    out = []
+
+    def walk(o):
+        if isinstance(o, dict):
+            if 'productID' in o and 'sku' in o and isinstance(o.get('attributes'), dict):
+                out.append(o)
+                return
+            for v in o.values():
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+    for line in s.split('\n'):
+        m = re.match(r'^[0-9a-f]+:([\[{].*)$', line)
+        if m:
+            try:
+                walk(json.loads(m.group(1)))
+            except ValueError:
+                pass
+    return out
+
+
+def _de(d):
+    if isinstance(d, dict):
+        return clean(d.get('de-CH') or d.get('en') or '')
+    return clean(d) if isinstance(d, str) else ''
+
+
+def fp_entry(p):
+    """Product dict of the listing -> (catalog entry, regular price, promo dict or None, image url)."""
+    a = p['attributes']
+    wt = a.get('wineType') or {}
+    typ = FP_TYPES.get(str(wt.get('key', '')).lower()) or FP_TYPES_DE.get(_de(wt.get('label')))
+    if not typ or a.get('isAlcoholFree'):
+        return None
+    pr = p.get('price') or {}
+    ini = (pr.get('initialPrice') or {}).get('amount')
+    if not ini:
+        return None
+    regular = round(ini / 100, 2)
+    vol = round(num(a.get('bottleSize')) / 1000, 3) if num(a.get('bottleSize')) else ''
+    try:
+        grapes = ', '.join(g['name'] for g in json.loads(a.get('grape') or '[]') if g.get('name'))
+    except (ValueError, TypeError):
+        grapes = ''
+    grapes = grapes or clean(a.get('mainGrape') or '')
+    vin = a.get('vintage') or a.get('year')
+    vin = int(vin) if isinstance(vin, (int, float)) and vin > 1900 else ''
+    desc = _de(a.get('description'))
+    if len(desc) < 180:
+        desc = (desc + ' ' + _de(a.get('tastingNote'))).strip()
+    url = FP_BASE + '/' + str(p.get('url') or '').lstrip('/')
+    ctry_name = _de(p.get('country'))
+    sid = 'fp-' + str(p['sku'])
+    e = {'id': sid, 'name': clean(a.get('publicName') or a.get('displayName') or _de(p.get('name'))),
+         'producer': clean((a.get('producer') or {}).get('label') or ''), 'type': typ,
+         'country': COUNTRY.get(ctry_name, country_iso(ctry_name) if ctry_name else ''),
+         'region': _de(p.get('region')), 'appellation': _de(p.get('subregion')), 'grape': grapes,
+         'vintage': vin, 'volume': vol, 'alcohol': num(a.get('alcohol')) or '', 'price': regular,
+         'currency': 'CHF', 'dealer': clean(a.get('supplierName') or '') or 'Flaschenpost',
+         'source': 'Flaschenpost', 'srcUrl': url, 'description': short_desc(desc) if desc else ''}
+    promo = None
+    dp = pr.get('discountPrice') or {}
+    if dp.get('isActive') and dp.get('amount') and dp['amount'] < ini:
+        price = round(dp['amount'] / 100, 2)
+        promo = {'id': sid, 'source': 'Flaschenpost',
+                 'name': (f"{vin} " if vin else '') + e['name'] + (f" – {e['producer']}" if e['producer'] else ''),
+                 'price': price, 'regularPrice': regular, 'discount': int(round((1 - price / regular) * 100)),
+                 'validFrom': str(dp.get('validFrom') or '')[:10], 'validTo': str(dp.get('validUntil') or '')[:10],
+                 'volume': vol, 'url': url, 'channel': 'online'}
+    imgs = p.get('images') or []
+    img = next((i['url'] for i in imgs if i.get('label') == 'MAIN' and i.get('url')), '') or \
+        next((i['url'] for i in imgs if i.get('url')), '')
+    return e, regular, promo, img
+
+
+def fetch_flaschenpost(ctx):
+    http = Http()
+    prods, complete = {}, True
+    for q in FP_QUERIES:
+        ended = False
+        for page in range(1, FP_MAX_PAGES + 1):
+            got = fp_products(http.get(f"{FP_BASE}/{q}&page={page}"))
+            before = len(prods)
+            for p in got:
+                prods.setdefault(str(p['sku']), p)
+            # a few tiles per page are only references in the payload -> stop on an empty page only
+            if not got or len(prods) == before:
+                ended = True
+                break
+        if not ended:
+            complete = False
+        log(f"  Flaschenpost {q}: {len(prods)} products so far ({http.requests} requests)")
+    seen, new_entries, promos, img_urls = {}, [], [], {}
+    existing = ctx['existing_ids']
+    for sku, p in prods.items():
+        r = fp_entry(p)
+        if not r:
+            continue
+        e, regular, promo, img = r
+        seen[e['id']] = {'price': regular, 'srcUrl': e['srcUrl'], 'volume': e['volume']}
+        if promo:
+            promos.append(promo)
+        if e['id'] in existing:
+            if e['id'] in ctx['ids_without_image'] and img:
+                img_urls[e['id']] = img
+            continue
+        new_entries.append(e)
+        if img:
+            img_urls[e['id']] = img
+    return {'seen': seen, 'new': new_entries, 'promos': promos, 'img_urls': img_urls,
+            'complete': complete, 'requests': http.requests}
+
+
+# ============================================================ Martel, Schuler (sitemap)
+# Both shops list every product in their XML sitemap and describe it on the product page
+# with schema.org JSON-LD (Product, offers.price). New products are read from their page;
+# known products get their price refreshed in a weekly rotation (1/ROTATE of them per run),
+# so a run stays short. Removal only when a product disappears from the sitemap.
+ROTATE = 4
+SM_TYPES = {'rotwein': 'rosso', 'weisswein': 'bianco', 'roséwein': 'rosato', 'rosewein': 'rosato', 'rosé': 'rosato',
+            'schaumwein': 'spumante', 'champagner': 'spumante', 'prosecco': 'spumante', 'sekt': 'spumante',
+            'süsswein': 'dolce', 'suesswein': 'dolce', 'dessertwein': 'dolce', 'portwein': 'dolce',
+            'sherry': 'dolce', 'likörwein': 'dolce', 'süssweine': 'dolce'}
+NOT_WINE_RE = re.compile(r'alkoholfrei|alcohol[- ]?free|\bgrappa\b|\bbrandy\b|whisk|\bgin\b|\brum\b|vodka|'
+                         r'likör(?!wein)|\bessig\b|olivenöl|gutschein|geschenk|degustation|seminar|karaffe|glas\b|'
+                         r'\bbier\b|cider|cidre|\bsaft\b|\bset\b|\bpaket\b|kiste|probier', re.I)
+
+
+def sm_urls(http, index_url, pattern):
+    b = http.get(index_url, binary=True, accept='application/xml,text/xml,*/*')
+    if b[:2] == b'\x1f\x8b':
+        b = gzip.decompress(b)
+    t = b.decode('utf-8', errors='replace')
+    locs = re.findall(r'<loc>\s*([^<]+?)\s*</loc>', t)
+    if '<sitemapindex' in t:
+        out = []
+        for u in locs:
+            out += sm_urls(http, html.unescape(u), pattern)
+        return out
+    return [html.unescape(u) for u in locs if re.search(pattern, u)]
+
+
+def ld_product(h):
+    for m in re.findall(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>', h, re.S):
+        try:
+            d = json.loads(m)
+        except ValueError:
+            continue
+        for g in (d.get('@graph') or [d]) if isinstance(d, dict) else d:
+            if isinstance(g, dict) and g.get('@type') == 'Product':
+                return g
+    return None
+
+
+def ld_price(p):
+    o = p.get('offers') or {}
+    if isinstance(o, list):
+        o = o[0] if o else {}
+    v = num(o.get('price'))
+    return round(v, 2) if v else None
+
+
+def split_vintage(name):
+    m = re.search(r'\s((?:19|20)\d{2})$', name or '')
+    if m:
+        return name[:m.start()].strip(), int(m.group(1))
+    return name, ''
+
+
+def sm_type(*texts):
+    t = ' '.join(x for x in texts if x).lower()
+    for k, v in SM_TYPES.items():
+        if k in t:
+            return v
+    return None
+
+
+def parse_martel(h, url):
+    p = ld_product(h)
+    if not p:
+        return None
+    price = ld_price(p)
+    stats = dict((k, clean(v)) for k, v in re.findall(
+        r'icon-kellerkarte-([a-z-]+)"[^>]*>\s*</span>\s*</th>\s*<td>(.*?)</td>', h, re.S))
+    cat = p.get('category') or ''
+    typ = sm_type(cat.split(',')[0])
+    name, vin = split_vintage(clean(p.get('name')))
+    if stats.get('jahrgang', '').isdigit():
+        vin = int(stats['jahrgang'])
+    vm = re.search(r'\b(\d+(?:[.,]\d+)?)\s*cl\b', h)
+    vol = float(vm.group(1).replace(',', '.')) / 100 if vm else ''
+    parts = [x.strip() for x in cat.split(',')]
+    ci = next((k for k, x in enumerate(parts) if x in COUNTRY), None)
+    ctry = parts[ci] if ci is not None else ''
+    if ci is not None:
+        parts = parts[:1] + parts[ci:]
+    alc = re.search(r'([\d.]+)\s*%', stats.get('vol-prozent', ''))
+    sku = re.search(r'-([a-z0-9]+)\.html$', url)
+    if not (typ and price and sku) or NOT_WINE_RE.search(name):
+        return None
+    img = p.get('image')
+    img = (img[-1] if isinstance(img, list) and img else img) or ''
+    return {'id': 'ma-' + sku.group(1).lower(), 'name': name,
+            'producer': clean((p.get('brand') or {}).get('name') or stats.get('winzer', '')), 'type': typ,
+            'country': COUNTRY.get(ctry, ctry), 'region': stats.get('region') or (parts[2] if len(parts) > 2 else ''),
+            'appellation': stats.get('subregion', ''), 'grape': stats.get('rebsorten', ''), 'vintage': vin,
+            'volume': round(vol, 3) if vol else '', 'alcohol': float(alc.group(1)) if alc else '', 'price': price,
+            'currency': 'CHF', 'dealer': 'Martel AG St.Gallen', 'source': 'Martel', 'srcUrl': url,
+            'description': short_desc(p.get('description') or ''), '_img': img}
+
+
+def parse_schuler(h, url):
+    p = ld_product(h)
+    if not p:
+        return None
+    price = ld_price(p)
+    props = {x.get('name'): x.get('value') for x in p.get('additionalProperty') or [] if isinstance(x, dict)}
+    typ = sm_type(str(props.get('Weinsorte') or ''), p.get('category') or '')
+    name, vin = split_vintage(clean(p.get('name')))
+    if str(props.get('Jahrgang') or '').isdigit():
+        vin = int(props['Jahrgang'])
+    vol = num(props.get('Inhalt'))
+    vol = round(vol / 100, 3) if vol else ''
+    alc = re.search(r'([\d.]+)', str(props.get('Alkoholgehalt') or ''))
+    sku = str(p.get('sku') or '').lower()
+    if not (typ and price and sku) or NOT_WINE_RE.search(name):
+        return None
+    ctry = clean(str(props.get('Land') or ''))
+    img = p.get('image')
+    img = (img[0] if isinstance(img, list) and img else img) or ''
+    # price per bottle: the shop shows the bottle price also for products sold in cartons
+    return {'id': 'sc-' + re.sub(r'[^a-z0-9-]', '', sku), 'name': name, 'producer': '', 'type': typ,
+            'country': COUNTRY.get(ctry, ctry), 'region': clean(str(props.get('Region') or '')), 'appellation': '',
+            'grape': clean(str(props.get('Traubensorte') or '')), 'vintage': vin, 'volume': vol,
+            'alcohol': float(alc.group(1)) if alc else '', 'price': price, 'currency': 'CHF',
+            'dealer': 'Schuler St. Jakobskellerei', 'source': 'Schuler', 'srcUrl': url,
+            'description': short_desc(p.get('description') or ''), '_img': img}
+
+
+SM_SITES = {
+    'Martel': {'index': 'https://www.martel.ch/sitemap.xml', 'pattern': r'/shop/[^/]+-[a-z0-9]+\.html$',
+               'parse': parse_martel},
+    'Schuler': {'index': 'https://www.schuler.ch/sitemap.xml', 'pattern': r'schuler\.ch/p/', 'parse': parse_schuler},
+}
+
+
+def fetch_sitemap_shop(src, ctx):
+    site = SM_SITES[src]
+    http = Http()
+    urls = sorted(set(sm_urls(http, site['index'], site['pattern'])))
+    log(f"  {src}: {len(urls)} product URLs in sitemap")
+    if not urls:
+        raise RuntimeError("empty sitemap")
+    by_url = {e.get('srcUrl'): e for e in ctx['catalog'] if e.get('source') == src}
+    week = dt.date.today().isocalendar()[1]
+    seen, new_entries, img_urls = {}, [], {}
+    new_pages = 0
+    for u in urls:
+        known = by_url.get(u)
+        if known:
+            seen[known['id']] = {'srcUrl': u}
+            refresh = int(hashlib.md5(u.encode()).hexdigest(), 16) % ROTATE == week % ROTATE
+            if not refresh and known['id'] not in ctx['ids_without_image']:
+                continue
+        elif new_pages >= MAX_NEW_PAGES or len(ctx['existing_ids']) + len(new_entries) >= MAX_TOTAL:
+            continue
+        else:
+            new_pages += 1
+        try:
+            h = http.get(u, allow_404=True)
+        except Blocked:
+            raise
+        except Exception as ex:  # noqa: BLE001
+            log(f"  {src} page failed {u}: {ex}")
+            if known:
+                continue
+            continue
+        e = site['parse'](h, u) if h else None
+        if not e:
+            continue
+        img = e.pop('_img', '')
+        if known:
+            seen[known['id']] = {'price': e['price'], 'srcUrl': u}
+            if known['id'] in ctx['ids_without_image'] and img:
+                img_urls[known['id']] = img
+            continue
+        if e['id'] in ctx['existing_ids'] or any(x['id'] == e['id'] for x in new_entries):
+            continue
+        seen[e['id']] = {'price': e['price'], 'srcUrl': u}
+        new_entries.append(e)
+        if img:
+            img_urls[e['id']] = img
+    return {'seen': seen, 'new': new_entries, 'promos': [], 'img_urls': img_urls,
+            'complete': new_pages < MAX_NEW_PAGES, 'requests': http.requests}
+
+
 FETCHERS = {"Denner": fetch_denner, "Mövenpick Wein": fetch_moevenpick, "Lidl": fetch_lidl,
-            "Riem & Daepp": fetch_riemdaepp}
+            "Riem & Daepp": fetch_riemdaepp, "Flaschenpost": fetch_flaschenpost,
+            "Martel": lambda ctx: fetch_sitemap_shop("Martel", ctx),
+            "Schuler": lambda ctx: fetch_sitemap_shop("Schuler", ctx)}
 
 
 # ========================================================================== merge
@@ -949,6 +1274,10 @@ def merge_source(src, catalog, res, stats):
         if not keep_volume(num(e.get('volume')), e.get('type')):
             continue
         added.append(e)
+    room = max(0, MAX_TOTAL - len(catalog))
+    if len(added) > room:
+        stats['capped'] = len(added) - room
+        added = added[:room]
     # insert new entries after the last entry of the same source
     if added:
         last = max((k for k, e in enumerate(catalog) if e.get('source') == src), default=len(catalog) - 1)
@@ -1198,7 +1527,7 @@ def main(argv):
         promo_items += items
     new_ak = {
         'updated': now_iso(),
-        'source': 'Denner, Mövenpick, Riem & Daepp',
+        'source': 'Denner, Mövenpick, Riem & Daepp, Flaschenpost',
         'items': promo_items,
         'prices': aktionen_raw.get('prices') or {},
         'range': aktionen_raw.get('range') or [],

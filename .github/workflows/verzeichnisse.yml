@@ -15,7 +15,7 @@ concurrency: verzeichnisse
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v5
       - name: Zeit prüfen
@@ -37,7 +37,7 @@ jobs:
       - name: Denner-Aktionen und Sortiment
         if: steps.gate.outputs.run == 'yes'
         run: python3 tools/denner_aktionen.py aktionen.json || echo "Denner fehlgeschlagen, alte Daten bleiben"
-      - name: Verzeichnisse aktualisieren (Denner, Mövenpick, Lidl, Riem & Daepp)
+      - name: Verzeichnisse aktualisieren (Denner, Mövenpick, Riem & Daepp, Flaschenpost, Martel, Schuler)
         if: steps.gate.outputs.run == 'yes'
         run: python3 tools/update_catalog.py .
       - name: Speichern, falls geändert
