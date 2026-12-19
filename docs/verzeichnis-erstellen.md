@@ -15,7 +15,7 @@ Sprache der Texte: Deutsch, Schweizer Schreibweise (immer «ss», nie «ß»).
    - Eigene Liste in der Excel-Vorlage der App erfassen.
    - Den Händler um eine Sortimentsliste (Excel/PDF) bitten.
 
-Bekannte Ergebnisse (Stand Dezember 2026): Mövenpick Wein, Denner, Riem & Daepp, Lidl und Cascina Principe sind auslesbar. Coop Mondovino (DataDome), Globus (Cloudflare, sperrt ClaudeBot) und aldi-suisse.ch (403) sperren automatische Abfragen. aldi-now.ch leitet auf aldi-suisse.ch weiter.
+Bekannte Ergebnisse (Stand Dezember 2026): Mövenpick Wein, Denner, Riem & Daepp, Lidl, Cascina Principe, Flaschenpost, Martel und Schuler sind auslesbar. Flaschenpost ist ein Marktplatz von rund 150 Schweizer Weinhändlern (z. B. Smith & Smith, Baur au Lac Vins, Bindella, Zweifel, Caratello, Casa del Vino); der Händler steht im Feld `dealer`. Galaxus und Digitec sperren die Webseite (Bot-Schutz, auch die Bildserver); Galaxus-Weine kommen über den offiziellen Connector «Galaxus Search» (`tools/galaxus_import.py`), Bilder vom gleichen Wein bei anderen Händlern. Gerstl, Zweifel 1898 und Caratello wären ebenfalls auslesbar (Sitemap), sind aber wegen der Grösse des Verzeichnisses noch nicht aufgenommen. Coop Mondovino (DataDome), Globus (Cloudflare, sperrt ClaudeBot) und aldi-suisse.ch (403) sperren automatische Abfragen. aldi-now.ch leitet auf aldi-suisse.ch weiter.
 
 ### Wenn der Link nicht direkt klappt: gespeicherte Seiten
 
@@ -65,7 +65,7 @@ JSON, ein Objekt pro Wein:
 ```
 
 - Die Schweiz ist **`CH`**, nicht CHE. Andere Länder als ISO-3-Code.
-- Die `id` muss eindeutig sein und ein festes Kürzel pro Quelle haben. Bisher vergeben: `rd-` Riem & Daepp, `dn-` Denner, `cp-` Cascina Principe, `mp-` Mövenpick, `li-` Lidl, `cc-` Cascina Cerutti, `al-` Aldi.
+- Die `id` muss eindeutig sein und ein festes Kürzel pro Quelle haben. Bisher vergeben: `rd-` Riem & Daepp, `dn-` Denner, `cp-` Cascina Principe, `mp-` Mövenpick, `li-` Lidl, `cc-` Cascina Cerutti, `al-` Aldi, `fp-` Flaschenpost, `ma-` Martel, `sc-` Schuler, `gx-` Galaxus.
 - `img`: `cat/<id>.jpg` im Repo, 360×360 JPEG, weisser Hintergrund, Flasche zugeschnitten und zentriert (PNG-Transparenz auf Weiss). Bildquelle: og:image oder Produktbild der Shop-Seite. Platzhalterbilder («Bild folgt», Logo) weglassen; erkennbar daran, dass viele verschiedene Produkte dasselbe Bild haben. Bild-CDNs (z. B. `dm.emea.cms.aldi.cx`, `imgproxy-retcat.assets.schwarz`, `denner.imgix.net`) brauchen eine eigene Host-Freigabe.
 - Der Name kommt ohne Jahrgang, wenn sich dieser abtrennen lässt.
 - Den Preis pro Flasche angeben. Kartons und Mehrfachpackungen umrechnen.
