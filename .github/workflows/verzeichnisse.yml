@@ -2,12 +2,17 @@ name: Verzeichnisse und Aktionen aktualisieren
 on:
   schedule:
     # Montag ab 08:00 Schweizer Zeit (07:00 UTC im Winter, 06:00 UTC im Sommer).
-    # GitHub startet geplante Läufe oft verspätet. Darum mehrere Startzeiten; der Schritt
-    # "Zeit prüfen" lässt den ersten Lauf ab 08:00 Zürich durch und überspringt alle weiteren, bis 5 Tage vergangen sind.
+    # GitHub startet geplante Läufe oft verspätet oder lässt einzelne aus. Darum mehrere Startzeiten
+    # am Montag und Reserve-Termine am Dienstag; der Schritt "Zeit prüfen" lässt den ersten Lauf ab
+    # 08:00 Zürich durch und überspringt alle weiteren der Woche.
     - cron: '0 6 * * 1'
     - cron: '0 7 * * 1'
     - cron: '30 8 * * 1'
     - cron: '30 10 * * 1'
+    - cron: '0 13 * * 1'
+    - cron: '0 17 * * 1'
+    - cron: '0 7 * * 2'
+    - cron: '0 12 * * 2'
   workflow_dispatch:
 permissions:
   contents: write
@@ -22,15 +27,16 @@ jobs:
         id: gate
         run: |
           H=$(TZ=Europe/Zurich date +%-H); TODAY=$(TZ=Europe/Zurich date +%F)
-          LAST=$(python3 -c "import json;m=json.load(open('catalog_meta.json'))['sources'];print(max((v.get('updated','') for v in m.values() if v.get('auto') and v.get('ok')),default='')[:10])" 2>/dev/null || echo "")
+          # Letzter vollständiger Lauf dieses Workflows (nur der Workflow schreibt diese Datei;
+          # von Hand eingelesene Verzeichnisse in catalog_meta.json zählen nicht).
+          LAST=$(cat .github/verzeichnisse_lastrun 2>/dev/null | head -c 10)
           RUN=yes
           if [ "${{ github.event_name }}" = "schedule" ]; then
             if [ "$H" -lt 8 ]; then RUN=no; fi
-            # Nur ein Lauf pro Woche: übersprungen, wenn die letzte Aktualisierung weniger als 5 Tage her ist
-            # (GitHub startet geplante Läufe manchmal stark verspätet, z. B. erst am Dienstag).
+            # Nur ein Lauf pro Woche: übersprungen, wenn der letzte vollständige Lauf weniger als 5 Tage her ist.
             if [ -n "$LAST" ] && [ $(( ( $(date -d "$TODAY" +%s) - $(date -d "$LAST" +%s) ) / 86400 )) -lt 5 ]; then RUN=no; fi
           fi
-          echo "Zürich $H Uhr, letzte Aktualisierung $LAST -> $RUN"; echo "run=$RUN" >> $GITHUB_OUTPUT
+          echo "Zürich $H Uhr, letzter vollständiger Lauf $LAST -> $RUN"; echo "run=$RUN" >> $GITHUB_OUTPUT
       - name: Pillow installieren
         if: steps.gate.outputs.run == 'yes'
         run: pip install --quiet pillow
@@ -40,12 +46,19 @@ jobs:
       - name: Verzeichnisse aktualisieren (Denner, Mövenpick, Riem & Daepp, Flaschenpost, Martel, Schuler)
         if: steps.gate.outputs.run == 'yes'
         run: python3 tools/update_catalog.py .
-      - name: Speichern, falls geändert
+      - name: Speichern
         if: steps.gate.outputs.run == 'yes'
         run: |
-          git add -A catalog.json catalog_meta.json aktionen.json cat
+          TZ=Europe/Zurich date +%F > .github/verzeichnisse_lastrun
+          git add -A catalog.json catalog_meta.json aktionen.json cat .github/verzeichnisse_lastrun
           if git diff --cached --quiet; then echo "keine Änderung"; exit 0; fi
           git config user.name "weinkeller-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Verzeichnisse und Aktionen aktualisiert"
-          git push
+          # main kann sich während des Laufs geändert haben (App-Updates): neu aufsetzen und erneut versuchen
+          for i in 1 2 3 4 5; do
+            if git push; then exit 0; fi
+            sleep $((i * 10))
+            git pull --rebase -X theirs origin main || { git rebase --abort; git pull --no-rebase -X ours origin main; }
+          done
+          echo "Push fehlgeschlagen"; exit 1
