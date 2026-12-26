@@ -1,0 +1,70 @@
+{
+ "sources": {
+  "Denner": {
+   "updated": "2026-12-24T21:12:02Z",
+   "count": 560,
+   "ok": true,
+   "auto": true
+  },
+  "Mövenpick Wein": {
+   "updated": "2026-12-24T21:15:21Z",
+   "count": 2317,
+   "ok": true,
+   "auto": true
+  },
+  "Riem & Daepp": {
+   "updated": "2026-12-24T21:15:30Z",
+   "count": 185,
+   "ok": true,
+   "auto": true
+  },
+  "Flaschenpost": {
+   "updated": "2026-12-24T21:18:30Z",
+   "count": 3839,
+   "ok": true,
+   "auto": true
+  },
+  "Martel": {
+   "updated": "2026-12-24T21:26:29Z",
+   "count": 2026,
+   "ok": true,
+   "auto": true
+  },
+  "Schuler": {
+   "updated": "2026-12-24T21:29:10Z",
+   "count": 375,
+   "ok": true,
+   "auto": true
+  },
+  "Lidl": {
+   "updated": "2026-12-11",
+   "count": 23,
+   "auto": false
+  },
+  "Aldi": {
+   "updated": "2026-12-11",
+   "count": 83,
+   "auto": false
+  },
+  "Cascina Principe": {
+   "updated": "2026-12-11",
+   "count": 14,
+   "auto": false
+  },
+  "Cascina Cerutti": {
+   "updated": "2026-12-11",
+   "count": 7,
+   "auto": false
+  },
+  "Galaxus": {
+   "updated": "2026-12-19",
+   "count": 529,
+   "auto": false
+  },
+  "Valduero": {
+   "updated": "2026-12-14",
+   "count": 12,
+   "auto": false
+  }
+ }
+}

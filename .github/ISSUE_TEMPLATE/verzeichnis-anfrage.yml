@@ -1,0 +1,44 @@
+name: Neues Weinverzeichnis anfragen
+description: Ein Händler, Shop, Weingut oder Weinkeller soll als Verzeichnis in die Weinkeller-App aufgenommen werden.
+title: "Verzeichnis anfragen: "
+labels: ["verzeichnis-anfrage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Danke für deine Anfrage. Sie wird geprüft und vom Betreiber freigegeben, bevor ein Verzeichnis erstellt wird.
+        Bitte gib nur öffentlich zugängliche Angaben an, keine persönlichen Daten.
+  - type: dropdown
+    id: art
+    attributes:
+      label: Art
+      options:
+        - Weinhändler
+        - Weinshop
+        - Weingut
+        - Weinkeller
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      placeholder: z. B. Weinhaus Muster
+    validations:
+      required: true
+  - type: input
+    id: website
+    attributes:
+      label: Website
+      description: Pflicht, ausser du gibst eine Adresse an.
+      placeholder: https://www.beispiel.ch
+  - type: input
+    id: adresse
+    attributes:
+      label: Adresse / Ort
+      description: Optional, wenn eine Website angegeben ist.
+  - type: textarea
+    id: bemerkung
+    attributes:
+      label: Bemerkung
+      description: Optional, z. B. welche Weine oder Kategorien wichtig sind.
