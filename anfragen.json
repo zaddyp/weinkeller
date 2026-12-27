@@ -5,6 +5,11 @@
    "name": "Coop",
    "grund": "Bot-Schutz verhindert das automatische Einlesen.",
    "datum": "2026-12-18"
+  },
+  {
+   "name": "Triacca",
+   "grund": "Nicht automatisch einlesbar.",
+   "datum": "2026-12-27"
   }
  ]
 }
