@@ -8,6 +8,17 @@ Auf dem iPhone: Seite in Safari öffnen → Teilen → «Zum Home-Bildschirm».
 
 Das Freistellen von Flaschenfotos nutzt [@imgly/background-removal](https://github.com/imgly/background-removal-js) (AGPL-3.0); die Dateien liegen unverändert in `lib/bgr.js` und `bgr/`.
 
+## Bildrechte
+
+Flaschenbilder kommen von den Nutzerinnen und Nutzern selbst (eigene Fotos, bleiben auf dem Gerät) oder von Händlern und Weingütern, die sie freigegeben haben. Ohne Freigabe zeigt das Verzeichnis ein neutrales Flaschensymbol. Alle Rechte an Bildern, Marken und Etiketten bleiben bei ihren Inhabern.
+
+**Bild entfernen lassen / Image removal request:** In der App unter Profil → «Bildrechte» oder per E-Mail an [zaddyp.weinkeller@gmail.com](mailto:zaddyp.weinkeller@gmail.com), mit Name des Weins oder Link zum Bild und einem Hinweis auf die Rechte. Bitte keine persönlichen Daten in öffentliche Issues schreiben.
+
+Für den Betreiber:
+
+- **Entfernen:** Actions → «Bild entfernen» → Run workflow, Bild-ID aus der Meldung oder Name der Quelle eingeben. Das Bild wird gelöscht und in `bildrechte.json` gesperrt, die wöchentliche Aktualisierung holt es nicht zurück. In der Git-Historie bleibt es abrufbar, bis diese separat bereinigt wird.
+- **Freigeben:** Liegt eine schriftliche Erlaubnis vor, die Quelle in `bildrechte.json` unter «erlaubt» eintragen, z. B. `"Weingut Muster": {"seit": "2027-01-15", "nachweis": "E-Mail"}` (keine Personendaten, die Datei ist öffentlich). Die nächste Aktualisierung lädt dann die Bilder, und alle Nutzer sehen sie.
+
 ## Neues Weinverzeichnis anfragen
 
 In der App: Profil → Weinverzeichnis → «Neues Verzeichnis anfragen». Die Person gibt Verzeichnis (Name, Website/Adresse, Bemerkung) sowie Vor-/Nachname und E-Mail an. **Per E-Mail senden** öffnet ihr Mailprogramm mit einer fertigen Mail an die Weinkeller-Adresse (`CONTACT.mail` in der App). Name und E-Mail gehen nur an den Betreiber; App und GitHub speichern sie nicht. Ohne eingetragene Adresse wird der Text geteilt oder kopiert.

@@ -11,7 +11,8 @@ Dateien gesammelt und hier zusammengeführt:
 Aufgenommen werden nur Flaschenweine (Rot, Weiss, Rosé, Schaumwein, Süsswein), keine
 alkoholfreien Weine, Glühwein, Traubensaft oder Miniflaschen. Sortiert wird nach Anzahl
 Kundenbewertungen («gefragteste» zuerst). Preise von Mehrfachpackungen werden pro Flasche
-umgerechnet. Galaxus-Bildserver sperren automatische Abrufe. Darum bekommt ein Galaxus-Wein das
+umgerechnet. Bilder: siehe tools/bildrechte.py, ohne Erlaubnis kommen keine neuen dazu. Mit Erlaubnis
+bekommt ein Galaxus-Wein (die Bildserver sperren automatische Abrufe) das
 Flaschenbild desselben Weins von einem anderen Händler: zuerst aus dem Verzeichnis
 (cat/<id>.jpg), sonst über die Suche von Flaschenpost (/wein?search=..., erlaubt laut
 robots.txt). Gleich heisst: gleiche Weinart, Produzent und Name passen (Wortabdeckung).
@@ -141,9 +142,11 @@ def same_wine(g, e):
 
 
 def borrow_images(root, es):
-    """Copy the image of the same wine from another source; then try Flaschenpost search."""
+    """Keep existing images. Without permission for Galaxus in bildrechte.json, fetch or copy no new ones."""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import bildrechte
     import update_catalog as uc
+    rights = bildrechte.load_rights(root)
     cat_dir = os.path.join(root, 'cat')
     cat = json.load(open(os.path.join(root, 'catalog.json'), encoding='utf-8'))
     pool = [e for e in cat if e.get('source') != 'Galaxus' and e.get('img')
@@ -151,9 +154,15 @@ def borrow_images(root, es):
     found, fp_found = 0, 0
     http = uc.Http(delay=0.6)
     for g in es:
+        if bildrechte.is_blocked(rights, g):
+            bildrechte.remove_image(root, g)
+            continue
         dst = os.path.join(cat_dir, g['id'] + '.jpg')
         if os.path.exists(dst):
             g['img'] = f"cat/{g['id']}.jpg"
+            continue
+        if not bildrechte.may_fetch(rights, g):
+            g.pop('img', None)
             continue
         best = max(pool, key=lambda e: same_wine(g, e), default=None)
         if best is not None and same_wine(g, best) > 0:

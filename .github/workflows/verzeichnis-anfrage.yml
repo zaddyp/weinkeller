@@ -212,7 +212,7 @@ jobs:
 
             Folge der Anleitung in `docs/verzeichnis-erstellen.md`:
             1. Zugang prüfen (robots.txt, Bot-Schutz). Ist der Zugriff nicht erlaubt oder blockiert: nichts ändern, im Issue kommentieren und aufhören. Bot-Schutz niemals umgehen.
-            2. Das Sortiment einlesen und in `catalog.json` ergänzen (neues, eindeutiges id-Präfix, `source` = Name, nur Normalpreise, keine Piccolo-/Miniflaschen), Bilder als JPEG nach `cat/<id>.jpg` (max. 400 px, Feld `img` = `cat/<id>.jpg`), Eintrag in `catalog_meta.json` unter `sources` mit `{"updated": "<heute JJJJ-MM-TT>", "count": <Anzahl>, "auto": false}`.
+            2. Das Sortiment einlesen und in `catalog.json` ergänzen (neues, eindeutiges id-Präfix, `source` = Name, nur Normalpreise, keine Piccolo-/Miniflaschen), KEINE Bilder herunterladen und das Feld `img` weglassen, ausser die Quelle steht in `bildrechte.json` unter «erlaubt» (dann als JPEG nach `cat/<id>.jpg`, max. 400 px, Feld `img` = `cat/<id>.jpg`), Eintrag in `catalog_meta.json` unter `sources` mit `{"updated": "<heute JJJJ-MM-TT>", "count": <Anzahl>, "auto": false}`.
             3. KEIN git commit und KEIN push: Der Workflow prüft und übernimmt die Dateien danach selbst.
             4. Schreibe zum Schluss eine kurze Zusammenfassung (Anzahl Weine, Quelle, Besonderheiten) in die Datei `/tmp/zusammenfassung.md`.
             Texte auf Deutsch (Schweizer Schreibweise, immer «ss»). Ändere nur catalog.json, catalog_meta.json und cat/.
