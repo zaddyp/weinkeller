@@ -1475,10 +1475,10 @@ function renderStats(){
   const due=inStock.filter(w=>['last','over'].includes(drinkStatus(w).k)).reduce((s,w)=>s+w.quantity,0);
   const over=inStock.filter(w=>drinkStatus(w).k==='over').reduce((s,w)=>s+w.quantity,0);
   const nl=new Set(inStock.map(w=>w.country).filter(Boolean)).size;
-  $('#stats').innerHTML=`<div class="stat"><span>Weine</span><b>${inStock.length}</b><span>${nl?T(nl===1?'aus 1 Land':'aus {n} Ländern',{n:nl}):'&nbsp;'}</span></div>
+  $('#stats').innerHTML=`<div class="stat"><span>Weine</span><b>${inStock.length}</b><span>${nl?esc(T(nl===1?'aus 1 Land':'aus {n} Ländern',{n:nl})):'&nbsp;'}</span></div>
     <div class="stat"><span>Flaschen</span><b>${t.bottles}</b><span>${t.liters.toLocaleString(LC,{maximumFractionDigits:1})} l</span></div>
     <div class="stat tap" data-val><span>Gesamtwert</span><b>${esc(fmtMoney(Math.round(vs.chf),'CHF').replace(/[.,]00$/,''))}</b><span class="more">Details ›</span></div>
-    <div class="stat tap ${due?'alert':''}" data-status="due"><span>Jetzt trinken</span><b>${due}</b><span>${over?T('{n} überfällig',{n:over}):due?T(due===1?'1 Flasche':'{n} Flaschen',{n:due}):'Nichts fällig'}</span></div>`;
+    <div class="stat tap ${due?'alert':''}" data-status="due"><span>Jetzt trinken</span><b>${due}</b><span>${esc(over?T('{n} überfällig',{n:over}):due?T(due===1?'1 Flasche':'{n} Flaschen',{n:due}):'Nichts fällig')}</span></div>`;
   $('#stats [data-val]').onclick=()=>showValue(inStock);
   $('#stats [data-status]').onclick=()=>{ state.status=state.status==='due'?'':'due'; state.sort='drink'; $('#sort').value='drink'; renderList(); };
 }
