@@ -2,6 +2,7 @@
 """Private Bilddatei für die App: packt einen Ordner mit Bildern (<Kennung aus catalog.json>.jpg|png|webp) in eine ZIP.
 
 Aufruf: python3 tools/bilderdatei.py <bilderordner> <ziel.zip>
+Für scharfe Etiketten: Bilder 1000 bis 1400 Pixel hoch, als WebP, mit schmalem hellem Rand rund um die Flasche. Höchstens 400 MB.
 Einlesen in der App: Profil → Weinverzeichnis → «Eigene Bilddatei einlesen».
 Nur für den eigenen, privaten Gebrauch. Die ZIP nie ins Repository legen, nicht als Workflow-Artefakt oder Release hochladen
 (im öffentlichen Repository kann sie sonst jeder herunterladen) und nicht weitergeben.
