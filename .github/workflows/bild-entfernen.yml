@@ -1,0 +1,41 @@
+name: Bild entfernen
+# Für Meldungen von Rechteinhabern: Bild löschen und sperren, damit es auch die wöchentliche Aktualisierung nicht zurückholt.
+# Starten: Actions -> «Bild entfernen» -> Run workflow. Die Bild-ID steht in der Meldung (z. B. fp-12345).
+on:
+  workflow_dispatch:
+    inputs:
+      bild:
+        description: 'Bild-ID, mehrere mit Komma (z. B. fp-12345, mp-678)'
+        required: false
+      quelle:
+        description: 'Oder alle Bilder einer Quelle (z. B. Denner)'
+        required: false
+permissions:
+  contents: write
+concurrency: verzeichnisse   # nie gleichzeitig mit der Aktualisierung der Verzeichnisse
+jobs:
+  entfernen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: Entfernen und sperren
+        env:
+          BILD: ${{ inputs.bild }}
+          QUELLE: ${{ inputs.quelle }}
+        run: python3 tools/bildrechte.py . --bild="$BILD" --quelle="$QUELLE"
+      - name: Speichern
+        run: |
+          git add -A catalog.json bildrechte.json cat
+          if git diff --cached --quiet; then echo "keine Änderung"; exit 0; fi
+          git config user.name "weinkeller-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Bild auf Meldung entfernt und gesperrt"
+          for i in 1 2 3; do
+            if git push; then exit 0; fi
+            sleep $((i * 5))
+            git pull --rebase origin main
+          done
+          echo "Push fehlgeschlagen"; exit 1

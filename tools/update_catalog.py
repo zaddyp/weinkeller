@@ -32,8 +32,8 @@ Rules: existing entries keep all curated fields; only price (always the
 REGULAR price), currency and srcUrl are updated. New products are added,
 products no longer offered are removed when the fetch looks complete
 (>= 70 % of the previous count of that source was seen). Bottles < 0.5 l are
-dropped (dessert wines >= 0.37 l are kept). Missing images are downloaded and
-normalised to 360x360 JPEG on white. Files are only written when their content
+dropped (dessert wines >= 0.37 l are kept). Missing images are downloaded (only for
+sources with permission, see bildrechte.py) and normalised to 360x360 JPEG on white. Files are only written when their content
 changed (timestamps alone do not count).
 
 Stdlib + Pillow only.
@@ -52,6 +52,8 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+
+import bildrechte
 
 UA = "Weinkeller-Katalog/1.0"
 TIMEOUT = 45
@@ -1297,20 +1299,26 @@ def merge_source(src, catalog, res, stats):
     return removed
 
 
-def download_images(root, catalog, img_urls, stats):
-    """Fetch missing cat/<id>.jpg; set/remove 'img'. Returns number of files written."""
+def download_images(root, catalog, img_urls, stats, rights):
+    """Fetch missing cat/<id>.jpg; set/remove 'img'. Returns number of files written.
+
+    New images only for sources with permission in bildrechte.json; blocked images are deleted."""
     cat_dir = os.path.join(root, 'cat')
     os.makedirs(cat_dir, exist_ok=True)
     http = Http(delay=0.3)
     written, failed, placeholders = 0, 0, 0
     new_md5 = {}
+    blocked = 0
     for e in catalog:
+        if bildrechte.is_blocked(rights, e):
+            blocked += bildrechte.remove_image(root, e)
+            continue
         f = os.path.join(cat_dir, e['id'] + '.jpg')
         if os.path.exists(f):
             if e.get('img') != f'cat/{e["id"]}.jpg':
                 e['img'] = f'cat/{e["id"]}.jpg'
             continue
-        u = img_urls.get(e['id'])
+        u = img_urls.get(e['id']) if bildrechte.may_fetch(rights, e) else None
         if not u:
             if e.get('img'):
                 e.pop('img', None)
@@ -1346,7 +1354,8 @@ def download_images(root, catalog, img_urls, stats):
                 x.pop('img', None)
                 written -= 1
                 placeholders += 1
-    stats.update(images_written=written, images_failed=failed, image_placeholders=placeholders)
+    stats.update(images_written=written, images_failed=failed, image_placeholders=placeholders,
+                 images_blocked=blocked)
     return written
 
 
@@ -1433,6 +1442,7 @@ def main(argv):
     cat_dir = os.path.join(root, 'cat')
 
     baseline_ak = git_head_json(root, 'aktionen.json') or aktionen_raw
+    rights = bildrechte.load_rights(root)
     today = dt.date.today().isoformat()
     new_sources = {}
     all_promos = {}
@@ -1445,7 +1455,7 @@ def main(argv):
         try:
             ctx = {'catalog': catalog, 'aktionen_raw': aktionen_raw,
                    'existing_ids': {e['id'] for e in catalog},
-                   'ids_without_image': {e['id'] for e in catalog if e.get('source') == src
+                   'ids_without_image': {e['id'] for e in catalog if e.get('source') == src and bildrechte.may_fetch(rights, e)
                                          and not os.path.exists(os.path.join(cat_dir, e['id'] + '.jpg'))}}
             log(f"== {src}")
             res = FETCHERS[src](ctx)
@@ -1487,7 +1497,7 @@ def main(argv):
     t0 = time.monotonic()
     img_stats = {}
     try:
-        download_images(root, catalog, img_urls, img_stats)
+        download_images(root, catalog, img_urls, img_stats, rights)
     except Exception as ex:  # noqa: BLE001
         img_stats['error'] = str(ex)
         log(f"images FAILED: {ex}")
@@ -1552,7 +1562,8 @@ def main(argv):
         write_text(ak_path, ak_text)
         written.append('aktionen.json')
     meta_changed = without(old_meta, 'updated') != without(new_meta, 'updated')
-    if not (cat_changed or ak_changed or meta_changed or removed_files or img_stats.get('images_written')):
+    if not (cat_changed or ak_changed or meta_changed or removed_files or img_stats.get('images_written')
+            or img_stats.get('images_blocked')):
         new_meta = old_meta     # nothing changed: keep old timestamps
     meta_text = dump_pretty(new_meta)
     cur_meta_text = open(meta_path, encoding='utf-8').read() if os.path.exists(meta_path) else ''
