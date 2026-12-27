@@ -7,7 +7,7 @@ Sprache der Texte: Deutsch, Schweizer Schreibweise (immer «ss», nie «ß»).
 
 ## 1. Zugang klären (zuerst!)
 
-1. `robots.txt` der Seite laden und lesen. Was dort verboten ist (z. B. `Disallow` für ClaudeBot oder KI-Crawler), wird nicht automatisiert abgerufen.
+1. `robots.txt` der Seite laden und lesen. Was dort verboten ist (z. B. `Disallow` für ClaudeBot oder KI-Crawler), wird nicht automatisiert abgerufen. Prüfen mit `python3 tools/robots_check.py <URL>`, für jeden Host einzeln (auch `shop.…`).
 2. Eine Testanfrage machen. Bei Bot-Schutz (HTTP 403 mit Cloudflare-Challenge «Just a moment…», DataDome, Captcha, «Access Denied») **nicht umgehen**: keine gefälschten Browser-Header, keine Cookies aus Browsern, keine Captcha-Löser, keine Umwege über andere Hosts.
 3. Ist ein Host in der Cloud-Umgebung gesperrt (Proxy-Fehler «network settings don't allow this host»), den genauen Host per Umgebungs-Freigabe anfragen.
 4. Wenn automatisch nichts geht, der Person diese legitimen Wege anbieten:
