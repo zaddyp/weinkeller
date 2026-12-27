@@ -3,7 +3,7 @@ const VERSION='wk-48';
 const CUSTOM='wk-custom'; // eigenes App-Symbol und Manifest, von der Seite geschrieben
 const FOTOS='wk-fotos'; // bereits geladene Verzeichnisbilder: Kellerweine, die noch darauf zeigen, behalten so ihr Foto
 const CORE=['./','index.html','manifest.webmanifest','catalog.json','icons/icon-180.png','icons/icon-192.png','icons/icon-512.png',
-  'lib/xlsx.full.min.js','lib/jspdf.umd.min.js','lib/jspdf.plugin.autotable.min.js','lib/flasche3d.js','lib/three.module.min.js'];
+  'lib/xlsx.full.min.js','lib/jspdf.umd.min.js','lib/jspdf.plugin.autotable.min.js','lib/flasche3d.js','lib/etikett.js','lib/three.module.min.js'];
 self.addEventListener('install',e=>{ e.waitUntil(caches.open(VERSION).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())); });
 async function keepPhotos(k){ const alt=await caches.open(k), neu=await caches.open(FOTOS);
   for(const q of await alt.keys()) if(/\/cat\/[^/]+\.jpg$/.test(new URL(q.url).pathname)){ const r=await alt.match(q); if(r&&r.ok) await neu.put(q,r); } }
