@@ -1472,13 +1472,13 @@ function valueSummary(list){
 }
 function renderStats(){
   const inStock=scoped().filter(w=>w.quantity>0); const t=totals(inStock); const vs=valueSummary(inStock);
-  const due=inStock.filter(w=>['last','over'].includes(drinkStatus(w).k)).reduce((s,w)=>s+w.quantity,0);
-  const over=inStock.filter(w=>drinkStatus(w).k==='over').reduce((s,w)=>s+w.quantity,0);
+  const due=inStock.filter(w=>['last','over'].includes(drinkStatus(w).k)).reduce((s,w)=>s+(+w.quantity||0),0);
+  const over=inStock.filter(w=>drinkStatus(w).k==='over').reduce((s,w)=>s+(+w.quantity||0),0);
   const nl=new Set(inStock.map(w=>w.country).filter(Boolean)).size;
   $('#stats').innerHTML=`<div class="stat"><span>Weine</span><b>${inStock.length}</b><span>${nl?esc(T(nl===1?'aus 1 Land':'aus {n} Ländern',{n:nl})):'&nbsp;'}</span></div>
-    <div class="stat"><span>Flaschen</span><b>${t.bottles}</b><span>${t.liters.toLocaleString(LC,{maximumFractionDigits:1})} l</span></div>
+    <div class="stat"><span>Flaschen</span><b>${esc(t.bottles)}</b><span>${t.liters.toLocaleString(LC,{maximumFractionDigits:1})} l</span></div>
     <div class="stat tap" data-val><span>Gesamtwert</span><b>${esc(fmtMoney(Math.round(vs.chf),'CHF').replace(/[.,]00$/,''))}</b><span class="more">Details ›</span></div>
-    <div class="stat tap ${due?'alert':''}" data-status="due"><span>Jetzt trinken</span><b>${due}</b><span>${esc(over?T('{n} überfällig',{n:over}):due?T(due===1?'1 Flasche':'{n} Flaschen',{n:due}):'Nichts fällig')}</span></div>`;
+    <div class="stat tap ${due?'alert':''}" data-status="due"><span>Jetzt trinken</span><b>${esc(due)}</b><span>${esc(over?T('{n} überfällig',{n:over}):due?T(due===1?'1 Flasche':'{n} Flaschen',{n:due}):'Nichts fällig')}</span></div>`;
   $('#stats [data-val]').onclick=()=>showValue(inStock);
   $('#stats [data-status]').onclick=()=>{ state.status=state.status==='due'?'':'due'; state.sort='drink'; $('#sort').value='drink'; renderList(); };
 }
@@ -2309,7 +2309,7 @@ function renderDir(){
   $('#vDish').innerHTML=DISHES.map(([k,l])=>`<button class="chip dsh ${state.vdish===k?'on':''}" data-d="${k}">${esc(l)}</button>`).join('');
   $$('#vDish .chip').forEach(b=>b.onclick=()=>{ state.vdish=state.vdish===b.dataset.d?'':b.dataset.d; state.vmax=60; renderDir(); });
   const pr=$('#vPrice'); pr.value=state.vprice||''; const va=[]; // aktive Filter
-  if(state.vtype) va.push({l:T((TYPE[state.vtype]||{}).l||state.vtype),clear:()=>state.vtype=''}); if(state.vprice) va.push({l:T(pr.selectedOptions[0].textContent),clear:()=>state.vprice=''});
+  if(state.vtype) va.push({l:T((TYPE[state.vtype]||{}).l||state.vtype),clear:()=>state.vtype=''}); if(state.vprice) va.push({l:state.vprice==='50+'?T('über CHF 50'):T('bis CHF '+(+state.vprice||0)),clear:()=>state.vprice=''});
   if(state.vdish) va.push({l:T('Passt zu')+': '+T(DISHES.find(d=>d[0]===state.vdish)[1]),clear:()=>state.vdish=''});
   filterUi($('#vFilter'),$('#vActive'),'Filter',va,()=>{ state.vmax=60; renderDir(); });
   const types=[...new Set(c.map(x=>x.type))].filter(Boolean);
