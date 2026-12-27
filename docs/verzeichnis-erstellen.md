@@ -66,7 +66,7 @@ JSON, ein Objekt pro Wein:
 
 - Die Schweiz ist **`CH`**, nicht CHE. Andere Länder als ISO-3-Code.
 - Die `id` muss eindeutig sein und ein festes Kürzel pro Quelle haben. Bisher vergeben: `rd-` Riem & Daepp, `dn-` Denner, `cp-` Cascina Principe, `mp-` Mövenpick, `li-` Lidl, `cc-` Cascina Cerutti, `al-` Aldi, `fp-` Flaschenpost, `ma-` Martel, `sc-` Schuler, `gx-` Galaxus.
-- **Bilder nur mit Erlaubnis:** Neue Händler- oder Weingutbilder kommen nur dazu, wenn die Quelle in `bildrechte.json` unter «erlaubt» steht (schriftliche Zusage des Rechteinhabers, siehe `tools/bildrechte.py`). Sonst `img` weglassen; die App zeigt dann ein neutrales Flaschensymbol.
+- **Bilder nur mit Erlaubnis:** Neue Händler- oder Weingutbilder kommen nur dazu, wenn die Quelle in `bildrechte.json` unter «erlaubt» steht (schriftliche Zusage des Rechteinhabers, siehe `tools/bildrechte.py`). Sonst `img` weglassen; die App zeigt dann eine neutrale 3D-Flasche.
 - `img` (nur mit Erlaubnis): `cat/<id>.jpg` im Repo, 360×360 JPEG, weisser Hintergrund, Flasche zugeschnitten und zentriert (PNG-Transparenz auf Weiss). Bildquelle: og:image oder Produktbild der Shop-Seite. Platzhalterbilder («Bild folgt», Logo) weglassen; erkennbar daran, dass viele verschiedene Produkte dasselbe Bild haben. Bild-CDNs (z. B. `dm.emea.cms.aldi.cx`, `imgproxy-retcat.assets.schwarz`, `denner.imgix.net`) brauchen eine eigene Host-Freigabe.
 - Der Name kommt ohne Jahrgang, wenn sich dieser abtrennen lässt.
 - Den Preis pro Flasche angeben. Kartons und Mehrfachpackungen umrechnen.

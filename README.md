@@ -10,7 +10,7 @@ Das Freistellen von Flaschenfotos nutzt [@imgly/background-removal](https://gith
 
 ## Bildrechte
 
-Flaschenbilder kommen von den Nutzerinnen und Nutzern selbst (eigene Fotos, bleiben auf dem Gerät) oder von Händlern und Weingütern, die sie freigegeben haben. Ohne Freigabe zeigt das Verzeichnis ein neutrales Flaschensymbol. Alle Rechte an Bildern, Marken und Etiketten bleiben bei ihren Inhabern.
+Flaschenbilder kommen von den Nutzerinnen und Nutzern selbst (eigene Fotos, bleiben auf dem Gerät) oder von Händlern und Weingütern, die sie freigegeben haben. Ohne Freigabe zeigt die App eine neutrale 3D-Flasche mit dem Namen des Weins (`lib/flasche3d.js`, gerendert mit [three.js](https://threejs.org), MIT). Alle Rechte an Bildern, Marken und Etiketten bleiben bei ihren Inhabern.
 
 **Bild entfernen lassen / Image removal request:** In der App unter Profil → «Bildrechte» oder per E-Mail an [zaddyp.weinkeller@gmail.com](mailto:zaddyp.weinkeller@gmail.com), mit Name des Weins oder Link zum Bild und einem Hinweis auf die Rechte. Bitte keine persönlichen Daten in öffentliche Issues schreiben.
 
