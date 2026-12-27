@@ -81,7 +81,7 @@ jobs:
             try { sources = [...new Set(JSON.parse(fs.readFileSync('catalog.json', 'utf8')).map(x => x.source))]; } catch (e) { core.warning('catalog.json nicht lesbar: ' + e.message); }
             const dup = sources.find(s => norm(s) === norm(name) || (norm(name).length > 3 && (norm(s).includes(norm(name)) || norm(name).includes(norm(s)))));
             if (dup) {
-              await say(`Ein Verzeichnis «${dup}» gibt es bereits in der App (Profil → Weinverzeichnis). Falls du etwas anderes meinst, ergänze bitte eine Bemerkung. Die Anfrage bleibt offen und wird vom Betreiber geprüft.`);
+              await say(`Ein Verzeichnis «${dup}» gibt es bereits in der App («Mehr» → Weinverzeichnis). Falls du etwas anderes meinst, ergänze bitte eine Bemerkung. Die Anfrage bleibt offen und wird vom Betreiber geprüft.`);
               await github.rest.issues.addLabels({owner, repo, issue_number: n, labels: ['duplikat-verdacht']});
             }
 
@@ -254,7 +254,7 @@ jobs:
 
   ablehnen:
     # Nicht umsetzbar: der Besitzer setzt das Label «nicht-moeglich».
-    # Die Anfrage kommt in anfragen.json (in der App: Profil -> Weinverzeichnis -> «Bereits angefragt, nicht umsetzbar»).
+    # Die Anfrage kommt in anfragen.json (in der App: «Mehr» -> Weinverzeichnis -> «Bereits angefragt, nicht umsetzbar»).
     # Gespeichert wird nur der Name des Verzeichnisses, der Grund und das Datum, keine Angaben zur anfragenden Person.
     if: github.event.action == 'labeled' && github.event.label.name == 'nicht-moeglich' && github.actor == github.repository_owner && contains(github.event.issue.labels.*.name, 'verzeichnis-anfrage')
     runs-on: ubuntu-latest
@@ -285,6 +285,6 @@ jobs:
             await github.rest.repos.createOrUpdateFileContents({owner, repo, path, branch: 'main', sha,
               message: `Anfrage #${n} nicht umsetzbar: ${name}`,
               content: Buffer.from(JSON.stringify(data, null, 1) + '\n').toString('base64')});
-            await github.rest.issues.createComment({owner, repo, issue_number: n, body: `Nicht umsetzbar. «${name}» steht jetzt in der App unter Profil → Weinverzeichnis → «Bereits angefragt, nicht umsetzbar» (Grund: ${grund}).`});
+            await github.rest.issues.createComment({owner, repo, issue_number: n, body: `Nicht umsetzbar. «${name}» steht jetzt in der App unter «Mehr» → Weinverzeichnis → «Bereits angefragt, nicht umsetzbar» (Grund: ${grund}).`});
             try { await github.rest.issues.removeLabel({owner, repo, issue_number: n, name: 'wartet-auf-freigabe'}); } catch (e) {}
             await github.rest.issues.update({owner, repo, issue_number: n, state: 'closed', state_reason: 'not_planned'});

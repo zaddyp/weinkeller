@@ -1,7 +1,7 @@
 
 # Weinverzeichnis für die Weinkeller-App erstellen
 
-Ziel: Das Sortiment eines Weinhändlers oder Weinguts als Datei liefern, die man in der Weinkeller-App unter Profil → Weinverzeichnis → «Verzeichnis einlesen» importieren kann (Excel), oder als JSON für den fest eingebauten Katalog (Repo `zaddyp/weinkeller`, Datei `catalog.json`).
+Ziel: Das Sortiment eines Weinhändlers oder Weinguts als Datei liefern, die man in der Weinkeller-App unter «Mehr» → Weinverzeichnis → «Verzeichnis einlesen» importieren kann (Excel), oder als JSON für den fest eingebauten Katalog (Repo `zaddyp/weinkeller`, Datei `catalog.json`).
 
 Sprache der Texte: Deutsch, Schweizer Schreibweise (immer «ss», nie «ß»).
 
@@ -78,7 +78,7 @@ JSON, ein Objekt pro Wein:
 
 `Name | Produzent | Händler | Traubensorte | Art | Label / Appellation | Region | Land | Jahrgang | Volumen (l) | Alkohol (%) | Preis | Währung | Trinkbar ab | Trinkbar bis | Beschrieb`
 
-«Art» wird als Wort geschrieben: Rotwein, Weisswein, Rosé, Schaumwein oder Süsswein. In der App: Profil → Weinverzeichnis → «Verzeichnis einlesen», dann einen Namen für das Verzeichnis vergeben.
+«Art» wird als Wort geschrieben: Rotwein, Weisswein, Rosé, Schaumwein oder Süsswein. In der App: «Mehr» → Weinverzeichnis → «Verzeichnis einlesen», dann einen Namen für das Verzeichnis vergeben.
 
 **B) Für den fest eingebauten Katalog:** JSON nach dem Schema oben. Im Build mit dem bestehenden `catalog.json` zusammenführen. Danach in der App ergänzen:
 - `SRC_LABEL` um den Anzeigenamen der Quelle,
@@ -104,7 +104,7 @@ Im Repo `zaddyp/weinkeller` ist `catalog.json` die massgebende Quelle (nicht meh
   - Riem & Daepp: `/2-shop?page=N`, `regular-price` für Aktionen.
   - Aldi, Cascina Principe, Cascina Cerutti: statisch, nur von Hand (gespeicherte Seiten bzw. Weingut-Seite).
 - Merge-Regeln: Bestehende Einträge behalten alle gepflegten Felder (Name, Beschrieb, Bild …); aktualisiert werden nur Preis (immer der Normalpreis, nie der Aktionspreis), Währung und Link. Neue Weine kommen dazu. Entfernt wird nur, wenn die Abfrage vollständig war (mindestens 70 % der bisherigen Anzahl gesehen); fehlende Mövenpick-Weine vorher auf der Produktseite prüfen. Mini-Regel anwenden, Bilder neuer Weine nur für Quellen mit Erlaubnis laden (`bildrechte.json`), gesperrte Bilder löschen, Bilder entfernter Weine löschen. Dateien nur schreiben, wenn sich etwas geändert hat.
-- `catalog_meta.json`: `{"sources":{"<Quelle>":{updated, count, ok, auto, error?}}}`. Die App zeigt im Profil pro Verzeichnis «letztmals aktualisiert am TT.MM.JJJJ», bei `auto:false` «(manuell)», bei `ok:false` den Hinweis, dass alte Daten bleiben.
+- `catalog_meta.json`: `{"sources":{"<Quelle>":{updated, count, ok, auto, error?}}}`. Die App zeigt unter «Mehr» pro Verzeichnis «letztmals aktualisiert am TT.MM.JJJJ», bei `auto:false` «(manuell)», bei `ok:false` den Hinweis, dass alte Daten bleiben.
 - `aktionen.json`: `{updated, source, items:[{id, source, name, price, regularPrice, discount, validFrom?, validTo?, volume, url, channel}], prices, range}`. Die App ordnet Aktionen über `id`, die Zuordnung `catId` des Kellerweins oder (Denner) den Namen zu.
 - Service Worker: `catalog.json`, `catalog_meta.json` und `aktionen.json` immer zuerst aus dem Netz laden, sonst kommen die Aktualisierungen nicht an. Die App lädt alles von der eigenen Adresse; vom Handy wird nichts gesendet.
 

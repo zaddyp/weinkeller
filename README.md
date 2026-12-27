@@ -4,7 +4,7 @@ Eine kleine Web-App für den eigenen Weinkeller: Weine erfassen, Fotos, Trinkfen
 
 Alle Daten bleiben lokal im Browser des Geräts (IndexedDB). Dieses Repository enthält nur die leere App, keine persönlichen Daten.
 
-Privates Hobbyprojekt für einen kleinen Kreis von Weinkennerinnen und Weinkennern: kostenlos, ohne Werbung und ohne kommerziellen Zweck. Der Betreiber erhält von niemandem eine Vergütung. Nutzungsbedingungen, Datenschutz und Bildrechte stehen in der App im Profil unter «Rechtliches und Kontakt» (`TERMS`, `PRIVACY` und `showRights` in `index.html`; bei wesentlichen Änderungen `TERMS_V` erhöhen).
+Privates Hobbyprojekt für einen kleinen Kreis von Weinkennerinnen und Weinkennern: kostenlos, ohne Werbung und ohne kommerziellen Zweck. Der Betreiber erhält von niemandem eine Vergütung. Nutzungsbedingungen, Datenschutz und Bildrechte stehen in der App unter «Mehr» → «Rechtliches und Kontakt» (`TERMS`, `PRIVACY` und `showRights` in `index.html`; bei wesentlichen Änderungen `TERMS_V` erhöhen).
 
 Auf dem iPhone: Seite in Safari öffnen → Teilen → «Zum Home-Bildschirm».
 
@@ -12,9 +12,9 @@ Das Freistellen von Flaschenfotos nutzt [@imgly/background-removal](https://gith
 
 ## Bildrechte
 
-Flaschenbilder kommen von den Nutzerinnen und Nutzern selbst (eigene Fotos, bleiben auf dem Gerät) oder von Händlern und Weingütern, die sie freigegeben haben. Ohne Freigabe zeigt die App eine neutrale 3D-Flasche mit dem Namen des Weins (`lib/flasche3d.js`, 21 Formen, passend zum Umriss im Foto oder zu Art und Herkunft, gerendert mit [three.js](https://threejs.org), MIT). Aus Fotos im Keller schneidet die App das Etikett auf dem Gerät aus (`lib/etikett.js`: sucht die Etikettkanten, gleicht Schräglage und Wölbung aus) und legt es auf die 3D-Flasche; das Foto bleibt gespeichert. Die Kamera in der App (`camOpen` in `index.html`) zeigt dafür einen Rahmen in Etikettgrösse; das Bild bleibt auf dem Gerät. Form, Farben und Etikett lassen sich pro Wein selbst wählen (`w.look`). Schaltet jemand unter Profil → Weinverzeichnis die Händlerbilder eines Verzeichnisses ein, lädt das Gerät sie direkt vom Server des Händlers, nur zum Anzeigen. `bildlinks.json` enthält dafür nur die Adressen, die wöchentliche Aktualisierung ergänzt sie. Eine private Bilddatei (`tools/bilderdatei.py`) kann jede Person für sich einlesen; sie gehört nie ins Repository. Alle Rechte an Bildern, Marken und Etiketten bleiben bei ihren Inhabern.
+Flaschenbilder kommen von den Nutzerinnen und Nutzern selbst (eigene Fotos, bleiben auf dem Gerät) oder von Händlern und Weingütern, die sie freigegeben haben. Ohne Freigabe zeigt die App eine neutrale 3D-Flasche mit dem Namen des Weins (`lib/flasche3d.js`, 21 Formen, passend zum Umriss im Foto oder zu Art und Herkunft, gerendert mit [three.js](https://threejs.org), MIT). Aus Fotos im Keller schneidet die App das Etikett auf dem Gerät aus (`lib/etikett.js`: sucht die Etikettkanten, gleicht Schräglage und Wölbung aus) und legt es auf die 3D-Flasche; das Foto bleibt gespeichert. Die Kamera in der App (`camOpen` in `index.html`) zeigt dafür einen Rahmen in Etikettgrösse; das Bild bleibt auf dem Gerät. Form, Farben und Etikett lassen sich pro Wein selbst wählen (`w.look`). Schaltet jemand unter «Mehr» → Weinverzeichnis die Händlerbilder eines Verzeichnisses ein, lädt das Gerät sie direkt vom Server des Händlers, nur zum Anzeigen. `bildlinks.json` enthält dafür nur die Adressen, die wöchentliche Aktualisierung ergänzt sie. Eine private Bilddatei (`tools/bilderdatei.py`) kann jede Person für sich einlesen; sie gehört nie ins Repository. Alle Rechte an Bildern, Marken und Etiketten bleiben bei ihren Inhabern.
 
-**Bild entfernen lassen / Image removal request:** In der App unter Profil → «Rechtliches und Kontakt» → «Bildrechte» oder per E-Mail an [zaddyp.weinkeller@gmail.com](mailto:zaddyp.weinkeller@gmail.com), mit Name des Weins oder Link zum Bild und einem Hinweis auf die Rechte. Bitte keine persönlichen Daten in öffentliche Issues schreiben.
+**Bild entfernen lassen / Image removal request:** In der App unter «Mehr» → «Rechtliches und Kontakt» → «Bildrechte» oder per E-Mail an [zaddyp.weinkeller@gmail.com](mailto:zaddyp.weinkeller@gmail.com), mit Name des Weins oder Link zum Bild und einem Hinweis auf die Rechte. Bitte keine persönlichen Daten in öffentliche Issues schreiben.
 
 Für den Betreiber:
 
@@ -23,14 +23,14 @@ Für den Betreiber:
 
 ## Neues Weinverzeichnis anfragen
 
-In der App: Profil → Weinverzeichnis → «Neues Verzeichnis anfragen». Die Person gibt Verzeichnis (Name, Website/Adresse, Bemerkung) sowie Vor-/Nachname und E-Mail an. **Per E-Mail senden** öffnet ihr Mailprogramm mit einer fertigen Mail an die Weinkeller-Adresse (`CONTACT.mail` in der App). Name und E-Mail gehen nur an den Betreiber; App und GitHub speichern sie nicht. Ohne eingetragene Adresse wird der Text geteilt oder kopiert.
+In der App: «Mehr» → Weinverzeichnis → «Neues Verzeichnis anfragen». Die Person gibt Verzeichnis (Name, Website/Adresse, Bemerkung) sowie Vor-/Nachname und E-Mail an. **Per E-Mail senden** öffnet ihr Mailprogramm mit einer fertigen Mail an die Weinkeller-Adresse (`CONTACT.mail` in der App). Name und E-Mail gehen nur an den Betreiber; App und GitHub speichern sie nicht. Ohne eingetragene Adresse wird der Text geteilt oder kopiert.
 
 Ablauf (`.github/workflows/verzeichnis-anfrage.yml`):
 
 1. Die Mail enthält einen Link «Prüfung starten». Der Besitzer tippt ihn an und eröffnet damit ein vorausgefülltes Issue (nur Verzeichnisangaben, keine Personendaten).
 2. Automatische Prüfung (Pflichtfelder, Duplikate) und danach eine günstige **Vorprüfung mit Claude Haiku** (Zugang, robots.txt, Bot-Schutz, Anzahl Weine, Aufwand, Kostenschätzung) als Kommentar. Das Label `pruefen` startet sie erneut.
 3. Der Besitzer setzt das Label `freigegeben`. Claude Sonnet erstellt das Verzeichnis nach `docs/verzeichnis-erstellen.md`. Der Workflow prüft die Dateien (nur `catalog.json`, `catalog_meta.json`, `cat/`, gültiges JSON), committet auf `main`, kommentiert und schliesst das Issue. GitHub benachrichtigt den Besitzer per Mail.
-   Nicht umsetzbar? Statt `freigegeben` das Label `nicht-moeglich` setzen (optional vorher Kommentar «Grund: …»). Der Workflow trägt Name, Grund und Datum in `anfragen.json` ein, kommentiert und schliesst das Issue. Die App zeigt die Liste unter Profil → Weinverzeichnis → «Bereits angefragt, nicht umsetzbar».
+   Nicht umsetzbar? Statt `freigegeben` das Label `nicht-moeglich` setzen (optional vorher Kommentar «Grund: …»). Der Workflow trägt Name, Grund und Datum in `anfragen.json` ein, kommentiert und schliesst das Issue. Die App zeigt die Liste unter «Mehr» → Weinverzeichnis → «Bereits angefragt, nicht umsetzbar».
 4. Der Besitzer antwortet der anfragenden Person auf ihre ursprüngliche Mail.
 
 Einrichtung:
