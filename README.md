@@ -4,6 +4,8 @@ Eine kleine Web-App für den eigenen Weinkeller: Weine erfassen, Fotos, Trinkfen
 
 Alle Daten bleiben lokal im Browser des Geräts (IndexedDB). Dieses Repository enthält nur die leere App, keine persönlichen Daten.
 
+Privates Hobbyprojekt für einen kleinen Kreis von Weinkennerinnen und Weinkennern: kostenlos, ohne Werbung und ohne kommerziellen Zweck. Der Betreiber erhält von niemandem eine Vergütung. Nutzungsbedingungen, Datenschutz und Bildrechte stehen in der App ganz unten im Profil (`TERMS`, `PRIVACY` und `showRights` in `index.html`; bei wesentlichen Änderungen `TERMS_V` erhöhen).
+
 Auf dem iPhone: Seite in Safari öffnen → Teilen → «Zum Home-Bildschirm».
 
 Das Freistellen von Flaschenfotos nutzt [@imgly/background-removal](https://github.com/imgly/background-removal-js) (AGPL-3.0); die Dateien liegen unverändert in `lib/bgr.js` und `bgr/`.
