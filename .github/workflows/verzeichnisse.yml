@@ -50,7 +50,7 @@ jobs:
         if: steps.gate.outputs.run == 'yes'
         run: |
           TZ=Europe/Zurich date +%F > .github/verzeichnisse_lastrun
-          git add -A catalog.json catalog_meta.json aktionen.json cat .github/verzeichnisse_lastrun
+          git add -A bildlinks.json catalog.json catalog_meta.json aktionen.json cat .github/verzeichnisse_lastrun
           if git diff --cached --quiet; then echo "keine Änderung"; exit 0; fi
           git config user.name "weinkeller-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

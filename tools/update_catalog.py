@@ -1359,6 +1359,35 @@ def download_images(root, catalog, img_urls, stats, rights):
     return written
 
 
+# ==================================================================== bildlinks.json
+# Nur die Adresse des Bildes beim Händler, nie das Bild selbst. Die App lädt es auf Wunsch der Nutzer direkt von dort.
+# Neue Hosts zusätzlich in index.html eintragen (Content-Security-Policy «img-src» und LIVE_HOSTS).
+def load_links(root):
+    return load_json(os.path.join(root, 'bildlinks.json'), {}) or {}
+
+
+def small_url(u):
+    """Kleinere Fassung, wo der Bilddienst des Händlers sie anbietet."""
+    if u.startswith('https://denner.imgix.net/'):
+        return u.split('?')[0] + '?w=480&auto=format'
+    return re.sub(r'^(https://dm\.emea\.cms\.aldi\.cx/.*/scaleWidth/)\d+/', r'\g<1>480/', u)
+
+
+def merge_links(root, catalog, img_urls, rights):
+    """bildlinks.json {Quelle: {id: url}}: neue Adressen ergänzen, entfernte und gesperrte Weine streichen."""
+    old = load_links(root)
+    new = {}
+    for e in catalog:
+        src, i = e.get('source'), e['id']
+        u = img_urls.get(i) or (old.get(src) or {}).get(i)
+        if u and u.startswith('https://') and not PLACEHOLDER_URL_RE.search(u) and not bildrechte.is_blocked(rights, e):
+            new.setdefault(src, {})[i] = small_url(u)
+    if new != old:
+        write_text(os.path.join(root, 'bildlinks.json'), json.dumps(new, ensure_ascii=False, separators=(',', ':')) + '\n')
+        return True
+    return False
+
+
 # ========================================================================== files
 def load_json(path, default):
     try:
@@ -1443,6 +1472,7 @@ def main(argv):
 
     baseline_ak = git_head_json(root, 'aktionen.json') or aktionen_raw
     rights = bildrechte.load_rights(root)
+    links = load_links(root)
     today = dt.date.today().isoformat()
     new_sources = {}
     all_promos = {}
@@ -1455,8 +1485,10 @@ def main(argv):
         try:
             ctx = {'catalog': catalog, 'aktionen_raw': aktionen_raw,
                    'existing_ids': {e['id'] for e in catalog},
-                   'ids_without_image': {e['id'] for e in catalog if e.get('source') == src and bildrechte.may_fetch(rights, e)
-                                         and not os.path.exists(os.path.join(cat_dir, e['id'] + '.jpg'))}}
+                   'ids_without_image': {e['id'] for e in catalog if e.get('source') == src and not bildrechte.is_blocked(rights, e)
+                                         and (e['id'] not in (links.get(src) or {}) or (
+                                             bildrechte.may_fetch(rights, e)
+                                             and not os.path.exists(os.path.join(cat_dir, e['id'] + '.jpg'))))}}
             log(f"== {src}")
             res = FETCHERS[src](ctx)
             if not res['seen']:
@@ -1548,6 +1580,8 @@ def main(argv):
 
     # ---- write only what changed
     written = []
+    if merge_links(root, catalog, img_urls, rights):
+        written.append('bildlinks.json')
     cat_text = dump_catalog(catalog)
     cat_changed = cat_text != old_text
     if cat_changed:

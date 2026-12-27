@@ -28,7 +28,7 @@ jobs:
         run: python3 tools/bildrechte.py . --bild="$BILD" --quelle="$QUELLE"
       - name: Speichern
         run: |
-          git add -A catalog.json bildrechte.json cat
+          git add -A bildlinks.json catalog.json bildrechte.json cat
           if git diff --cached --quiet; then echo "keine Änderung"; exit 0; fi
           git config user.name "weinkeller-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

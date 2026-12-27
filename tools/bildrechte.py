@@ -89,6 +89,14 @@ def main(argv):
                 os.remove(os.path.join(a.root, 'cat', f))
                 n += 1
 
+    links_path = os.path.join(a.root, 'bildlinks.json')
+    if os.path.exists(links_path):    # auch den Link zum Bild beim Händler streichen
+        with open(links_path, encoding='utf-8') as fh:
+            links = json.load(fh)
+        links = {s: {i: u for i, u in m.items() if i not in g['bilder']} for s, m in links.items() if s not in g['quellen']}
+        with open(links_path, 'w', encoding='utf-8') as fh:
+            fh.write(json.dumps(links, ensure_ascii=False, separators=(',', ':')) + '\n')
+
     with open(cat_path, 'w', encoding='utf-8') as fh:
         fh.write(json.dumps(catalog, ensure_ascii=False, separators=(',', ':')) + '\n')
     with open(os.path.join(a.root, 'bildrechte.json'), 'w', encoding='utf-8') as fh:
