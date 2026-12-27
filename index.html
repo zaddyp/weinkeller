@@ -1210,7 +1210,7 @@ function renderStats(){
   $('#stats [data-status]').onclick=()=>{ state.status=state.status==='due'?'':'due'; state.sort='drink'; $('#sort').value='drink'; renderList(); };
 }
 function showValue(list){
-  const vs=valueSummary(list); const rows=Object.entries(vs.per).sort((a,b)=>a[0]==='CHF'?-1:1).map(([c,x])=>`<div class="statrow" style="grid-template-columns:1fr auto"><span>${x.b} Flaschen (${x.n} Weine) in ${c}</span><b>${esc(fmtMoney(x.v,c))}</b></div>`).join('');
+  const vs=valueSummary(list); const rows=Object.entries(vs.per).sort((a,b)=>a[0]==='CHF'?-1:1).map(([c,x])=>`<div class="statrow" style="grid-template-columns:1fr auto"><span>${x.b} Flaschen (${x.n} Weine) in ${esc(c)}</span><b>${esc(fmtMoney(x.v,c))}</b></div>`).join('');
   infoDialog('Gesamtwert',`${rows}<div class="statrow" style="grid-template-columns:1fr auto;border-top:.5px solid var(--line);padding-top:8px;margin-top:8px"><span><b>Total in CHF</b></span><b>${esc(fmtMoney(vs.chf,'CHF'))}</b></div>
     <p class="hint">${esc(T('EUR-Kurs {r} (1 EUR = {r} CHF, {s}). Einstellbar unter Profil → Einstellungen.',{r:vs.rate.toFixed(4),s:eurSource()}))}${vs.other.length?' '+esc(T('{x} ist im Total nicht enthalten.',{x:vs.other.join(', ')})):''} ${esc(T('Grundlage ist der erfasste Kaufpreis pro Flasche.'))}</p>`);
 }
@@ -2228,7 +2228,7 @@ async function readImport(file){
       if(val('seller')!==''&&!o.producer&&!o.dealer) Object.assign(o,splitSeller(val('seller')));
       const vg=val('vintage'); if(typeof vg==='number'||/^\d{4}$/.test(String(vg))) o.vintage=+vg; else if(vg) o.vintageNote=/o\.?\s*jg/i.test(vg)?'ohne Jahrgang':String(vg);
       let vol=val('volume'); if(typeof vol==='string') vol=parseFloat(vol.replace(',','.')); if(vol>10) vol=vol/(vol>=100?1000:100); if(vol) o.volume=vol; // ml/cl → l
-      let alc=val('alcohol'); if(typeof alc==='string') alc=parseFloat(alc.replace(',','.').replace('%','')); if(alc!==''&&!isNaN(alc)) o.alcohol=alc<1?Math.round(alc*1000)/10:alc;
+      let alc=val('alcohol'); if(typeof alc==='string') alc=parseFloat(alc.replace(',','.').replace(/%/g,'')); if(alc!==''&&!isNaN(alc)) o.alcohol=alc<1?Math.round(alc*1000)/10:alc;
       let pr=val('price'); if(typeof pr==='string') pr=parseFloat(pr.replace(/[^\d.,-]/g,'').replace(',','.')); if(pr!==''&&!isNaN(pr)) o.price=pr;
       if(!o.currency){ const pc=get('price'); o.currency=curFromFormat(pc&&pc.z)||curFromFormat(pc&&pc.w)||'CHF'; }
       const q=val('quantity'); o.quantity=q===''?1:(parseInt(q)||0);
