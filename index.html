@@ -453,7 +453,7 @@ table.preview th,table.preview td{border-bottom:.5px solid var(--line);padding:5
 #dlgMatch .mrow .t{font-weight:600}
 #dlgMatch .mrow .s{font-size:13px;color:var(--muted)}
 .akthint b{color:var(--bad);font-size:13px;white-space:nowrap}
-.dlg-head .mkb[hidden]{display:none}.mkb[aria-pressed=true]{color:var(--wine)!important}.mkb[aria-pressed=true] svg{fill:currentColor}
+#dlgForm:not(:has(.cwine)) #fmMerk{display:none}.mkb[aria-pressed=true]{color:var(--wine)!important}.mkb[aria-pressed=true] svg{fill:currentColor}
 .mklist .catitem{padding:11px 2px;border-radius:0;border-bottom:1px solid var(--line)}.mklist .catitem:last-child{border-bottom:0}.mklist .catitem>div{flex:1;min-width:0}
 .mklist .mkb{flex:none;width:38px;height:38px;padding:0;border:0;border-radius:999px;background:var(--fill);color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}.mklist .mkb svg{width:18px;height:18px}
 .chip.akt{color:var(--bad)}
@@ -1143,7 +1143,7 @@ dialog.ho-over{top:var(--ho-t)!important;bottom:auto!important;max-height:var(--
 </dialog>
 
 <datalist id="dl-ausbau"><option>Stahltank</option><option>Barrique</option><option>Grosses Holzfass</option><option>Holzfass</option><option>Teilweise Holzfass</option><option>Amphore</option><option>Beton</option></datalist>
-<dialog id="dlgForm"><form method="dialog" id="fmForm"><div class="dlg-head"><h2 id="fmTitle"></h2><button type="button" class="mkb" id="fmMerk" hidden></button><button type="button" data-close aria-label="Schliessen"><i data-i="x"></i></button></div><div class="dlg-body"><div id="fmBody"></div><div class="row acts" style="margin-top:14px"><button type="button" class="btn" data-close id="fmCancel">Abbrechen</button><button class="btn primary" id="fmOk" value="ok">OK</button></div></div></form></dialog>
+<dialog id="dlgForm"><form method="dialog" id="fmForm"><div class="dlg-head"><h2 id="fmTitle"></h2><button type="button" class="mkb" id="fmMerk"></button><button type="button" data-close aria-label="Schliessen"><i data-i="x"></i></button></div><div class="dlg-body"><div id="fmBody"></div><div class="row acts" style="margin-top:14px"><button type="button" class="btn" data-close id="fmCancel">Abbrechen</button><button class="btn primary" id="fmOk" value="ok">OK</button></div></div></form></dialog>
 <dialog id="dlgDocs"><div class="dlg-head"><h2 id="docTitle">Anleitung</h2><button type="button" data-close aria-label="Schliessen"><i data-i="x"></i></button></div><div class="dlg-body"><input type="search" class="dsearch" id="docQ"><div class="dtoc" id="docToc"></div><div class="row" style="margin:0 0 10px"><button type="button" class="btn small" id="docAll"></button><button type="button" class="btn small" id="docNoneBtn"></button></div><div id="docList"></div></div></dialog>
 <dialog id="dlgTuts" aria-labelledby="tuTitle"><div class="dlg-head"><h2 id="tuTitle"></h2><button type="button" data-close aria-label="Schliessen"><i data-i="x"></i></button></div><div class="dlg-body" id="tuBody"></div></dialog>
 <dialog id="dlgCellars"><div class="dlg-head"><h2>Keller wählen</h2><button type="button" data-close aria-label="Schliessen"><i data-i="x"></i></button></div><div class="dlg-body" id="cellarPick"></div></dialog>
@@ -1554,7 +1554,7 @@ function showValue(list){
   infoDialog('Überblick',`${line('Weine',list.length)}${line('Länder',nl)}${line('Inhalt',t.liters.toLocaleString(LC,{maximumFractionDigits:1})+' l')}${line('Überfällig',list.filter(w=>drinkStatus(w).k==='over').reduce((n,w)=>n+(+w.quantity||0),0))}<h3 class="pm-h">${esc(T('Gesamtwert'))}</h3>${rows}<div class="statrow" style="grid-template-columns:1fr auto;border-top:.5px solid var(--line);padding-top:8px;margin-top:8px"><span><b>Total in CHF</b></span><b>${esc(fmtMoney(vs.chf,'CHF'))}</b></div>
     <p class="hint">${esc(T('EUR-Kurs {r} (1 EUR = {r} CHF, {s}). Einstellbar unter «Mehr» → EUR-Kurs und Aktionen.',{r:vs.rate.toFixed(4),s:eurSource()}))}${vs.other.length?' '+esc(T('{x} ist im Total nicht enthalten.',{x:vs.other.join(', ')})):''} ${esc(T('Grundlage ist der erfasste Kaufpreis pro Flasche.'))}</p>`);
 }
-function infoDialog(title,html){ const d=$('#dlgForm'); $('#fmMerk').hidden=true; $('#fmTitle').textContent=title; $('#fmBody').innerHTML=html; $('#fmOk').textContent='OK'; $('#fmForm').classList.add('info'); const f=$('#fmForm'); f.onsubmit=e=>{ e.preventDefault(); d.close(); }; d.onclose=()=>$('#fmForm').classList.remove('info'); d.showModal(); }
+function infoDialog(title,html){ const d=$('#dlgForm'); $('#fmTitle').textContent=title; $('#fmBody').innerHTML=html; $('#fmOk').textContent='OK'; $('#fmForm').classList.add('info'); const f=$('#fmForm'); f.onsubmit=e=>{ e.preventDefault(); d.close(); }; d.onclose=()=>$('#fmForm').classList.remove('info'); d.showModal(); }
 function renderFilters(){
   const counts={}; scoped().filter(w=>state.showEmpty||w.quantity>0).forEach(w=>counts[w.type]=(counts[w.type]||0)+(+w.quantity||0));
   const all=Object.values(counts).reduce((a,b)=>a+b,0);
@@ -1789,7 +1789,7 @@ const saveMerk=()=>DB.setMeta('merkliste',JSON.parse(JSON.stringify(MERK)));
 const isMerk=k=>MERK.some(m=>m.k===k);
 async function merkToggle(k,x){ const on=!isMerk(k); MERK=on?cleanMerk([...MERK,{k,d:today(),x}]):MERK.filter(m=>m.k!==k); toast(T(on?'Auf der Merkliste':'Von der Merkliste entfernt')); if(state.view==='cellar') renderList(); else merkHints(); await saveMerk(); }
 function merkBtn(b,k,x){ const draw=()=>{ const on=isMerk(k), l=T(on?'Von der Merkliste entfernen':'Auf die Merkliste setzen'); b.innerHTML=ic('bookmark'); b.setAttribute('aria-pressed',String(on)); b.setAttribute('aria-label',l); b.title=l; };
-  b.hidden=false; draw(); b.onclick=e=>{ e.preventDefault(); e.stopPropagation(); merkToggle(k,x); draw(); }; }
+  draw(); b.onclick=e=>{ e.preventDefault(); e.stopPropagation(); merkToggle(k,x); draw(); }; }
 function merkItems(){ const by=new Map(MERK.some(m=>m.k[0]==='c')?(CATALOG||[]).map(x=>[x.id,x]):[]); // Aktionen zuerst, dann nach Name
   return MERK.map(m=>{ const w=m.k[0]==='w'?wines.find(q=>q.id===m.k.slice(2)):null, x=w||(m.x?by.get(m.x.id)||m.x:null); return x&&{k:m.k,w,x,a:aktFor(x)}; }).filter(Boolean)
     .sort((a,b)=>!!b.a-!!a.a||String(a.x.name).localeCompare(String(b.x.name),LC)); }
@@ -1972,7 +1972,7 @@ function renderTitle(){
   const tab={know:'Wissen',discover:'Entdecken',data:'Mehr',...(multi?{}:{history:'Verlauf'})}[state.view]; $('#hTitle').classList.toggle('tab',!!tab);
   if(tab){ $('#hCellar').textContent=tab; $('#hOwner').style.display=$('.hchev').style.display='none'; }
 }
-function formDialog(title,html,okLabel='Speichern',info=false){ return new Promise(res=>{ const d=$('#dlgForm'); $('#fmMerk').hidden=true; $('#fmTitle').textContent=title; $('#fmBody').innerHTML=html; $('#fmOk').textContent=okLabel; $('#fmCancel').hidden=!!info; hydrateIcons(d);
+function formDialog(title,html,okLabel='Speichern',info=false){ return new Promise(res=>{ const d=$('#dlgForm'); $('#fmTitle').textContent=title; $('#fmBody').innerHTML=html; $('#fmOk').textContent=okLabel; $('#fmCancel').hidden=!!info; hydrateIcons(d);
   const f=$('#fmForm'); let done=false; f.onsubmit=e=>{ e.preventDefault(); done=true; const data=Object.fromEntries(new FormData(f).entries()); d.close(); res(data); };
   d.onclose=()=>{ if(!done) res(null); }; d.showModal(); setTimeout(()=>{ const i=$('#fmBody input:not([type=radio]):not([type=color]):not([type=search])'); if(i) i.focus(); },60); }); }
 async function purchaseDialog(w,pid){
@@ -3530,7 +3530,7 @@ function showCatWine(x){
     <p class="hint" style="margin:10px 0 0">${esc(T('Aromen, Speisen und Trinkfenster sind Richtwerte.'))}</p>`;
   formDialog(T('Wein im Verzeichnis'),html,T('In den Keller übernehmen'),false).then(r=>{ $('#fmCancel').textContent=T('Abbrechen'); if(r){ openEdit(makeWine({}),true); pickCat(x); } });
   $('#fmOk').innerHTML=ic('plus')+esc(T('In den Keller')); $('#fmCancel').textContent=T('Schliessen');
-  if(!x._own) merkBtn($('#fmMerk'),'c:'+x.id,x);
+  merkBtn($('#fmMerk'),'c:'+x.id,x);
   const im=$('#cwImg'); if(im) im.onclick=()=>showPhotos([im.getAttribute('src')],0,x.name+(x.vintage?' '+x.vintage:''));
   if($('#cwLab')) $('#cwLab').onclick=()=>afterForm(()=>catLabEdit(x));
   if($('#cwReport')) $('#cwReport').onclick=()=>afterForm(()=>rightsRequest(x));
