@@ -56,6 +56,12 @@ test('Angaben: neuere gewinnt, Wahl der Seite möglich', () => {
   const s = eins(a, b, { seite: 'l' }).wein; assert.equal(s.location, 'Regal A'); assert.equal(eins(b, s).wein.location, 'Regal A');
 });
 test('anderer Jahrgang, Produzent oder Keller ist ein anderer Wein', () => { const a = wein(); for (const o of [{ vintage: 2019 }, { producer: 'Bianchi' }, { cellar: 'c2' }, { volume: 1.5 }]) assert.equal(plane([a], [wein(o)]).neu.length, 1); });
+test('Sicherung als neuer Keller: eigene Einträge, der Keller hier bleibt unverändert, nochmals einlesen zählt nichts doppelt', () => {
+  const a = wein(), t = wein({ name: 'Tot' }), b = { ...k(a), cellar: 'neu', updatedAt: zeit(), quantity: 3 }, p = plane([a], [b, { ...t, cellar: 'neu' }], [t.id], ['neu']);
+  assert.equal(p.neu.length, 2); assert.equal(p.beide.length, 0); assert.equal(p.geloescht.length, 0); assert.notEqual(p.neu[0].id, a.id); assert.deepEqual(p.neu[0].aka, [a.id]);
+  assert.equal(plane([a, p.neu[0]], [b], [], ['neu']).unveraendert, 1);
+  const andere = plane([k(a)], [p.neu[0], a]); assert.equal(andere.unveraendert, 1); assert.equal(andere.neu.length, 1);
+});
 test('Keller zuordnen', () => assert.deepEqual(kellerZuordnung([{ id: 'main', name: 'Zuhause' }, { id: 'c1', name: 'Ferien' }], [{ id: 'main', name: 'ferien' }, { id: 'c9', name: 'Büro' }]), { main: 'c1', c9: '' }));
 test('Zufall: zwei Geräte, beliebige Änderungen, gegenseitiges Zusammenführen ergibt den wahren Bestand', () => {
   let s = 7; const z = n => (s = (s * 1103515245 + 12345) % 2147483648) % n;
