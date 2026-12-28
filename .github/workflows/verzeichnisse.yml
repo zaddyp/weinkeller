@@ -46,11 +46,14 @@ jobs:
       - name: Verzeichnisse aktualisieren (Denner, Mövenpick, Riem & Daepp, Flaschenpost, Martel, Schuler)
         if: steps.gate.outputs.run == 'yes'
         run: python3 tools/update_catalog.py .
+      - name: Umrisse für Bilder mit weissem Hintergrund (Riem & Daepp)
+        if: steps.gate.outputs.run == 'yes'
+        run: python3 tools/umrisse.py . || echo "Umrisse fehlgeschlagen, alte Daten bleiben"
       - name: Speichern
         if: steps.gate.outputs.run == 'yes'
         run: |
           TZ=Europe/Zurich date +%F > .github/verzeichnisse_lastrun
-          git add -A bildlinks.json catalog.json catalog_meta.json aktionen.json cat .github/verzeichnisse_lastrun
+          git add -A bildlinks.json umrisse.json catalog.json catalog_meta.json aktionen.json cat .github/verzeichnisse_lastrun
           if git diff --cached --quiet; then echo "keine Änderung"; exit 0; fi
           git config user.name "weinkeller-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
