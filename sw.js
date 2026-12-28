@@ -1,5 +1,5 @@
 // Offline-Cache für Mein Weinkeller. Bei jeder neuen Version VERSION erhöhen.
-const VERSION='wk-70';
+const VERSION='wk-72';
 const CUSTOM='wk-custom'; // eigenes App-Symbol und Manifest, von der Seite geschrieben
 const FOTOS='wk-fotos'; // bereits geladene Verzeichnisbilder: Kellerweine, die noch darauf zeigen, behalten so ihr Foto
 const CORE=['./','index.html','manifest.webmanifest','catalog.json','icons/icon-180.png','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png',
