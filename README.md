@@ -6,6 +6,8 @@ Alle Daten bleiben lokal im Browser des Geräts (IndexedDB). Dieses Repository e
 
 Privates Hobbyprojekt für einen kleinen Kreis von Weinkennerinnen und Weinkennern: kostenlos, ohne Werbung und ohne kommerziellen Zweck. Der Betreiber erhält von niemandem eine Vergütung. Nutzungsbedingungen, Datenschutz und Bildrechte stehen in der App unter «Mehr» → «Rechtliches und Kontakt» (`TERMS`, `PRIVACY` und `showRights` in `index.html`; bei wesentlichen Änderungen `TERMS_V` erhöhen).
 
+PDF-Rechnungen liest die App auf dem Gerät (`lib/rechnung.js`): [pdf.js](https://github.com/mozilla/pdf.js) 3.11.174 (Apache-2.0, `lib/pdf.min.js` und `lib/pdf.worker.min.js`) holt den Text, danach erkennt die App Positionen, Mengen und Preise und gleicht sie mit dem Verzeichnis ab. pdf.js lädt erst beim ersten Einlesen (rund 1,5 MB). `isEvalSupported:false` muss gesetzt bleiben (CVE-2024-4367).
+
 Auf dem iPhone: Seite in Safari öffnen → Teilen → «Zum Home-Bildschirm».
 
 Das Freistellen von Flaschenfotos nutzt [@imgly/background-removal](https://github.com/imgly/background-removal-js) (AGPL-3.0); die Dateien liegen unverändert in `lib/bgr.js` und `bgr/`.
