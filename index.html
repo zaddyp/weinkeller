@@ -2902,7 +2902,7 @@ function tonCard(x){ const {w,ph,sp,best,own}=x, t=TYPE[w.type]||{c:'#999'}, P=P
     ${best?line('users',best.s===1?`${esc(T('Mit {p} schon getrunken',{p:best.p}))} <span class="stars">${stars(best.r)}</span>`:esc(T('Ähnlich wie «{x}», mit {p} {n} von 5 Sternen',{x:best.w.name,p:best.p,n:best.r}))):''}
     ${own>=4&&!(best&&best.s===1)?line('star',`${esc(T('Von dir bewertet'))} <span class="stars">${stars(Math.round(own))}</span>`):''}
     ${!TON.dish&&(w.pairing||[]).length?line('fork',esc(w.pairing.slice(0,3).map(p=>T(p)).join(' · '))):''}
-    ${w.location?line('pin',esc(w.location)):''}</div><span class="qty" title="Flaschen">${w.quantity}</span></div>`; }
+    ${w.location?line('pin',esc(w.location)):''}</div><span class="qty" title="Flaschen">${+w.quantity||0}</span></div>`; }
 function openTonight(){ TON.skip=[]; const ppl=allPeople().slice(0,16); TON.ppl=TON.ppl.filter(p=>ppl.includes(p));
   const due=scoped().filter(w=>w.quantity>0&&['last','over'].includes(drinkStatus(w).k)), chip=(a,v,l)=>`<button type="button" class="chip" data-${a}="${esc(v)}">${esc(l)}</button>`;
   infoDialog(T('Was öffne ich heute?'),`<h3 class="pm-h ton1">${esc(T('Was gibt es zu essen?'))}</h3><div class="people">${DISHES.map(d=>chip('td',d[0],T(d[1]))).join('')}</div>
@@ -2915,8 +2915,8 @@ function openTonight(){ TON.skip=[]; const ppl=allPeople().slice(0,16); TON.ppl=
       ${neu.length?`<p class="hint">${esc(T('Noch keine Bewertung mit: {x}',{x:neu.join(', ')}))}</p>`:''}${more?`<button type="button" class="btn block" id="tonMore">${esc(T('Andere vorschlagen'))}</button>`:''}`;
     $$('#tonOut .wine').forEach(el=>{ const go=()=>{ tonFor={id:el.dataset.id,ppl:[...TON.ppl],d:today()}; $('#dlgForm').close(); openDetail(el.dataset.id); }; el.onclick=go; el.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } }; });
     if($('#tonMore')) $('#tonMore').onclick=()=>{ TON.skip.push(...l.map(x=>x.w.id)); draw(); }; };
-  $$('#fmBody [data-td]').forEach(b=>b.onclick=()=>{ TON.dish=TON.dish===b.dataset.td?'':b.dataset.td; TON.skip=[]; draw(); });
-  $$('#fmBody [data-tp]').forEach(b=>b.onclick=()=>{ const p=b.dataset.tp; TON.ppl=TON.ppl.includes(p)?TON.ppl.filter(x=>x!==p):[...TON.ppl,p]; TON.skip=[]; draw(); });
+  $$('#fmBody [data-td]').forEach((b,i)=>b.onclick=()=>{ const k=DISHES[i][0]; TON.dish=TON.dish===k?'':k; TON.skip=[]; draw(); });
+  $$('#fmBody [data-tp]').forEach((b,i)=>b.onclick=()=>{ const p=ppl[i]; TON.ppl=TON.ppl.includes(p)?TON.ppl.filter(x=>x!==p):[...TON.ppl,p]; TON.skip=[]; draw(); });
   if($('#tonDue')) $('#tonDue').onclick=()=>{ $('#dlgForm').close(); state.status='due'; state.sort='drink'; $('#sort').value='drink'; renderList(); };
   draw(); }
 /* ---------- Verlauf ---------- */
