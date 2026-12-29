@@ -12,7 +12,7 @@ Auf dem iPhone: Seite in Safari öffnen → Teilen → «Zum Home-Bildschirm».
 
 Das Freistellen von Flaschenfotos nutzt [@imgly/background-removal](https://github.com/imgly/background-removal-js) (AGPL-3.0); die Dateien liegen unverändert in `lib/bgr.js` und `bgr/`.
 
-Der 3D-Keller (`lib/keller3d.js`) lädt erst beim Öffnen und nutzt three.js samt `OrbitControls.js` und `RoomEnvironment.js` aus dessen Beispielen (MIT, nur der Import-Pfad ist angepasst). Räume, Regale und Plätze liegen je Keller unter `regale3d` in der Datenbank des Geräts und in der Sicherung.
+Der 3D-Keller (`lib/keller3d.js`) lädt erst beim Öffnen und nutzt three.js samt `OrbitControls.js` und `RoomEnvironment.js` aus dessen Beispielen (MIT, nur der Import-Pfad ist angepasst). Die Geometrie des Grundrisses steht in `lib/grundriss.js`, die Tests laufen mit `node --test tools/grundriss.test.mjs`. Räume, Regale und Plätze liegen je Keller unter `regale3d` in der Datenbank des Geräts und in der Sicherung.
 
 Ein Keller auf mehreren Geräten: Sicherung vom anderen Gerät unter «Mehr» → Datensicherung zusammenführen. Die Regeln dazu stehen in `lib/zusammenfuehren.js`, die Tests laufen mit `node --test tools/zusammenfuehren.test.mjs`.
 
