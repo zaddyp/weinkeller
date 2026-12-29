@@ -1,9 +1,9 @@
 // Offline-Cache für Mein Weinkeller. Bei jeder neuen Version VERSION erhöhen.
-const VERSION='wk-92';
+const VERSION='wk-93';
 const CUSTOM='wk-custom'; // eigenes App-Symbol und Manifest, von der Seite geschrieben
 const FOTOS='wk-fotos'; // bereits geladene Verzeichnisbilder: Kellerweine, die noch darauf zeigen, behalten so ihr Foto
 const CORE=['./','index.html','manifest.webmanifest','catalog.json','icons/icon-180.png','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png',
-  'lib/xlsx.full.min.js','lib/jspdf.umd.min.js','lib/jspdf.plugin.autotable.min.js','lib/flasche3d.js','lib/etikett.js','lib/etikett-arbeiter.js','lib/bilderdatei.js','lib/rechnung.js','lib/rechnungsfoto.js','lib/rueckblick.js','lib/zusammenfuehren.js','lib/three.module.min.js'];
+  'lib/xlsx.full.min.js','lib/jspdf.umd.min.js','lib/jspdf.plugin.autotable.min.js','lib/flasche3d.js','lib/etikett.js','lib/etikett-arbeiter.js','lib/bilderdatei.js','lib/freistellen.js','lib/rechnung.js','lib/rechnungsfoto.js','lib/rueckblick.js','lib/zusammenfuehren.js','lib/three.module.min.js'];
 self.addEventListener('install',e=>{ e.waitUntil(caches.open(VERSION).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())); });
 // Fotos und die Lesehilfen für Rechnungen (pdf.js 1,5 MB, Texterkennung 6 MB, erst bei Gebrauch geladen) überstehen ein Update
 async function keepPhotos(k){ const alt=await caches.open(k), neu=await caches.open(FOTOS);
@@ -16,7 +16,7 @@ self.addEventListener('fetch',e=>{
     e.respondWith(caches.open(CUSTOM).then(c=>c.match(url.origin+url.pathname)).then(hit=>hit||caches.match(req,{ignoreSearch:true}).then(h=>h||fetch(req))));
     return;
   }
-  if(/(aktionen|catalog|catalog_meta|anfragen|bildrechte|bildlinks)\.json$/.test(url.pathname)){ // immer zuerst Netz, damit Aktionen und Verzeichnisse aktuell sind
+  if(/(aktionen|catalog|catalog_meta|anfragen|bildrechte|bildlinks|umrisse)\.json$/.test(url.pathname)){ // immer zuerst Netz, damit Aktionen und Verzeichnisse aktuell sind
     e.respondWith(fetch(req).then(r=>{ if(r.ok){ const c=r.clone(); caches.open(VERSION).then(x=>x.put(req,c)); } return r; }).catch(()=>caches.match(req)));
     return;
   }
