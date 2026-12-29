@@ -1248,18 +1248,23 @@ def keep_volume(v, typ):
     return v >= 0.5 - 1e-6
 
 
-def merge_source(src, catalog, res, stats):
-    """Apply a fetch result to the catalog (in place). Returns removed ids."""
+def merge_source(src, catalog, res, stats, prev_updated=''):
+    """Apply a fetch result to the catalog (in place). Returns removed ids.
+
+    priceAt (YYYY-MM-DD) is only set on entries whose price was NOT confirmed in this run
+    (rotation of Martel/Schuler, failed pages); all others have the date of their source."""
     seen = res['seen']
     prev = [e for e in catalog if e.get('source') == src]
     prev_ids = {e['id'] for e in prev}
     price_changes = 0
     for e in prev:
-        s = seen.get(e['id'])
-        if not s:
-            continue
+        s = seen.get(e['id']) or {}
         p = s.get('price')
-        if isinstance(p, (int, float)) and p > 0:
+        if not (isinstance(p, (int, float)) and p > 0):
+            if prev_updated and isinstance(e.get('price'), (int, float)):
+                e.setdefault('priceAt', prev_updated[:10])
+        else:
+            e.pop('priceAt', None)
             p = round(float(p), 2)
             if not isinstance(e.get('price'), (int, float)) or abs(e['price'] - p) > 0.004:
                 e['price'] = p
@@ -1493,7 +1498,7 @@ def main(argv):
             res = FETCHERS[src](ctx)
             if not res['seen']:
                 raise RuntimeError("no products seen")
-            merge_source(src, catalog, res, stats)
+            merge_source(src, catalog, res, stats, prev_meta.get('updated') or '')
             all_promos[src] = res['promos']
             img_urls.update(res['img_urls'])
             stats['requests'] = res.get('requests', '')
