@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T21:31:01Z",
+ "updated": "2026-12-29T16:23:00Z",
  "source": "Denner, Mövenpick, Riem & Daepp, Flaschenpost",
  "items": [
   {
@@ -52,19 +52,6 @@
    "volume": 0.75,
    "url": "https://www.denner.ch/de/weinshop/arthur-metz-cuvee-prestige-brut-cremant-d-alsace-aop~p1028256",
    "channel": "stores",
-   "source": "Denner"
-  },
-  {
-   "id": "dn-1027303",
-   "name": "Epicuro Primitivo di Manduria DOP",
-   "price": 5.5,
-   "regularPrice": 9.95,
-   "discount": 44,
-   "validFrom": "2026-12-24",
-   "validTo": "2026-12-27",
-   "volume": 0.75,
-   "url": "https://www.denner.ch/de/weinshop/epicuro-primitivo-di-manduria-dop~p1027303",
-   "channel": "both",
    "source": "Denner"
   },
   {
@@ -640,6 +627,19 @@
    "channel": "online"
   },
   {
+   "id": "mp-0548722",
+   "source": "Mövenpick Wein",
+   "name": "2022 Château Chantalouette Pomerol AOC",
+   "price": 24.5,
+   "regularPrice": 49.0,
+   "discount": 50,
+   "validFrom": "",
+   "validTo": "",
+   "volume": 0.75,
+   "url": "https://www.moevenpick-wein.com/de/2022-chateau-chantalouette-pomerol-aoc.html",
+   "channel": "online"
+  },
+  {
    "id": "mp-1184222",
    "source": "Mövenpick Wein",
    "name": "2022 Montagne de Feu Vin de Volcan Languedoc AOC Pézenas",
@@ -650,6 +650,19 @@
    "validTo": "",
    "volume": 0.75,
    "url": "https://www.moevenpick-wein.com/de/2022-montagne-de-feu-vin-de-volcan-languedoc-aoc-pezenas-domaine-allegria-bio.html",
+   "channel": "online"
+  },
+  {
+   "id": "mp-0548723",
+   "source": "Mövenpick Wein",
+   "name": "2023 Château Chantalouette Pomerol AOC",
+   "price": 24.5,
+   "regularPrice": 45.0,
+   "discount": 45,
+   "validFrom": "",
+   "validTo": "",
+   "volume": 0.75,
+   "url": "https://www.moevenpick-wein.com/de/2023-chateau-chantalouette-pomerol-aoc.html",
    "channel": "online"
   },
   {
@@ -718,6 +731,19 @@
    "channel": "online"
   },
   {
+   "id": "mp-0535222",
+   "source": "Mövenpick Wein",
+   "name": "2022 Machete California Orin Swift Cellars",
+   "price": 49.9,
+   "regularPrice": 79.8,
+   "discount": 37,
+   "validFrom": "",
+   "validTo": "",
+   "volume": 0.75,
+   "url": "https://www.moevenpick-wein.com/de/2022-machete-california-orin-swift-cellars.html",
+   "channel": "online"
+  },
+  {
    "id": "mp-1306223",
    "source": "Mövenpick Wein",
    "name": "2023 L'Excellence Blanc Cru Classé Côtes de Provence AOP",
@@ -767,6 +793,19 @@
    "validTo": "",
    "volume": 0.75,
    "url": "https://www.moevenpick-wein.com/de/2025-rosso-di-notte-sicilia-doc-provinco.html",
+   "channel": "online"
+  },
+  {
+   "id": "mp-0311021",
+   "source": "Mövenpick Wein",
+   "name": "2021 Astrales Ribera del Duero DO Bodegas Astrales",
+   "price": 25.8,
+   "regularPrice": 39.8,
+   "discount": 35,
+   "validFrom": "",
+   "validTo": "",
+   "volume": 0.75,
+   "url": "https://www.moevenpick-wein.com/de/2021-astrales-ribera-del-duero-do-bodegas-astrales.html",
    "channel": "online"
   },
   {
@@ -900,6 +939,19 @@
    "channel": "online"
   },
   {
+   "id": "mp-0593124",
+   "source": "Mövenpick Wein",
+   "name": "2024 Lucente Toscana IGT",
+   "price": 19.9,
+   "regularPrice": 29.9,
+   "discount": 33,
+   "validFrom": "",
+   "validTo": "",
+   "volume": 0.75,
+   "url": "https://www.moevenpick-wein.com/de/2024-lucente-toscana-igt-tenuta-luce.html",
+   "channel": "online"
+  },
+  {
    "id": "mp-0529621",
    "source": "Mövenpick Wein",
    "name": "2021 Château de Nages JT Blanc Costières de Nîmes AOP (Bio)",
@@ -910,6 +962,19 @@
    "validTo": "",
    "volume": 0.75,
    "url": "https://www.moevenpick-wein.com/de/2021-chateau-de-nages-jt-blanc-costieres-de-nimes-aop-bio.html",
+   "channel": "online"
+  },
+  {
+   "id": "mp-0871722",
+   "source": "Mövenpick Wein",
+   "name": "2022 Marqués de Adrados VT Castilla",
+   "price": 12.9,
+   "regularPrice": 19.0,
+   "discount": 32,
+   "validFrom": "",
+   "validTo": "",
+   "volume": 0.75,
+   "url": "https://www.moevenpick-wein.com/de/2022-marques-de-adrados-vt-castilla.html",
    "channel": "online"
   },
   {
@@ -1602,6 +1667,19 @@
    "channel": "online"
   },
   {
+   "id": "mp-0348922",
+   "source": "Mövenpick Wein",
+   "name": "2022 Cabernet Sauvignon Napa Valley Robert Mondavi Winery",
+   "price": 35.8,
+   "regularPrice": 47.8,
+   "discount": 25,
+   "validFrom": "",
+   "validTo": "",
+   "volume": 0.75,
+   "url": "https://www.moevenpick-wein.com/de/2022-cabernet-sauvignon-napa-valley-robert-mondavi-winery.html",
+   "channel": "online"
+  },
+  {
    "id": "mp-0473422",
    "source": "Mövenpick Wein",
    "name": "2022 Château Pontet-Canet Grand Cru Classé Pauillac AOC (Bio)",
@@ -1612,6 +1690,19 @@
    "validTo": "",
    "volume": 0.75,
    "url": "https://www.moevenpick-wein.com/de/2022-chateau-pontet-canet-grand-cru-classe-pauillac-aoc-bio.html",
+   "channel": "online"
+  },
+  {
+   "id": "mp-0532722",
+   "source": "Mövenpick Wein",
+   "name": "2022 Duchesse Aurélie Pomerol AOC Ets Jean-Pierre Moueix",
+   "price": 29.9,
+   "regularPrice": 39.9,
+   "discount": 25,
+   "validFrom": "",
+   "validTo": "",
+   "volume": 0.75,
+   "url": "https://www.moevenpick-wein.com/de/2022-duchesse-aurelie-pomerol-aoc-ets-jean-pierre-moueix.html",
    "channel": "online"
   },
   {
@@ -1706,6 +1797,19 @@
    "channel": "online"
   },
   {
+   "id": "mp-0126024",
+   "source": "Mövenpick Wein",
+   "name": "2024 Château Pouilly Cuvée 1551 Pouilly-Fuissé AOC Famille Canal du Comet",
+   "price": 29.9,
+   "regularPrice": 39.9,
+   "discount": 25,
+   "validFrom": "",
+   "validTo": "",
+   "volume": 0.75,
+   "url": "https://www.moevenpick-wein.com/de/2024-chateau-pouilly-cuvee-1551-pouilly-fuisse-aoc-famille-canal-du-comet.html",
+   "channel": "online"
+  },
+  {
    "id": "mp-0949224",
    "source": "Mövenpick Wein",
    "name": "2024 Il Seggio Rosso Bolgheri DOC Marilisa Allegrini",
@@ -1716,6 +1820,19 @@
    "validTo": "",
    "volume": 0.75,
    "url": "https://www.moevenpick-wein.com/de/2024-il-seggio-rosso-bolgheri-doc-marilisa-allegrini-poggio-al-tesoro.html",
+   "channel": "online"
+  },
+  {
+   "id": "mp-0866824",
+   "source": "Mövenpick Wein",
+   "name": "2024 Others Grenache Côtes Catalanes IGP Dept 66",
+   "price": 29.8,
+   "regularPrice": 39.8,
+   "discount": 25,
+   "validFrom": "",
+   "validTo": "",
+   "volume": 0.75,
+   "url": "https://www.moevenpick-wein.com/de/2024-others-grenache-cotes-catalanes-igp-dept-66.html",
    "channel": "online"
   },
   {
@@ -1846,6 +1963,19 @@
    "validTo": "",
    "volume": 0.75,
    "url": "https://www.moevenpick-wein.com/de/2023-chateau-l-eglise-clinet-pomerol-aoc.html",
+   "channel": "online"
+  },
+  {
+   "id": "mp-0887425",
+   "source": "Mövenpick Wein",
+   "name": "2025 Prosecco Treviso DOC Brut Gold",
+   "price": 18.9,
+   "regularPrice": 25.0,
+   "discount": 24,
+   "validFrom": "",
+   "validTo": "",
+   "volume": 0.75,
+   "url": "https://www.moevenpick-wein.com/de/2025-prosecco-treviso-doc-brut-gold-bottega.html",
    "channel": "online"
   },
   {
@@ -2187,6 +2317,19 @@
    "channel": "online"
   },
   {
+   "id": "mp-0836622",
+   "source": "Mövenpick Wein",
+   "name": "2022 Cabanon Côtes du Roussillon Villages AOC Thunevin-Calvet",
+   "price": 14.8,
+   "regularPrice": 18.9,
+   "discount": 21,
+   "validFrom": "",
+   "validTo": "",
+   "volume": 0.75,
+   "url": "https://www.moevenpick-wein.com/de/2022-cabanon-cotes-du-roussillon-villages-aoc-thunevin-calvet.html",
+   "channel": "online"
+  },
+  {
    "id": "mp-0461322",
    "source": "Mövenpick Wein",
    "name": "2022 Château Cos d'Estournel 2e Cru Classé St-Estèphe AOC",
@@ -2353,6 +2496,19 @@
    "validTo": "",
    "volume": 0.75,
    "url": "https://www.moevenpick-wein.com/de/2023-vernaccia-san-gimignano-docg-fattoria-san-donato-bio.html",
+   "channel": "online"
+  },
+  {
+   "id": "mp-0836624",
+   "source": "Mövenpick Wein",
+   "name": "2024 Cabanon Côtes du Roussillon Villages AOC Thunevin-Calvet",
+   "price": 14.8,
+   "regularPrice": 18.9,
+   "discount": 21,
+   "validFrom": "",
+   "validTo": "",
+   "volume": 0.75,
+   "url": "https://www.moevenpick-wein.com/de/2024-cabanon-cotes-du-roussillon-villages-aoc-thunevin-calvet.html",
    "channel": "online"
   },
   {
@@ -3172,6 +3328,19 @@
    "validTo": "",
    "volume": 0.75,
    "url": "https://www.moevenpick-wein.com/de/2024-le-petit-coudoulis-blanc-cotes-du-rhone-aop-vignobles-de-l-estel.html",
+   "channel": "online"
+  },
+  {
+   "id": "mp-0179724",
+   "source": "Mövenpick Wein",
+   "name": "2024 Le Volte Toscana IGT",
+   "price": 19.5,
+   "regularPrice": 24.5,
+   "discount": 20,
+   "validFrom": "",
+   "validTo": "",
+   "volume": 0.75,
+   "url": "https://www.moevenpick-wein.com/de/2024-le-volte-toscana-igt-ornellaia.html",
    "channel": "online"
   },
   {
@@ -4124,6 +4293,19 @@
    "channel": "online"
   },
   {
+   "id": "mp-0627522",
+   "source": "Mövenpick Wein",
+   "name": "2022 Clos de los Siete Valle de Uco Mendoza Michel Rolland",
+   "price": 16.9,
+   "regularPrice": 19.5,
+   "discount": 13,
+   "validFrom": "",
+   "validTo": "",
+   "volume": 0.75,
+   "url": "https://www.moevenpick-wein.com/de/2022-clos-de-los-siete-valle-de-uco-mendoza-michel-rolland.html",
+   "channel": "online"
+  },
+  {
    "id": "mp-0217723",
    "source": "Mövenpick Wein",
    "name": "2023 Château Les Carmes Haut-Brion Pessac-Léognan AOC",
@@ -4250,7 +4432,7 @@
    "validFrom": "",
    "validTo": "",
    "volume": 0.75,
-   "url": "https://www.moevenpick-wein.com/de/2021-amarone-valpolicella-classico-docg-allegrini.html",
+   "url": "https://www.moevenpick-wein.com/de/2021-amarone-valpolicella-classico-docg-allegrini-christmas-edition.html",
    "channel": "online"
   },
   {
@@ -4865,19 +5047,6 @@
    "channel": "online"
   },
   {
-   "id": "fp-1208643",
-   "source": "Flaschenpost",
-   "name": "2024 The Painter Zinfandel Salento IGT – Montedidio",
-   "price": 9.95,
-   "regularPrice": 16.95,
-   "discount": 41,
-   "validFrom": "2026-12-13",
-   "validTo": "2027-12-30",
-   "volume": 0.75,
-   "url": "https://www.flaschenpost.ch/the-painter-zinfandel-salento-igt_montedidio?_size=750&_vintage=2024",
-   "channel": "online"
-  },
-  {
    "id": "fp-2080132",
    "source": "Flaschenpost",
    "name": "2025 The Painter Chardonnay – Montedidio",
@@ -4982,29 +5151,16 @@
    "channel": "online"
   },
   {
-   "id": "fp-1222851",
+   "id": "fp-2084256",
    "source": "Flaschenpost",
-   "name": "2021 Rioja Muga Reserva DOCa Seleccion Especial – Muga",
-   "price": 33.95,
-   "regularPrice": 43.95,
-   "discount": 23,
-   "validFrom": "2026-12-19",
-   "validTo": "2026-12-26",
-   "volume": 0.75,
-   "url": "https://www.flaschenpost.ch/rioja-muga-reserva-doca-seleccion-especial_muga?_size=750&_vintage=2021",
-   "channel": "online"
-  },
-  {
-   "id": "fp-1212278",
-   "source": "Flaschenpost",
-   "name": "2024 C'D'C Sicilia Bianco IGP – Cristo di Campobello",
+   "name": "2025 C'D'C Sicilia Bianco IGP – Cristo di Campobello",
    "price": 14.5,
    "regularPrice": 18.95,
    "discount": 23,
    "validFrom": "2026-12-17",
    "validTo": "2027-07-30",
    "volume": 0.75,
-   "url": "https://www.flaschenpost.ch/c-d-c-sicilia-bianco-igp_cristo-di-campobello?_size=750&_vintage=2024",
+   "url": "https://www.flaschenpost.ch/c-d-c-sicilia-bianco-igp_cristo-di-campobello?_size=750&_vintage=2025",
    "channel": "online"
   },
   {
@@ -5057,19 +5213,6 @@
    "validTo": "2027-12-30",
    "volume": 0.75,
    "url": "https://www.flaschenpost.ch/l-artisan-pinot-noir_domaines-paul-mas?_size=750&_vintage=2024",
-   "channel": "online"
-  },
-  {
-   "id": "fp-1221959",
-   "source": "Flaschenpost",
-   "name": "2018 Imperante Gran Reserva – Bodega Marqués del Silvo",
-   "price": 21.5,
-   "regularPrice": 26.95,
-   "discount": 20,
-   "validFrom": "2026-12-19",
-   "validTo": "2026-12-26",
-   "volume": 0.75,
-   "url": "https://www.flaschenpost.ch/imperante-gran-reserva_bodega-marques-del-silvo?_size=750&_vintage=2018",
    "channel": "online"
   },
   {
@@ -5132,7 +5275,7 @@
    "regularPrice": 29.95,
    "discount": 20,
    "validFrom": "2026-11-15",
-   "validTo": "2027-01-03",
+   "validTo": "2027-01-02",
    "volume": 0.75,
    "url": "https://www.flaschenpost.ch/atos-igt_bollina?_size=750&_vintage=2022",
    "channel": "online"
@@ -5151,16 +5294,16 @@
    "channel": "online"
   },
   {
-   "id": "fp-1221957",
+   "id": "fp-1222407",
    "source": "Flaschenpost",
-   "name": "2022 Imperante Crianza – Bodega Marqués del Silvo",
-   "price": 17.5,
-   "regularPrice": 21.95,
+   "name": "2023 Hacienda Monasterio Tinto Cosecha DO – Hacienda Monasterio",
+   "price": 43.95,
+   "regularPrice": 54.95,
    "discount": 20,
-   "validFrom": "2026-12-19",
-   "validTo": "2026-12-26",
+   "validFrom": "2026-12-26",
+   "validTo": "2027-01-02",
    "volume": 0.75,
-   "url": "https://www.flaschenpost.ch/imperante-crianza_bodega-marques-del-silvo?_size=750&_vintage=2022",
+   "url": "https://www.flaschenpost.ch/hacienda-monasterio-tinto-cosecha-do_hacienda-monasterio?_size=750&_vintage=2023",
    "channel": "online"
   },
   {
@@ -5255,19 +5398,6 @@
    "channel": "online"
   },
   {
-   "id": "fp-2002332",
-   "source": "Flaschenpost",
-   "name": "2022 Janu' Montepulciano D'Abruzzo DOC – Jasci & Marchesani",
-   "price": 26.95,
-   "regularPrice": 32.95,
-   "discount": 18,
-   "validFrom": "2026-12-12",
-   "validTo": "2027-01-03",
-   "volume": 0.75,
-   "url": "https://www.flaschenpost.ch/janu-montepulciano-dabruzzo-doc?_size=750&_vintage=2022&_packaging=Spezialverpackung&_sku=2002332",
-   "channel": "online"
-  },
-  {
    "id": "fp-1195664",
    "source": "Flaschenpost",
    "name": "2023 Filet d'Or Fechy AOC La Cote Lauriers d'Or Terravin – Bolle",
@@ -5304,19 +5434,6 @@
    "validTo": "2026-12-31",
    "volume": 0.75,
    "url": "https://www.flaschenpost.ch/gravita-gold-primitivo-di-manduria-riserva-dop_tagaro?_size=750&_vintage=2018",
-   "channel": "online"
-  },
-  {
-   "id": "fp-1198263",
-   "source": "Flaschenpost",
-   "name": "2018 Stella Merlot del Ticino DOC – Cantina Urs Hauser",
-   "price": 37.5,
-   "regularPrice": 44.95,
-   "discount": 17,
-   "validFrom": "2026-12-12",
-   "validTo": "2026-12-26",
-   "volume": 0.75,
-   "url": "https://www.flaschenpost.ch/stella-merlot-del-ticino-doc_cantina-urs-hauser?_size=750&_vintage=2018",
    "channel": "online"
   },
   {
@@ -5372,19 +5489,6 @@
    "channel": "online"
   },
   {
-   "id": "fp-1192046",
-   "source": "Flaschenpost",
-   "name": "2019 Quinta do Crasto Vinha Maria Teresa DOC Douro – Quinta do Crasto",
-   "price": 206.95,
-   "regularPrice": 244.95,
-   "discount": 16,
-   "validFrom": "2026-12-12",
-   "validTo": "2026-12-26",
-   "volume": 0.75,
-   "url": "https://www.flaschenpost.ch/quinta-do-crasto-vinha-maria-teresa-doc-douro_quinta-do-crasto?_size=750&_vintage=2019&_packaging=Spezialverpackung&_sku=1192046",
-   "channel": "online"
-  },
-  {
    "id": "fp-2083891",
    "source": "Flaschenpost",
    "name": "2020 Clè Spumante Brut Metodo Classico DOC – Albino Armani",
@@ -5398,16 +5502,16 @@
    "channel": "online"
   },
   {
-   "id": "fp-1214421",
+   "id": "fp-2002753",
    "source": "Flaschenpost",
-   "name": "2022 Celeste Ribera del Duero DO Crianza – Familia Torres",
-   "price": 18.5,
-   "regularPrice": 21.95,
+   "name": "2020 Dopo Mezzanotte Merlot del Ticino DOC – Cantina Urs Hauser",
+   "price": 26.95,
+   "regularPrice": 31.95,
    "discount": 16,
-   "validFrom": "2026-12-19",
-   "validTo": "2026-12-26",
+   "validFrom": "2026-12-25",
+   "validTo": "2027-01-01",
    "volume": 0.75,
-   "url": "https://www.flaschenpost.ch/celeste-ribera-del-duero-do-crianza_miguel-torres?_size=750&_vintage=2022",
+   "url": "https://www.flaschenpost.ch/dopo-mezzanotte-merlot-del-ticino-doc_cantina-urs-hauser?_size=750&_vintage=2020",
    "channel": "online"
   },
   {
@@ -5424,6 +5528,19 @@
    "channel": "online"
   },
   {
+   "id": "fp-1215865",
+   "source": "Flaschenpost",
+   "name": "2024 Riccorosso Appassimento Puglia IGT – Riccorosso",
+   "price": 15.95,
+   "regularPrice": 18.95,
+   "discount": 16,
+   "validFrom": "2026-12-16",
+   "validTo": "2026-12-31",
+   "volume": 0.75,
+   "url": "https://www.flaschenpost.ch/riccorosso-appassimento-puglia-igt_riccorosso?_size=750&_vintage=2024",
+   "channel": "online"
+  },
+  {
    "id": "fp-1130795",
    "source": "Flaschenpost",
    "name": "2017 Lion Tamer Cabernet Sauvignon – Hess Persson Estates",
@@ -5437,19 +5554,6 @@
    "channel": "online"
   },
   {
-   "id": "fp-1199092",
-   "source": "Flaschenpost",
-   "name": "2019 Hill 1 Burgenland Cuvee – Weingut Leo Hillinger",
-   "price": 34.95,
-   "regularPrice": 40.95,
-   "discount": 15,
-   "validFrom": "2026-12-12",
-   "validTo": "2026-12-26",
-   "volume": 0.75,
-   "url": "https://www.flaschenpost.ch/hill-1-burgenland-cuvee_weingut-leo-hillinger?_size=750&_vintage=2019",
-   "channel": "online"
-  },
-  {
    "id": "fp-1219080",
    "source": "Flaschenpost",
    "name": "2020 Artline Syrah – Hannes Reeh",
@@ -5460,32 +5564,6 @@
    "validTo": "2027-08-30",
    "volume": 0.75,
    "url": "https://www.flaschenpost.ch/artline-syrah_hannes-reeh?_size=750&_vintage=2020",
-   "channel": "online"
-  },
-  {
-   "id": "fp-1178037",
-   "source": "Flaschenpost",
-   "name": "2021 Château Montrose 2ème Cru Classe St-Estephe – Château Montrose",
-   "price": 99.95,
-   "regularPrice": 116.95,
-   "discount": 15,
-   "validFrom": "2026-12-19",
-   "validTo": "2026-12-27",
-   "volume": 0.75,
-   "url": "https://www.flaschenpost.ch/chateau-montrose-2eme-cru-classe-st-estephe_chateau-montrose?_size=750&_vintage=2021",
-   "channel": "online"
-  },
-  {
-   "id": "fp-1210322",
-   "source": "Flaschenpost",
-   "name": "2022 Aalto Tinto Cosecha – Bodegas Aalto",
-   "price": 424.95,
-   "regularPrice": 499.95,
-   "discount": 15,
-   "validFrom": "2026-12-12",
-   "validTo": "2026-12-25",
-   "volume": 5.0,
-   "url": "https://www.flaschenpost.ch/aalto-tinto-cosecha_bodegas-aalto?_size=5000&_vintage=2022&_packaging=Spezialverpackung&_sku=1210322",
    "channel": "online"
   },
   {
@@ -5606,19 +5684,6 @@
    "channel": "online"
   },
   {
-   "id": "fp-1201292",
-   "source": "Flaschenpost",
-   "name": "2019 Réserve du Château – Château Faugères",
-   "price": 38.5,
-   "regularPrice": 44.95,
-   "discount": 14,
-   "validFrom": "2026-11-15",
-   "validTo": "2027-01-03",
-   "volume": 0.75,
-   "url": "https://www.flaschenpost.ch/reserve-du-chateau-aoc-saint-emilion-grand-cru-classe_chateau-faugeres?_size=750&_vintage=2019",
-   "channel": "online"
-  },
-  {
    "id": "fp-1217989",
    "source": "Flaschenpost",
    "name": "2021 Chianti Classico DOCG Riserva Lareale – Lamole di Lamole",
@@ -5632,29 +5697,29 @@
    "channel": "online"
   },
   {
-   "id": "fp-1216859",
+   "id": "fp-2084531",
    "source": "Flaschenpost",
-   "name": "2021 Merlot Unplugged – Hannes Reeh",
-   "price": 26.5,
-   "regularPrice": 30.95,
+   "name": "2022 Purple Angel DO Valle de Colchagua – Bodegas Montes",
+   "price": 59.95,
+   "regularPrice": 69.95,
    "discount": 14,
-   "validFrom": "2026-12-19",
-   "validTo": "2026-12-27",
+   "validFrom": "2026-12-09",
+   "validTo": "2027-10-30",
    "volume": 0.75,
-   "url": "https://www.flaschenpost.ch/merlot-unplugged_hannes-reeh?_size=750&_vintage=2021",
+   "url": "https://www.flaschenpost.ch/montes-purple-angel-colchagua-do_bodegas-montes?_size=750&_vintage=2022",
    "channel": "online"
   },
   {
-   "id": "fp-1209312",
+   "id": "fp-1217334",
    "source": "Flaschenpost",
-   "name": "2023 Convivio - Bianco del Ticino DOC – Cantina Mendrisio",
-   "price": 21.5,
-   "regularPrice": 24.95,
+   "name": "2024 Controvento – Vigneti Vinessa",
+   "price": 29.95,
+   "regularPrice": 34.95,
    "discount": 14,
-   "validFrom": "2026-12-12",
-   "validTo": "2026-12-26",
-   "volume": 0.75,
-   "url": "https://www.flaschenpost.ch/convivio-bianco-del-ticino-doc_cantina-mendrisio?_size=750&_vintage=2023",
+   "validFrom": "2026-12-25",
+   "validTo": "2027-01-01",
+   "volume": 0.375,
+   "url": "https://www.flaschenpost.ch/controvento_vigneti-vinessa?_size=375&_vintage=2024",
    "channel": "online"
   },
   {
@@ -5665,7 +5730,7 @@
    "regularPrice": 20.95,
    "discount": 14,
    "validFrom": "2026-11-15",
-   "validTo": "2027-01-03",
+   "validTo": "2027-01-02",
    "volume": 0.75,
    "url": "https://www.flaschenpost.ch/fiirabig_weinbau-von-salis?_size=750&_vintage=2025",
    "channel": "online"
@@ -5723,19 +5788,6 @@
    "channel": "online"
   },
   {
-   "id": "fp-1185273",
-   "source": "Flaschenpost",
-   "name": "2021 Massetino Toscana IGT – Masseto",
-   "price": 324.95,
-   "regularPrice": 374.95,
-   "discount": 13,
-   "validFrom": "2026-12-12",
-   "validTo": "2026-12-26",
-   "volume": 0.75,
-   "url": "https://www.flaschenpost.ch/massetino-toscana-igt_masseto?_size=750&_vintage=2021",
-   "channel": "online"
-  },
-  {
    "id": "fp-1205187",
    "source": "Flaschenpost",
    "name": "2021 Venus DO – Venus la Universal",
@@ -5746,32 +5798,6 @@
    "validTo": "2026-12-30",
    "volume": 0.75,
    "url": "https://www.flaschenpost.ch/venus-do_venus-la-universal?_size=750&_vintage=2021",
-   "channel": "online"
-  },
-  {
-   "id": "fp-1194761",
-   "source": "Flaschenpost",
-   "name": "2023 Riccobianco Appassimento Puglia IGT – Riccobianco",
-   "price": 12.95,
-   "regularPrice": 14.95,
-   "discount": 13,
-   "validFrom": "2026-12-19",
-   "validTo": "2026-12-26",
-   "volume": 0.75,
-   "url": "https://www.flaschenpost.ch/riccobianco-appassimento-puglia-igt_riccobianco?_size=750&_vintage=2023",
-   "channel": "online"
-  },
-  {
-   "id": "fp-1185059",
-   "source": "Flaschenpost",
-   "name": "2023 Varietas 51 Kerner Henggart AOC Zürich – Rutishauser-Divino",
-   "price": 16.5,
-   "regularPrice": 18.95,
-   "discount": 13,
-   "validFrom": "2026-12-08",
-   "validTo": "2027-03-05",
-   "volume": 0.75,
-   "url": "https://www.flaschenpost.ch/varietas-51-kerner-henggart-aoc-zuerich_rutishauser-divino?_size=750&_vintage=2023",
    "channel": "online"
   },
   {
@@ -5824,19 +5850,6 @@
    "validTo": "2027-12-30",
    "volume": 0.75,
    "url": "https://www.flaschenpost.ch/chateau-cheval-blanc-1er-grand-cru-classe-a-saint-emilion_chateau-cheval-blanc?_size=750&_vintage=2009&_packaging=Spezialverpackung&_sku=1091986",
-   "channel": "online"
-  },
-  {
-   "id": "fp-1217208",
-   "source": "Flaschenpost",
-   "name": "2016 904 Gran Reserva DOC Rioja – La Rioja Alta",
-   "price": 51.95,
-   "regularPrice": 58.95,
-   "discount": 12,
-   "validFrom": "2026-12-19",
-   "validTo": "2026-12-26",
-   "volume": 0.75,
-   "url": "https://www.flaschenpost.ch/904-gran-reserva-doc-rioja_la-rioja-alta?_size=750&_vintage=2016",
    "channel": "online"
   },
   {
@@ -5931,32 +5944,6 @@
    "channel": "online"
   },
   {
-   "id": "fp-1004225",
-   "source": "Flaschenpost",
-   "name": "Veuve Clicquot Yellow Label – Veuve Clicquot",
-   "price": 42.95,
-   "regularPrice": 48.95,
-   "discount": 12,
-   "validFrom": "2026-12-12",
-   "validTo": "2026-12-26",
-   "volume": 0.75,
-   "url": "https://www.flaschenpost.ch/veuve-clicquot-yellow-label_veuve-clicquot?_size=750&_vintage=0",
-   "channel": "online"
-  },
-  {
-   "id": "fp-1135454",
-   "source": "Flaschenpost",
-   "name": "2016 Poggio Bestiale Rosso Maremma DOC – Fattoria di Magliano",
-   "price": 35.5,
-   "regularPrice": 39.95,
-   "discount": 11,
-   "validFrom": "2026-12-19",
-   "validTo": "2026-12-26",
-   "volume": 0.75,
-   "url": "https://www.flaschenpost.ch/poggio-bestiale-rosso-maremma-doc_fattoria-di-magliano?_size=750&_vintage=2016",
-   "channel": "online"
-  },
-  {
    "id": "fp-1220233",
    "source": "Flaschenpost",
    "name": "2016 Unico Ribera del Duero DO – Bodegas Vega Sicilia",
@@ -5970,16 +5957,16 @@
    "channel": "online"
   },
   {
-   "id": "fp-1191812",
+   "id": "fp-1190462",
    "source": "Flaschenpost",
-   "name": "2020 Calidonia Chianti Classico Riserva DOCG – Bindi Sergardi",
-   "price": 30.95,
-   "regularPrice": 34.95,
+   "name": "2020 Bolgheri Superiore DOC – Tenuta Le Colonne",
+   "price": 43.5,
+   "regularPrice": 48.95,
    "discount": 11,
-   "validFrom": "2026-12-19",
-   "validTo": "2026-12-26",
+   "validFrom": "2026-12-26",
+   "validTo": "2027-01-02",
    "volume": 0.75,
-   "url": "https://www.flaschenpost.ch/calidonia-chianti-classico-riserva-docg_bindi-sergardi?_size=750&_vintage=2020",
+   "url": "https://www.flaschenpost.ch/bolgheri-superiore-doc_tenuta-le-colonne?_size=750&_vintage=2020",
    "channel": "online"
   },
   {
@@ -5996,19 +5983,6 @@
    "channel": "online"
   },
   {
-   "id": "fp-1218510",
-   "source": "Flaschenpost",
-   "name": "2020 Pinot Nero Dedica – Komjanc Alessio e figli",
-   "price": 28.5,
-   "regularPrice": 31.95,
-   "discount": 11,
-   "validFrom": "2026-12-18",
-   "validTo": "2026-12-25",
-   "volume": 0.75,
-   "url": "https://www.flaschenpost.ch/pinot-nero-dedica_komjanc-alessio-e-figli?_size=750&_vintage=2020",
-   "channel": "online"
-  },
-  {
    "id": "fp-1179862",
    "source": "Flaschenpost",
    "name": "2022 Sangiovese IGT San Zio – Cantine Leonardo da Vinci",
@@ -6019,32 +5993,6 @@
    "validTo": "2027-07-30",
    "volume": 0.75,
    "url": "https://www.flaschenpost.ch/sangiovese-igt-san-zio_cantine-leonardo-da-vinci?_size=750&_vintage=2022",
-   "channel": "online"
-  },
-  {
-   "id": "fp-1222602",
-   "source": "Flaschenpost",
-   "name": "2023 Cuvee 1858 – Charles Bonvin Fils",
-   "price": 50.95,
-   "regularPrice": 56.95,
-   "discount": 11,
-   "validFrom": "2026-12-11",
-   "validTo": "2026-12-25",
-   "volume": 0.75,
-   "url": "https://www.flaschenpost.ch/cuvee-1858_charles-bonvin-fils?_size=750&_vintage=2023",
-   "channel": "online"
-  },
-  {
-   "id": "fp-1208700",
-   "source": "Flaschenpost",
-   "name": "2023 Miraculum Primitivo di Manduria DOC – Miraculum",
-   "price": 15.95,
-   "regularPrice": 17.95,
-   "discount": 11,
-   "validFrom": "2026-12-19",
-   "validTo": "2026-12-26",
-   "volume": 0.75,
-   "url": "https://www.flaschenpost.ch/miraculum-primitivo-di-manduria-doc_produttori-vini-di-manduria?_size=750&_vintage=2023",
    "channel": "online"
   },
   {
@@ -6071,6 +6019,19 @@
    "validTo": "2026-12-31",
    "volume": 0.75,
    "url": "https://www.flaschenpost.ch/mauro-tinto-cosecha_bodegas-mauro?_size=750&_vintage=2024",
+   "channel": "online"
+  },
+  {
+   "id": "fp-2001769",
+   "source": "Flaschenpost",
+   "name": "2025 Riesling – Weingut Nadine Saxer",
+   "price": 19.5,
+   "regularPrice": 21.95,
+   "discount": 11,
+   "validFrom": "2026-12-25",
+   "validTo": "2027-01-01",
+   "volume": 0.75,
+   "url": "https://www.flaschenpost.ch/riesling_weingut-nadine-saxer?_size=750&_vintage=2025",
    "channel": "online"
   },
   {
@@ -6113,19 +6074,6 @@
    "channel": "online"
   },
   {
-   "id": "fp-1185017",
-   "source": "Flaschenpost",
-   "name": "Giselle Royale – Belle Giselle AG",
-   "price": 19.5,
-   "regularPrice": 21.95,
-   "discount": 11,
-   "validFrom": "2026-12-12",
-   "validTo": "2026-12-26",
-   "volume": 0.7,
-   "url": "https://www.flaschenpost.ch/giselle-royale_belle-giselle?_size=700&_vintage=0",
-   "channel": "online"
-  },
-  {
    "id": "fp-1116119",
    "source": "Flaschenpost",
    "name": "Grande Resèrve – Gosset",
@@ -6139,55 +6087,16 @@
    "channel": "online"
   },
   {
-   "id": "fp-1207839",
+   "id": "fp-1198022",
    "source": "Flaschenpost",
-   "name": "2011 890 Gran Reserva DOC Rioja – La Rioja Alta",
-   "price": 134.5,
-   "regularPrice": 149.95,
+   "name": "2021 Roma DOC Rosso – Gotto d'Oro",
+   "price": 18.95,
+   "regularPrice": 20.95,
    "discount": 10,
-   "validFrom": "2026-12-19",
-   "validTo": "2026-12-26",
+   "validFrom": "2026-12-26",
+   "validTo": "2027-01-02",
    "volume": 0.75,
-   "url": "https://www.flaschenpost.ch/890-gran-reserva-doc-rioja_la-rioja-alta?_size=750&_vintage=2011&_packaging=Spezialverpackung&_sku=1207839",
-   "channel": "online"
-  },
-  {
-   "id": "fp-1175588",
-   "source": "Flaschenpost",
-   "name": "2012 Rosé Champagne DOC – Rare",
-   "price": 421.95,
-   "regularPrice": 468.95,
-   "discount": 10,
-   "validFrom": "2026-12-12",
-   "validTo": "2026-12-26",
-   "volume": 0.75,
-   "url": "https://www.flaschenpost.ch/rose-champagner-doc_rare?_size=750&_vintage=2012&_packaging=Spezialverpackung&_sku=1175588",
-   "channel": "online"
-  },
-  {
-   "id": "fp-2080542",
-   "source": "Flaschenpost",
-   "name": "2015 Taittinger Comtes de Champagne – Taittinger",
-   "price": 137.5,
-   "regularPrice": 152.95,
-   "discount": 10,
-   "validFrom": "2026-11-30",
-   "validTo": "2026-12-30",
-   "volume": 0.75,
-   "url": "https://www.flaschenpost.ch/taittinger-comtes-de-champagne_taittinger?_size=750&_vintage=2015",
-   "channel": "online"
-  },
-  {
-   "id": "fp-1204933",
-   "source": "Flaschenpost",
-   "name": "2021 Barolo DOCG – Pio Cesare",
-   "price": 59.95,
-   "regularPrice": 66.95,
-   "discount": 10,
-   "validFrom": "2026-12-19",
-   "validTo": "2026-12-26",
-   "volume": 0.75,
-   "url": "https://www.flaschenpost.ch/barolo-docg_pio-cesare?_size=750&_vintage=2021",
+   "url": "https://www.flaschenpost.ch/roma-doc-rosso_gotto-d-oro?_size=750&_vintage=2021",
    "channel": "online"
   },
   {
@@ -6243,16 +6152,16 @@
    "channel": "online"
   },
   {
-   "id": "fp-2001297",
+   "id": "fp-1218525",
    "source": "Flaschenpost",
-   "name": "2024 Ilmò Primitivo di Manduria DOP – PREMURA VINI SRL",
-   "price": 17.95,
-   "regularPrice": 19.95,
+   "name": "2024 Pinot Bianco – Komjanc Alessio e figli",
+   "price": 22.5,
+   "regularPrice": 24.95,
    "discount": 10,
-   "validFrom": "2026-12-18",
-   "validTo": "2026-12-25",
+   "validFrom": "2026-12-25",
+   "validTo": "2027-01-01",
    "volume": 0.75,
-   "url": "https://www.flaschenpost.ch/ilmo-primitivo-di-manduria-dop?_size=750&_vintage=2024",
+   "url": "https://www.flaschenpost.ch/pinot-bianco_komjanc-alessio-e-figli?_size=750&_vintage=2024",
    "channel": "online"
   },
   {
@@ -6266,6 +6175,19 @@
    "validTo": "2027-05-30",
    "volume": 0.5,
    "url": "https://www.flaschenpost.ch/edelpfluecker-edelzwicker-weiss_weingut-bachmann?_size=500&_vintage=2025",
+   "channel": "online"
+  },
+  {
+   "id": "fp-2002276",
+   "source": "Flaschenpost",
+   "name": "2025 Gioia - Bianco del Ticino DOC – Cantina Mendrisio",
+   "price": 17.95,
+   "regularPrice": 19.95,
+   "discount": 10,
+   "validFrom": "2026-12-25",
+   "validTo": "2027-01-01",
+   "volume": 0.75,
+   "url": "https://www.flaschenpost.ch/gioia-bianco-del-ticino-doc_cantina-mendrisio?_size=750&_vintage=2025",
    "channel": "online"
   },
   {
@@ -6334,19 +6256,6 @@
    "channel": "online"
   },
   {
-   "id": "fp-1151323",
-   "source": "Flaschenpost",
-   "name": "2021 Vinho Regional Alentejano FitaPreta – Fitapreta Vinhos",
-   "price": 14.5,
-   "regularPrice": 15.95,
-   "discount": 9,
-   "validFrom": "2026-12-12",
-   "validTo": "2026-12-26",
-   "volume": 0.75,
-   "url": "https://www.flaschenpost.ch/vinho-regional-alentejano-fitapreta_fitapreta-vinhos?_size=750&_vintage=2021",
-   "channel": "online"
-  },
-  {
    "id": "fp-2082047",
    "source": "Flaschenpost",
    "name": "2024 Benefizio Pomino Bianco Riserva – Castello Pomino - Marchesi Frescobaldi",
@@ -6370,19 +6279,6 @@
    "validTo": "2026-12-30",
    "volume": 0.75,
    "url": "https://www.flaschenpost.ch/le-serre-nuove-bolgheri-doc_tenuta-dell-ornellaia?_size=750&_vintage=2024",
-   "channel": "online"
-  },
-  {
-   "id": "fp-1223095",
-   "source": "Flaschenpost",
-   "name": "2025 \"Wein einfach fein\" Rot AOC – Weinbau von Salis",
-   "price": 19.95,
-   "regularPrice": 21.95,
-   "discount": 9,
-   "validFrom": "2026-12-11",
-   "validTo": "2026-12-25",
-   "volume": 0.75,
-   "url": "https://www.flaschenpost.ch/wein-einfach-fein-rot-aoc_weinbau-von-salis?_size=750&_vintage=2025",
    "channel": "online"
   },
   {
@@ -6425,19 +6321,6 @@
    "channel": "online"
   },
   {
-   "id": "fp-1123053",
-   "source": "Flaschenpost",
-   "name": "2009 2e Cru Classé Pauillac AOC – Château Pichon-Longueville Comtesse de Lalande",
-   "price": 252.95,
-   "regularPrice": 270.95,
-   "discount": 7,
-   "validFrom": "2026-12-19",
-   "validTo": "2026-12-27",
-   "volume": 0.75,
-   "url": "https://www.flaschenpost.ch/chateau-pichon-longueville-comtesse-de-lalande-2e-cru-classe-pauillac-aoc_chateau-pichon-longueville-comtesse-de-lalande?_size=750&_vintage=2009&_packaging=Spezialverpackung&_sku=1123053",
-   "channel": "online"
-  },
-  {
    "id": "fp-1130011",
    "source": "Flaschenpost",
    "name": "2019 Château Grand-Puy Ducasse 5eme Cru Classe Pauillac – Château Grand-Puy Ducasse",
@@ -6464,16 +6347,16 @@
    "channel": "online"
   },
   {
-   "id": "fp-2082236",
+   "id": "fp-2002831",
    "source": "Flaschenpost",
-   "name": "2024 Allegra AOC Graubünden – Komminoth Weine",
-   "price": 23.5,
-   "regularPrice": 24.95,
+   "name": "2018 Dom Pérignon Blanc Vintage – Dom Pérignon",
+   "price": 187.5,
+   "regularPrice": 198.95,
    "discount": 6,
-   "validFrom": "2026-12-07",
-   "validTo": "2026-12-24",
+   "validFrom": "2026-12-26",
+   "validTo": "2027-01-06",
    "volume": 0.75,
-   "url": "https://www.flaschenpost.ch/allegra-aoc-graubunden_komminoth-weine?_size=750&_vintage=2024",
+   "url": "https://www.flaschenpost.ch/dom-perignon-blanc-vintage?_size=750&_vintage=2018",
    "channel": "online"
   },
   {
@@ -6487,19 +6370,6 @@
    "validTo": "2026-12-30",
    "volume": 0.75,
    "url": "https://www.flaschenpost.ch/champagne-brut-grande-reserve_andre-clouet?_size=750&_vintage=0",
-   "channel": "online"
-  },
-  {
-   "id": "fp-1215865",
-   "source": "Flaschenpost",
-   "name": "2024 Riccorosso Appassimento Puglia IGT – Riccorosso",
-   "price": 18.5,
-   "regularPrice": 18.95,
-   "discount": 2,
-   "validFrom": "2026-12-16",
-   "validTo": "2026-12-31",
-   "volume": 0.75,
-   "url": "https://www.flaschenpost.ch/riccorosso-appassimento-puglia-igt_riccorosso?_size=750&_vintage=2024",
    "channel": "online"
   }
  ],
@@ -6545,6 +6415,7 @@
   "dn-1026508": 12.95,
   "dn-1026510": 22.4,
   "dn-1026524": 15.95,
+  "dn-1026525": 16.95,
   "dn-1026529": 11.95,
   "dn-1026531": 7.5,
   "dn-1026536": 21.95,
@@ -6559,7 +6430,6 @@
   "dn-1026618": 19.95,
   "dn-1026624": 7.95,
   "dn-1026633": 14.95,
-  "dn-1026638": 21.5,
   "dn-1026644": 6.95,
   "dn-1026647": 8.5,
   "dn-1026648": 9.95,
@@ -6571,6 +6441,7 @@
   "dn-1026666": 19.95,
   "dn-1026671": 4.95,
   "dn-1026672": 5.5,
+  "dn-1026674": 14.95,
   "dn-1026677": 9.95,
   "dn-1026682": 7.95,
   "dn-1026684": 9.2,
@@ -6579,7 +6450,6 @@
   "dn-1026688": 15.5,
   "dn-1026689": 12.95,
   "dn-1026692": 5.95,
-  "dn-1026694": 3.95,
   "dn-1026695": 3.5,
   "dn-1026697": 3.5,
   "dn-1026698": 2.75,
@@ -6601,7 +6471,6 @@
   "dn-1026744": 3.6,
   "dn-1026746": 21.5,
   "dn-1026749": 29.95,
-  "dn-1026752": 16.95,
   "dn-1026753": 6.95,
   "dn-1026764": 19.45,
   "dn-1026766": 19.95,
@@ -6694,7 +6563,6 @@
   "dn-1027118": 5.95,
   "dn-1027119": 4.95,
   "dn-1027126": 5.95,
-  "dn-1027130": 53.95,
   "dn-1027132": 29.95,
   "dn-1027134": 25.95,
   "dn-1027136": 25.95,
@@ -6708,6 +6576,7 @@
   "dn-1027165": 3.95,
   "dn-1027166": 14.95,
   "dn-1027170": 3.45,
+  "dn-1027177": 3.9,
   "dn-1027178": 17.75,
   "dn-1027181": 8.5,
   "dn-1027183": 6.8,
@@ -6752,6 +6621,7 @@
   "dn-1027311": 2.25,
   "dn-1027316": 3.95,
   "dn-1027319": 18.6,
+  "dn-1027323": 10.25,
   "dn-1027327": 10.5,
   "dn-1027334": 3.95,
   "dn-1027337": 4.95,
@@ -6813,7 +6683,6 @@
   "dn-1028285": 1.95,
   "dn-1028287": 1.95,
   "dn-1028288": 1.95,
-  "dn-1028291": 19.95,
   "dn-1028295": 29.95,
   "dn-1028296": 45.8,
   "dn-1028300": 9.95,
@@ -6865,7 +6734,6 @@
   "dn-1030085": 119.95,
   "dn-1031651": 14.95,
   "dn-1031658": 34.9,
-  "dn-1031660": 8.95,
   "dn-1031664": 13.9,
   "dn-1031668": 39.95,
   "dn-1031671": 84.95,
@@ -7344,6 +7212,16 @@
    "url": "https://www.denner.ch/de/weinshop/bellmount-winemaker-s-choice-shiraz/cabernet-sauvignon~p1026965"
   },
   {
+   "id": "dn-1026674",
+   "name": "Big Red Beast Côtes Catalanes IGP",
+   "type": "rosso",
+   "country": "Frankreich",
+   "region": "Languedoc-Roussillon",
+   "volume": 0.75,
+   "price": 14.95,
+   "url": "https://www.denner.ch/de/weinshop/big-red-beast-cotes-catalanes-igp~p1026674"
+  },
+  {
    "id": "dn-1026529",
    "name": "Bio Cantonovo Primitivo Puglia IGP",
    "type": "rosso",
@@ -7384,16 +7262,6 @@
    "url": "https://www.denner.ch/de/weinshop/bio-chateau-canon-la-gaffeliere-saint-Emilion-grand-cru-classe-aoc~p1035259"
   },
   {
-   "id": "dn-1103387",
-   "name": "Bio Château Canon-la-Gaffelière Saint-Émilion Grand Cru Classé AOC",
-   "type": "rosso",
-   "country": "Frankreich",
-   "region": "",
-   "volume": 0.75,
-   "price": 51.95,
-   "url": "https://www.denner.ch/de/weinshop/bio-chateau-canon-la-gaffeliere-saint-Emilion-grand-cru-classe-aoc~p1103387"
-  },
-  {
    "id": "dn-1031835",
    "name": "Bio Château Canon-la-Gaffelière Saint-Émilion Grand Cru Classé AOC",
    "type": "rosso",
@@ -7402,6 +7270,16 @@
    "volume": 0.75,
    "price": 79.95,
    "url": "https://www.denner.ch/de/weinshop/bio-chateau-canon-la-gaffeliere-saint-Emilion-grand-cru-classe-aoc~p1031835"
+  },
+  {
+   "id": "dn-1103387",
+   "name": "Bio Château Canon-la-Gaffelière Saint-Émilion Grand Cru Classé AOC",
+   "type": "rosso",
+   "country": "Frankreich",
+   "region": "",
+   "volume": 0.75,
+   "price": 51.95,
+   "url": "https://www.denner.ch/de/weinshop/bio-chateau-canon-la-gaffeliere-saint-Emilion-grand-cru-classe-aoc~p1103387"
   },
   {
    "id": "dn-1030052",
@@ -7634,14 +7512,14 @@
    "url": "https://www.denner.ch/de/weinshop/bio-chateau-smith-haut-lafitte-blanc-pessac-leognan-aoc~p1031810"
   },
   {
-   "id": "dn-1029985",
+   "id": "dn-1035260",
    "name": "Bio Château Smith Haut-Lafitte Rouge Pessac-Léognan AOC",
    "type": "rosso",
    "country": "Frankreich",
    "region": "Bordeaux",
    "volume": 0.75,
-   "price": 119.95,
-   "url": "https://www.denner.ch/de/weinshop/bio-chateau-smith-haut-lafitte-rouge-pessac-leognan-aoc~p1029985"
+   "price": 113.95,
+   "url": "https://www.denner.ch/de/weinshop/bio-chateau-smith-haut-lafitte-rouge-pessac-leognan-aoc~p1035260"
   },
   {
    "id": "dn-1031836",
@@ -7654,14 +7532,14 @@
    "url": "https://www.denner.ch/de/weinshop/bio-chateau-smith-haut-lafitte-rouge-pessac-leognan-aoc~p1031836"
   },
   {
-   "id": "dn-1035260",
+   "id": "dn-1029985",
    "name": "Bio Château Smith Haut-Lafitte Rouge Pessac-Léognan AOC",
    "type": "rosso",
    "country": "Frankreich",
    "region": "Bordeaux",
    "volume": 0.75,
-   "price": 113.95,
-   "url": "https://www.denner.ch/de/weinshop/bio-chateau-smith-haut-lafitte-rouge-pessac-leognan-aoc~p1035260"
+   "price": 119.95,
+   "url": "https://www.denner.ch/de/weinshop/bio-chateau-smith-haut-lafitte-rouge-pessac-leognan-aoc~p1029985"
   },
   {
    "id": "dn-1031837",
@@ -8644,16 +8522,6 @@
    "url": "https://www.denner.ch/de/weinshop/chateau-godeau-saint-Emilion-aoc~p1035280"
   },
   {
-   "id": "dn-1103404",
-   "name": "Château Grand Puy-Ducasse Pauillac AOC",
-   "type": "rosso",
-   "country": "Frankreich",
-   "region": "Brombeere und dunkler Kirsche",
-   "volume": 0.75,
-   "price": 29.95,
-   "url": "https://www.denner.ch/de/weinshop/chateau-grand-puy-ducasse-pauillac-aoc~p1103404"
-  },
-  {
    "id": "dn-1031851",
    "name": "Château Grand Puy-Ducasse Pauillac AOC",
    "type": "rosso",
@@ -8662,6 +8530,16 @@
    "volume": 0.75,
    "price": 39.95,
    "url": "https://www.denner.ch/de/weinshop/chateau-grand-puy-ducasse-pauillac-aoc~p1031851"
+  },
+  {
+   "id": "dn-1103404",
+   "name": "Château Grand Puy-Ducasse Pauillac AOC",
+   "type": "rosso",
+   "country": "Frankreich",
+   "region": "Brombeere und dunkler Kirsche",
+   "volume": 0.75,
+   "price": 29.95,
+   "url": "https://www.denner.ch/de/weinshop/chateau-grand-puy-ducasse-pauillac-aoc~p1103404"
   },
   {
    "id": "dn-1035275",
@@ -8874,16 +8752,6 @@
    "url": "https://www.denner.ch/de/weinshop/chateau-la-tour-goubing-heida-fleur-de-clos-aoc-valais~p1028013"
   },
   {
-   "id": "dn-1031854",
-   "name": "Château Labégorce Margaux AOC",
-   "type": "rosso",
-   "country": "Frankreich",
-   "region": "Bordeaux",
-   "volume": 0.75,
-   "price": 29.95,
-   "url": "https://www.denner.ch/de/weinshop/chateau-labegorce-margaux-aoc~p1031854"
-  },
-  {
    "id": "dn-1030054",
    "name": "Château Labégorce Margaux AOC",
    "type": "rosso",
@@ -8892,6 +8760,16 @@
    "volume": 0.75,
    "price": 27.95,
    "url": "https://www.denner.ch/de/weinshop/chateau-labegorce-margaux-aoc~p1030054"
+  },
+  {
+   "id": "dn-1031854",
+   "name": "Château Labégorce Margaux AOC",
+   "type": "rosso",
+   "country": "Frankreich",
+   "region": "Bordeaux",
+   "volume": 0.75,
+   "price": 29.95,
+   "url": "https://www.denner.ch/de/weinshop/chateau-labegorce-margaux-aoc~p1031854"
   },
   {
    "id": "dn-1103409",
@@ -9004,16 +8882,6 @@
    "url": "https://www.denner.ch/de/weinshop/chateau-lascombes-margaux-aoc~p1029966"
   },
   {
-   "id": "dn-1031826",
-   "name": "Château Lascombes Margaux AOC",
-   "type": "rosso",
-   "country": "Frankreich",
-   "region": "Bordeaux",
-   "volume": 0.75,
-   "price": 65.95,
-   "url": "https://www.denner.ch/de/weinshop/chateau-lascombes-margaux-aoc~p1031826"
-  },
-  {
    "id": "dn-1031827",
    "name": "Château Lascombes Margaux AOC",
    "type": "rosso",
@@ -9022,6 +8890,16 @@
    "volume": 0.75,
    "price": 78.95,
    "url": "https://www.denner.ch/de/weinshop/chateau-lascombes-margaux-aoc~p1031827"
+  },
+  {
+   "id": "dn-1031826",
+   "name": "Château Lascombes Margaux AOC",
+   "type": "rosso",
+   "country": "Frankreich",
+   "region": "Bordeaux",
+   "volume": 0.75,
+   "price": 65.95,
+   "url": "https://www.denner.ch/de/weinshop/chateau-lascombes-margaux-aoc~p1031826"
   },
   {
    "id": "dn-1035251",
@@ -9384,16 +9262,6 @@
    "url": "https://www.denner.ch/de/weinshop/chateau-pape-clement-pessac-leognan-aoc~p1035253"
   },
   {
-   "id": "dn-1103350",
-   "name": "Château Pape Clément Pessac-Léognan AOC",
-   "type": "rosso",
-   "country": "Frankreich",
-   "region": "Bordeaux",
-   "volume": 0.75,
-   "price": 64.95,
-   "url": "https://www.denner.ch/de/weinshop/chateau-pape-clement-pessac-leognan-aoc~p1103350"
-  },
-  {
    "id": "dn-1029970",
    "name": "Château Pape Clément Pessac-Léognan AOC",
    "type": "rosso",
@@ -9402,6 +9270,16 @@
    "volume": 0.75,
    "price": 74.95,
    "url": "https://www.denner.ch/de/weinshop/chateau-pape-clement-pessac-leognan-aoc~p1029970"
+  },
+  {
+   "id": "dn-1103350",
+   "name": "Château Pape Clément Pessac-Léognan AOC",
+   "type": "rosso",
+   "country": "Frankreich",
+   "region": "Bordeaux",
+   "volume": 0.75,
+   "price": 64.95,
+   "url": "https://www.denner.ch/de/weinshop/chateau-pape-clement-pessac-leognan-aoc~p1103350"
   },
   {
    "id": "dn-1031829",
@@ -9754,16 +9632,6 @@
    "url": "https://www.denner.ch/de/weinshop/chateau-d-aiguilhe-castillon-cotes-de-bordeaux-aoc~p1030063"
   },
   {
-   "id": "dn-1031859",
-   "name": "Château d’Escurac Médoc AOC Cru Bourgeois",
-   "type": "rosso",
-   "country": "Frankreich",
-   "region": "Bordeaux",
-   "volume": 0.75,
-   "price": 17.95,
-   "url": "https://www.denner.ch/de/weinshop/chateau-d-escurac-medoc-aoc-cru-bourgeois~p1031859"
-  },
-  {
    "id": "dn-1030070",
    "name": "Château d’Escurac Médoc AOC Cru Bourgeois",
    "type": "rosso",
@@ -9772,6 +9640,16 @@
    "volume": 0.75,
    "price": 12.95,
    "url": "https://www.denner.ch/de/weinshop/chateau-d-escurac-medoc-aoc-cru-bourgeois~p1030070"
+  },
+  {
+   "id": "dn-1031859",
+   "name": "Château d’Escurac Médoc AOC Cru Bourgeois",
+   "type": "rosso",
+   "country": "Frankreich",
+   "region": "Bordeaux",
+   "volume": 0.75,
+   "price": 17.95,
+   "url": "https://www.denner.ch/de/weinshop/chateau-d-escurac-medoc-aoc-cru-bourgeois~p1031859"
   },
   {
    "id": "dn-1030082",
@@ -10154,6 +10032,16 @@
    "url": "https://www.denner.ch/de/weinshop/epicuro-bianco-chardonnay/fiano-puglia-igp~p1026707"
   },
   {
+   "id": "dn-1027323",
+   "name": "Epicuro Oro Merlot/Primitivo Puglia IGP",
+   "type": "rosso",
+   "country": "Italien",
+   "region": "Apulien",
+   "volume": 0.75,
+   "price": 10.25,
+   "url": "https://www.denner.ch/de/weinshop/epicuro-oro-merlot/primitivo-puglia-igp~p1027323"
+  },
+  {
    "id": "dn-1027303",
    "name": "Epicuro Primitivo di Manduria DOP",
    "type": "rosso",
@@ -10342,16 +10230,6 @@
    "volume": 0.75,
    "price": 5.95,
    "url": "https://www.denner.ch/de/weinshop/freaky-wines-tempranillo-vino-de-la-tierra-de-castilla~p1026418"
-  },
-  {
-   "id": "dn-1031660",
-   "name": "Freixenet 0.0% Alkoholfrei",
-   "type": "spumante",
-   "country": "Spanien",
-   "region": "Penedès",
-   "volume": 0.75,
-   "price": 8.95,
-   "url": "https://www.denner.ch/de/weinshop/freixenet-0.0-alkoholfrei~p1031660"
   },
   {
    "id": "dn-1035169",
@@ -10764,16 +10642,6 @@
    "url": "https://www.denner.ch/de/weinshop/jp-azeitao-tinto-vinho-regional-peninsula-de-setubal~p1027047"
   },
   {
-   "id": "dn-1027263",
-   "name": "JP. Chenet Cabernet/Syrah Pays d’Oc IGP",
-   "type": "rosso",
-   "country": "Frankreich",
-   "region": "Languedoc-Roussillon",
-   "volume": 0.25,
-   "price": 2.45,
-   "url": "https://www.denner.ch/de/weinshop/jp.chenet-cabernet/syrah-pays-d-oc-igp~p1027263"
-  },
-  {
    "id": "dn-1027287",
    "name": "JP. Chenet Cabernet/Syrah Pays d’Oc IGP",
    "type": "rosso",
@@ -10782,6 +10650,16 @@
    "volume": 0.75,
    "price": 6.95,
    "url": "https://www.denner.ch/de/weinshop/jp.chenet-cabernet/syrah-pays-d-oc-igp~p1027287"
+  },
+  {
+   "id": "dn-1027263",
+   "name": "JP. Chenet Cabernet/Syrah Pays d’Oc IGP",
+   "type": "rosso",
+   "country": "Frankreich",
+   "region": "Languedoc-Roussillon",
+   "volume": 0.25,
+   "price": 2.45,
+   "url": "https://www.denner.ch/de/weinshop/jp.chenet-cabernet/syrah-pays-d-oc-igp~p1027263"
   },
   {
    "id": "dn-1026768",
@@ -10812,6 +10690,16 @@
    "volume": 0.25,
    "price": 2.45,
    "url": "https://www.denner.ch/de/weinshop/jp.chenet-grenache/cinsault-rose-pays-d-oc-igp~p1026992"
+  },
+  {
+   "id": "dn-1026525",
+   "name": "Jean-René Germanier Gally Assemblage Rouge AOC Valais",
+   "type": "rosso",
+   "country": "Schweiz",
+   "region": "Wallis",
+   "volume": 0.75,
+   "price": 16.95,
+   "url": "https://www.denner.ch/de/weinshop/jean-rene-germanier-gally-assemblage-rouge-aoc-valais~p1026525"
   },
   {
    "id": "dn-1026524",
@@ -11484,6 +11372,16 @@
    "url": "https://www.denner.ch/de/weinshop/maitre-chais-fendant-st-leonard-aoc-valais~p1102368"
   },
   {
+   "id": "dn-1027177",
+   "name": "Maître de Plaisir Litchi",
+   "type": "spumante",
+   "country": "Verschiedene Länder",
+   "region": "",
+   "volume": 0.75,
+   "price": 3.9,
+   "url": "https://www.denner.ch/de/weinshop/maitre-de-plaisir-litchi~p1027177"
+  },
+  {
    "id": "dn-1026948",
    "name": "Merlot del Ticino DOC",
    "type": "rosso",
@@ -11622,16 +11520,6 @@
    "volume": 0.75,
    "price": 46.95,
    "url": "https://www.denner.ch/de/weinshop/moet-chandon-imperial-brut-champagne-aoc~p1027145"
-  },
-  {
-   "id": "dn-1027130",
-   "name": "Moët & Chandon Rosé Impérial Brut Champagne AOC",
-   "type": "spumante",
-   "country": "Frankreich",
-   "region": "Champagne",
-   "volume": 0.75,
-   "price": 53.95,
-   "url": "https://www.denner.ch/de/weinshop/moet-chandon-rose-imperial-brut-champagne-aoc~p1027130"
   },
   {
    "id": "dn-1122950",
@@ -12014,16 +11902,6 @@
    "url": "https://www.denner.ch/de/weinshop/san-roman-toro-do~p1026811"
   },
   {
-   "id": "dn-1028291",
-   "name": "Santa Lucia Brut Franciacorta DOCG",
-   "type": "spumante",
-   "country": "Italien",
-   "region": "Lombardei",
-   "volume": 0.75,
-   "price": 19.95,
-   "url": "https://www.denner.ch/de/weinshop/santa-lucia-brut-franciacorta-docg~p1028291"
-  },
-  {
    "id": "dn-1027302",
    "name": "Sant’Angelo Montepulciano d’Abruzzo DOP",
    "type": "rosso",
@@ -12184,16 +12062,6 @@
    "url": "https://www.denner.ch/de/weinshop/solnia-old-vine-monastrell-alicante-do~p1026666"
   },
   {
-   "id": "dn-1026694",
-   "name": "Sovereign Creek Chardonnay",
-   "type": "bianco",
-   "country": "Australien",
-   "region": "South Eastern Australia",
-   "volume": 0.75,
-   "price": 3.95,
-   "url": "https://www.denner.ch/de/weinshop/sovereign-creek-chardonnay~p1026694"
-  },
-  {
    "id": "dn-1026958",
    "name": "Sovereign Creek Shiraz",
    "type": "rosso",
@@ -12332,16 +12200,6 @@
    "volume": 0.75,
    "price": 14.95,
    "url": "https://www.denner.ch/de/weinshop/tenuta-poggio-ai-mandorli-chianti-classico-riserva-docg~p1026595"
-  },
-  {
-   "id": "dn-1026752",
-   "name": "Tenute Rossetti Linda Bolgheri DOC",
-   "type": "rosso",
-   "country": "Italien",
-   "region": "Toskana",
-   "volume": 0.75,
-   "price": 16.95,
-   "url": "https://www.denner.ch/de/weinshop/tenute-rossetti-linda-bolgheri-doc~p1026752"
   },
   {
    "id": "dn-1028059",
@@ -12782,16 +12640,6 @@
    "volume": 0.75,
    "price": 3.5,
    "url": "https://www.denner.ch/de/weinshop/zonnewyn-chenin-blanc~p1026714"
-  },
-  {
-   "id": "dn-1026638",
-   "name": "Zweigelt Burg Reserve",
-   "type": "rosso",
-   "country": "Österreich",
-   "region": "2023",
-   "volume": 0.75,
-   "price": 21.5,
-   "url": "https://www.denner.ch/de/weinshop/zweigelt-burg-reserve~p1026638"
   },
   {
    "id": "dn-1026927",
