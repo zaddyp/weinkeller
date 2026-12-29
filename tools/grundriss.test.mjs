@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as G from '../lib/grundriss.js';
+const p = (...a) => a.map(([x, z]) => ({ x, z })), R = p([0, 0], [30, 0], [30, 20], [0, 20]), L = p([0, 0], [40, 0], [40, 15], [20, 15], [20, 35], [0, 35]);
+test('Umlaufsinn und Normalen nach innen', () => { for (const P of [G.ordne([...R].reverse()), L]) for (const w of G.waende(P)) assert.ok(G.drin(P, { x: (w.a.x + w.b.x) / 2 + w.nx, z: (w.a.z + w.b.z) / 2 + w.nz })); });
+test('gültige und ungültige Räume', () => { assert.ok(G.gueltig(R) && G.gueltig(L)); assert.ok(!G.gueltig(p([0, 0], [30, 20], [30, 0], [0, 20]))); assert.ok(!G.gueltig(p([0, 0], [5, 0], [5, 5]))); });
+test('Regal rastet an jeder Wand mit dem Rücken ein', () => { for (const [c, r] of [[[15, 3], 0], [[27, 10], -Math.PI / 2], [[15, 18], Math.PI], [[3, 10], Math.PI / 2]]) { const o = G.setze(R, { x: c[0], z: c[1] }, 0, 8); assert.ok(Math.abs(Math.sin((o.r - r) / 2)) < 1e-6); assert.ok(!G.stoert(R, [], o, 8)); } });
+test('in der Ecke bleibt es im Raum, in der Mitte steht es frei', () => { assert.ok(!G.stoert(R, [], G.setze(R, { x: 1, z: 2 }, 0, 8), 8)); assert.equal(G.steht(R, G.setze(p([0, 0], [60, 0], [60, 60], [0, 60]), { x: 30, z: 30 }, 0, 8), 8), null); });
+test('Suche stellt Regale ohne Überschneidung auf', () => { const l = []; for (let i = 0; i < 6; i++) { const o = G.suche(L, l, 9); assert.ok(o && !G.stoert(L, l, o, 9)); l.push({ pos: o, w: 9 }); } });
+test('Überschneidung und Vorsprung werden erkannt', () => { assert.ok(G.stoert(R, [{ pos: { x: 10, z: 0, r: 0 }, w: 9 }], { x: 14, z: 0, r: 0 }, 9)); assert.ok(G.stoert(L, [], { x: 20, z: 14, r: 0 }, 12)); });
+test('Regal folgt seiner Wand', () => { const o = G.anWand(G.waende(R)[1], 10, 8), P = G.wandLaenge(R, 0, 35), [q] = G.folge(R, P, [{ pos: o, w: 8 }]); assert.equal(q.x, 35); assert.equal(G.waende(P)[2].l, 35); assert.equal(G.waende(P)[1].l, 20); });
+test('Linien werden gerade und schliessen bündig', () => { assert.deepEqual(G.linie({ x: 0, z: 0 }, { x: 20, z: 2 }), { x: 20, z: 0 }); assert.deepEqual(G.linie({ x: 20, z: 15 }, { x: 1.4, z: 15.3 }, { x: 0, z: 0 }, 2), { x: 0, z: 15 }); });
