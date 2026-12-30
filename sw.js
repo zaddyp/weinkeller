@@ -1,9 +1,9 @@
 // Offline-Cache für Mein Weinkeller. Bei jeder neuen Version VERSION erhöhen.
-const VERSION='wk-106';
+const VERSION='wk-107';
 const CUSTOM='wk-custom'; // eigenes App-Symbol und Manifest, von der Seite geschrieben
 const FOTOS='wk-fotos'; // bereits geladene Verzeichnisbilder: Kellerweine, die noch darauf zeigen, behalten so ihr Foto
 const CORE=['./','index.html','manifest.webmanifest','catalog.json','icons/icon-180.png','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png',
-  'lib/xlsx.full.min.js','lib/jspdf.umd.min.js','lib/jspdf.plugin.autotable.min.js','lib/flasche3d.js','lib/etikett.js','lib/etikett-arbeiter.js','lib/bilderdatei.js','lib/freistellen.js','lib/rechnung.js','lib/rechnungsfoto.js','lib/rueckblick.js','lib/keller3d.js','lib/keller3d-stoffe.js','lib/keller3d-szenen.js','lib/grundriss.js','lib/OrbitControls.js','lib/RoomEnvironment.js','lib/zusammenfuehren.js','lib/three.module.min.js'];
+  'lib/xlsx.full.min.js','lib/jspdf.umd.min.js','lib/jspdf.plugin.autotable.min.js','lib/flasche3d.js','lib/etikett.js','lib/etikett-arbeiter.js','lib/bilderdatei.js','lib/freistellen.js','lib/rechnung.js','lib/rechnungsfoto.js','lib/rueckblick.js','lib/keller3d.js','lib/keller3d-stoffe.js','lib/keller3d-szenen.js','lib/keller3d-truhe.js','lib/grundriss.js','lib/OrbitControls.js','lib/RoomEnvironment.js','lib/zusammenfuehren.js','lib/three.module.min.js'];
 // no-cache: beim Server nachfragen, statt eine bis zu 10 Minuten alte Datei aus dem Browser-Zwischenspeicher zu übernehmen
 self.addEventListener('install',e=>{ e.waitUntil(caches.open(VERSION).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'no-cache'})))).then(()=>self.skipWaiting())); });
 // Fotos und die Lesehilfen für Rechnungen (pdf.js 1,5 MB, Texterkennung 6 MB, erst bei Gebrauch geladen) überstehen ein Update
