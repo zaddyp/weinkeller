@@ -52,7 +52,11 @@ async function laden(p) {
 }
 const zu = p => p.evaluate(`document.querySelectorAll('dialog[open]').forEach(d=>d.close())`);
 const gespeichert = p => p.evaluate('DB.all()');
-async function bis(p, was, text) { await p.waitForFunction(`DB.all().then(a=>!!(${was}))`, null, { timeout: 15000 }).catch(() => assert.fail(text)); }
+// Eigene Schleife: waitForFunction wertet ein Promise schon als «wahr» und würde gar nicht warten
+async function bis(p, was, text) {
+  for (const ende = Date.now() + 15000; Date.now() < ende; await p.waitForTimeout(50)) if (await p.evaluate(`DB.all().then(a=>!!(${was}))`)) return;
+  assert.fail(text);
+}
 
 /* Einen neuen Wein über das Formular erfassen */
 async function erfassen(p, name, menge) {
