@@ -1,0 +1,40 @@
+name: Tests
+# Läuft bei jedem Pull Request und nach jeder Änderung auf main. Zusammengeführt (und damit veröffentlicht) wird nur, wenn alles grün ist.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  app:
+    name: App im ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { browser: webkit, name: Safari-Motor }
+          - { browser: chromium, name: Chrome }
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2   # im Pull Request: HEAD^1 ist der Stand von main
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Browser installieren
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.63.0
+          npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Tests
+        env:
+          BROWSER: ${{ matrix.browser }}
+          BASE_REF: ${{ github.event_name == 'pull_request' && 'HEAD^1' || '' }}
+        run: node --test tools/*.test.mjs
