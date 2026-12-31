@@ -4352,7 +4352,7 @@ function openEdit(w,isNew=false,hand=false){
   const hasP=!isNew&&Array.isArray(w.purchases)&&w.purchases.length; $('#pdLabel').style.display=hasP?'none':''; if(isNew) f.purchaseDate.value=today();
   f.quantity.readOnly=false; $('#pdHint').hidden=!hasP; $$('#editForm details.sec').forEach(d=>d.open=false); secCounts(); drawDwChk();
   initCombos(); syncCombos();
-  editLook=w.look||null; $('#eLookPic').replaceChildren(); $('#eLookPic')._k=''; $('#dlgEdit').showModal(); drawEditLook(); formMerken('dlgEdit'); setTimeout(()=>($('#catSection').hidden||w.name?f.name:$('#catQ')).focus(),50);
+  editLook=w.look||null; $('#eLookPic').replaceChildren(); $('#eLookPic')._k=''; $('#dlgEdit').showModal(); drawEditLook(); formMerken('dlgEdit'); setTimeout(()=>{ if(!/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.nodeName)) ($('#catSection').hidden||w.name?f.name:$('#catQ')).focus(); },50); // nie aus einem Feld holen, in dem schon getippt wird
 }
 function secCounts(){ $$('#editForm details.sec').forEach(d=>{ let n=0; $$('[name]',d).forEach(x=>{ const l=x.closest('label'); if(l&&l.style.display==='none') return; const v=String(x.value||'').trim(); if(!v||v==='0') return; if(x.name==='volume'&&+v===0.75) return; if(x.name==='purchaseDate'&&editingIsNew&&v===today()) return; n++; }); d.querySelector('.cnt').textContent=n?`${n} ${n===1?'Angabe':'Angaben'}`:''; }); }
 ['input','change'].forEach(ev=>$('#editForm').addEventListener(ev,drawDwChk)); $('#editForm').addEventListener('input',secCounts); $('#editForm').addEventListener('change',secCounts);
